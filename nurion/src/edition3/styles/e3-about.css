@@ -166,7 +166,10 @@
     linear-gradient(90deg, rgb(29 20 14 / 0.36), transparent 55%);
 }
 
-.e3-about-story .about-backdrop--symbol::after,
+.e3-about-story .about-backdrop--symbol::after {
+  background: radial-gradient(ellipse at center, rgb(29 20 14 / 0.54), rgb(29 20 14 / 0.26) 82%);
+}
+
 .e3-about-story .about-backdrop--close::after {
   background: radial-gradient(ellipse at center, rgb(29 20 14 / 0.72), rgb(29 20 14 / 0.36) 80%);
 }

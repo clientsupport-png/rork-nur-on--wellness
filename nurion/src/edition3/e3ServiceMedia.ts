@@ -983,6 +983,18 @@ export const e3AboutHeroBanner: ConceptImage = {
   concept: false,
 };
 
+/** Edition 3 About Us — The Symbol (Saisei) serene renewal sanctuary backdrop. */
+export const e3AboutSymbolBackdrop: ConceptImage = {
+  file: "e3-about-symbol-saisei-v1",
+  width: 1536,
+  height: 1024,
+  smallWidth: 900,
+  shows:
+    "A warm carved limestone archway framing a quiet reflection pool with gentle concentric ripples, dark espresso plaster walls, and a stoneware vessel holding a blossoming branch in golden sunlight.",
+  focus: "50% 48%",
+  concept: false,
+};
+
 /** Edition 3 About Us — Considered Care editorial image (warm comforting touch). */
 export const e3AboutConsideredCareImage: ConceptImage = {
   file: "e3-about-considered-care-v1",

@@ -7,7 +7,7 @@ import { popularCardIds, popularServices, type PopularServiceId } from '@/conten
 import { divisions, DETAIL_LABELS, menuNotes, type ServiceDetail } from '@/content/services';
 import { contactPage } from '@/content/visit';
 import { CONCERN_GROUPS, e3Catalogue, MARQUEE_ITEMS } from '@/edition3/data';
-import { e3CategoryCovers, e3JournalHeroImage, e3PopularImages, e3ServicePhoto } from '@/edition3/e3ServiceMedia';
+import { e3AboutSymbolBackdrop, e3CategoryCovers, e3JournalHeroImage, e3PopularImages, e3ServicePhoto } from '@/edition3/e3ServiceMedia';
 import type { CategoryId, ServiceSlug } from '@/content/catalogue';
 
 const photo = (image: i.ConceptImage) => ({ url: '', alt: image.shows, focus: image.focus ?? '50% 50%', concept: image.concept !== false });
@@ -297,7 +297,7 @@ export const defaults = {
     symbolLabel: philosophyPage.symbol.label,
     symbolTitle: philosophyPage.symbol.title,
     symbolCopy: philosophyPage.symbol.copy,
-    symbolImage: photo(i.hourImages.reset),
+    symbolImage: photo(e3AboutSymbolBackdrop),
     ethosLabel: 'Philosophy',
     ethosHeading: 'The Ethos',
     ethosCopy:

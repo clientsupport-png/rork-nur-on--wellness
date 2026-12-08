@@ -9,7 +9,7 @@ import { DETAIL_LABELS } from '@/content/services';
 import { gatewayImages, revealImage, serviceVisuals } from '@/content/home';
 import { popularCardIds } from '@/content/popularServices';
 import { CONCERN_GROUPS, e3Catalogue } from '@/edition3/data';
-import { e3CategoryCovers, e3JournalHeroImage, e3PopularImages, e3ServicePhoto } from '@/edition3/e3ServiceMedia';
+import { e3AboutSymbolBackdrop, e3CategoryCovers, e3JournalHeroImage, e3PopularImages, e3ServicePhoto } from '@/edition3/e3ServiceMedia';
 
 const names: Record<string, string> = {
   href: 'Link destination', exploreHref: 'Explore button destination', url: 'Image URL', alt: 'Alternative text', focus: 'Image focus', concept: 'Concept imagery',
@@ -81,7 +81,7 @@ const photoSources: Partial<Record<ContentKey, Record<string, OriginalPhoto>>> =
   people: peopleImages,
   journal: journalImages,
   contact: { image: contactImage },
-  'about-page': { heroImage: aboutImage, symbolImage: hourImages.reset, scatterImage: journalImages.petal },
+  'about-page': { heroImage: aboutImage, symbolImage: e3AboutSymbolBackdrop, scatterImage: journalImages.petal },
   'services-page': servicesPagePhotos,
   'concerns-page': concernsPagePhotos,
   'lounge-page': {

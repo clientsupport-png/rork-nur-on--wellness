@@ -29,18 +29,10 @@ import {
   e3AboutConsideredCareImage,
   e3AboutExpertCareImage,
   e3AboutHeroBanner,
+  e3AboutSymbolBackdrop,
 } from "../e3ServiceMedia";
 import "../styles/e3-about.css";
 import { useAboutMotion } from "./useAboutMotion";
-
-const studio: ConceptImage = {
-  file: "env_studio_warm",
-  width: 1536,
-  height: 1024,
-  smallWidth: 900,
-  shows: "Pilates reformers in a sunlit studio.",
-  focus: "44% 50%",
-};
 
 const chapter = (row: number) => ({ "--about-row": row }) as CSSProperties;
 
@@ -284,7 +276,7 @@ function E3AboutContent() {
         <AboutPhoto
           row={3}
           scene="symbol"
-          image={studio}
+          image={e3AboutSymbolBackdrop}
           slot={aboutPage.symbolImage}
           titleId="symbol-title"
         >
