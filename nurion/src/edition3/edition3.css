@@ -2379,15 +2379,6 @@ a.e3-chip:hover {
   pointer-events: none;
 }
 
-.e3-hero__caption::before {
-  content: "";
-  position: absolute;
-  inset: -4rem 0 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to top, rgb(20 14 10 / 0.84), rgb(20 14 10 / 0.68) calc(100% - 4rem), transparent);
-}
-
 .e3-hero__lead {
   margin: 0;
   max-width: 14ch;
@@ -2397,6 +2388,7 @@ a.e3-chip:hover {
   line-height: 1.08;
   letter-spacing: -0.015em;
   text-wrap: pretty;
+  text-shadow: 0 2px 18px rgb(20 14 10 / 0.36), 0 1px 4px rgb(20 14 10 / 0.24);
 }
 
 .e3-hero__ctas {
@@ -2413,15 +2405,15 @@ a.e3-chip:hover {
 }
 
 .e3-hero__ctas .e3-btn--outline {
-  border-color: rgba(250, 248, 243, 0.55);
+  border-color: rgba(250, 248, 243, 0.72);
   color: #faf8f3;
-  background: rgba(20, 14, 10, 0.18);
-  backdrop-filter: blur(6px);
+  background: rgba(20, 14, 10, 0.34);
+  backdrop-filter: blur(8px);
 }
 
 .e3-hero__ctas .e3-btn--outline:hover {
   border-color: #faf8f3;
-  background: rgba(250, 248, 243, 0.14);
+  background: rgba(20, 14, 10, 0.48);
 }
 
 .e3-hero__ctas .e3-btn--primary:hover {
