@@ -526,9 +526,7 @@ html.no-webgl .finale {
 }
 
 .room__reveal {
-  /* Shade the photo itself, not a box around the copy. */
-  background: linear-gradient(90deg, transparent 22%, rgb(23 15 10 / 0.58) 56%, rgb(23 15 10 / 0.8)),
-    linear-gradient(0deg, rgb(23 15 10 / 0.55), transparent 70%);
+  background: none;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.18s var(--ease-out);
@@ -549,6 +547,7 @@ html.no-webgl .finale {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 0.375rem;
+  text-shadow: 0 2px 14px rgb(20 12 8 / 0.48), 0 1px 4px rgb(20 12 8 / 0.32);
   overflow-wrap: anywhere;
 }
 
@@ -583,7 +582,7 @@ html.no-webgl .finale {
 
 @media (max-width: 799px) and (max-aspect-ratio: 6/5) {
   .room__reveal {
-    background: linear-gradient(0deg, rgb(23 15 10 / 0.92), rgb(23 15 10 / 0.68) 55%, transparent 88%);
+    background: none;
   }
   .room__panel { width: min(100%, 29rem); max-height: min(52%, 24rem); }
 }

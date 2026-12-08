@@ -94,16 +94,12 @@ html[data-landing="true"] .nav__mark { visibility: hidden; }
     max(clamp(1.5rem, 4vw, 3.5rem), env(safe-area-inset-bottom))
     max(var(--gutter), env(safe-area-inset-left));
   color: var(--ivory);
+  text-shadow: 0 2px 16px rgb(20 14 10 / 0.42), 0 1px 4px rgb(20 14 10 / 0.28);
   overflow-wrap: anywhere;
 }
 
 .landscape__caption::before {
-  content: "";
-  position: absolute;
-  inset: -4rem 0 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(to top, rgb(20 14 10 / 0.84), rgb(20 14 10 / 0.68) calc(100% - 4rem), transparent);
+  content: none;
 }
 
 .landscape__lead {
@@ -163,9 +159,10 @@ html[data-landing="true"] .nav__mark { visibility: hidden; }
 .service-card__image { position: absolute; inset: 0; width: 100%; height: 100%; }
 .service-card__image { object-fit: cover; z-index: -2; }
 .service-card__cover::before {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(180deg, rgb(20 12 8 / 0.42), rgb(20 12 8 / 0.5) 23%, rgb(20 12 8 / 0.86));
+  content: none;
+}
+.service-card__cover {
+  text-shadow: 0 2px 12px rgb(20 12 8 / 0.52), 0 1px 3px rgb(20 12 8 / 0.36);
 }
 .service-card__cover:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 .service-card__cover .exp__service { font-size: clamp(0.875rem, 1.35vw, 1rem); font-weight: 700; }
@@ -193,9 +190,14 @@ html[data-landing="true"] .nav__mark { visibility: hidden; }
 .hour__picture { z-index: -1; background: var(--brown); }
 .hour__film { display: block; object-fit: cover; object-position: center 53%; }
 .hour__grade {
-  background: linear-gradient(180deg, rgb(23 13 8 / 0.79), rgb(23 13 8 / 0.16) 42%, rgb(23 13 8 / 0.84) 92%);
+  display: none;
 }
-.hour__head { align-self: start; display: grid; gap: 0.45rem; }
+.hour__head {
+  align-self: start;
+  display: grid;
+  gap: 0.45rem;
+  text-shadow: 0 2px 16px rgb(20 12 8 / 0.48), 0 1px 4px rgb(20 12 8 / 0.32);
+}
 .hour__head p { font-size: 0.875rem; }
 .hour__head h2 {
   max-width: 26ch;
@@ -212,7 +214,13 @@ html[data-landing="true"] .nav__mark { visibility: hidden; }
   gap: 0.6rem 0.85rem;
   padding-top: 1rem;
 }
-.hour__stages { display: grid; max-width: 38rem; padding: 0; list-style: none; }
+.hour__stages {
+  display: grid;
+  max-width: 38rem;
+  padding: 0;
+  list-style: none;
+  text-shadow: 0 2px 14px rgb(20 12 8 / 0.48), 0 1px 4px rgb(20 12 8 / 0.32);
+}
 .hour__name { font-size: clamp(1rem, 0.82rem + 0.65vw, 1.25rem); font-weight: 500; line-height: 1.2; }
 .hour__line { max-width: 46ch; margin-top: 0.35rem; font-size: var(--type-copy); }
 .hour__stages[data-static="false"] .hour__stage {
@@ -227,7 +235,7 @@ html[data-landing="true"] .nav__mark { visibility: hidden; }
   gap: 0.85rem clamp(0.9rem, 4vw, 2.75rem);
 }
 .hour__frame:has(.hour__stages[data-static="true"]) .hour__grade {
-  background: linear-gradient(180deg, rgb(23 13 8 / 0.72), rgb(23 13 8 / 0.52) 34%, rgb(23 13 8 / 0.9));
+  display: none;
 }
 .hour__control {
   grid-column: 2;

@@ -151,34 +151,11 @@
 }
 
 .e3-about-story .about-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+  content: none;
 }
 
 .e3-about-story .about-backdrop--hero img {
   transform: translate3d(0, calc(var(--about-progress, 0) * 2%), 0) scale(calc(1.06 + var(--about-progress, 0) * 0.035));
-}
-
-.e3-about-story .about-backdrop--hero::after {
-  background:
-    linear-gradient(0deg, rgb(29 20 14 / 0.9), rgb(29 20 14 / 0.24) 49%, transparent 72%),
-    linear-gradient(90deg, rgb(29 20 14 / 0.36), transparent 55%);
-}
-
-.e3-about-story .about-backdrop--symbol::after {
-  background: radial-gradient(ellipse at center, rgb(29 20 14 / 0.54), rgb(29 20 14 / 0.26) 82%);
-}
-
-.e3-about-story .about-backdrop--close::after {
-  background: radial-gradient(ellipse at center, rgb(29 20 14 / 0.72), rgb(29 20 14 / 0.36) 80%);
-}
-
-.e3-about-story .about-backdrop--feature::after {
-  background:
-    linear-gradient(0deg, rgb(29 20 14 / 0.77), transparent 58%),
-    linear-gradient(180deg, rgb(29 20 14 / 0.5), transparent 45%),
-    linear-gradient(90deg, transparent 40%, rgb(29 20 14 / 0.42));
 }
 
 .e3-about-story .about-inset {
@@ -292,6 +269,7 @@
   padding: calc(var(--masthead-h) + 1rem) var(--about-edge) clamp(2rem, 7svh, 5.5rem);
   background: transparent;
   color: var(--fg);
+  text-shadow: 0 2px 16px rgb(20 14 10 / 0.45), 0 1px 4px rgb(20 14 10 / 0.3);
 }
 
 .e3-about-story .about-photo .btn--outline {
@@ -630,10 +608,7 @@
 }
 
 .e3-about-story .about-founder__face--front::after {
-  content: "";
-  background:
-    linear-gradient(180deg, rgb(30 21 17 / 0.28) 0%, transparent 26%),
-    linear-gradient(0deg, rgb(30 21 17 / 0.92), rgb(30 21 17 / 0.56) 24%, transparent 56%);
+  content: none;
 }
 
 .e3-about-story .about-founder__flip-cue {
@@ -670,6 +645,7 @@
   padding: clamp(0.9rem, 2.2vw, 2.1rem) 1rem clamp(1.1rem, 2vw, 1.9rem);
   color: var(--fg);
   text-align: center;
+  text-shadow: 0 2px 14px rgb(20 14 10 / 0.55), 0 1px 4px rgb(20 14 10 / 0.38);
 }
 
 .e3-about-story .about-founder__name {
@@ -898,9 +874,6 @@
   .e3-about-story .about-hero__head h1 {
     font-size: var(--type-hero);
   }
-  .e3-about-story .about-backdrop--hero::after {
-    background: linear-gradient(0deg, rgb(29 20 14 / 0.92), rgb(29 20 14 / 0.38) 49%, transparent 75%);
-  }
   .e3-about-story .about-philosophy {
     min-height: max(33rem, 87svh);
     padding-block: clamp(7rem, 16svh, 10rem);
@@ -939,11 +912,6 @@
   }
   .e3-about-story .about-feature__index {
     text-shadow: 0 1px 12px var(--about-night);
-  }
-  .e3-about-story .about-backdrop--feature::after {
-    background:
-      linear-gradient(0deg, rgb(29 20 14 / 0.83), transparent 47%),
-      linear-gradient(180deg, rgb(29 20 14 / 0.55), transparent 48%);
   }
   .e3-about-story .about-founders__grid {
     grid-template-columns: minmax(0, 1fr);
