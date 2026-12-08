@@ -2,9 +2,8 @@ import useEmblaCarousel from "embla-carousel-react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { useContent } from "@/cms/public";
+import { SiteImage, useContent } from "@/cms/public";
 import { serviceHref } from "@/content/catalogue";
-import { conceptSources } from "@/content/imagery";
 import { ivDripInquiry } from "@/lib/contactLink";
 import { FINE_POINTER_QUERY, REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/env";
 
@@ -106,7 +105,6 @@ export function E3PopularServices() {
             {E3_POPULAR_SERVICE_IDS.map((id, index) => {
               const item = cards[id];
               const photo = e3PopularImages[id];
-              const img = conceptSources(photo);
               const inquiry = id === ivDripInquiry.slug;
               const match = findServiceEntry(id);
               const href = inquiry
@@ -138,15 +136,15 @@ export function E3PopularServices() {
                   >
                     <span className="door__slot">
                       <span className="door__window">
-                        <img
+                        <SiteImage
                           className="door__img"
-                          srcSet={img.srcSet}
-                          src={img.src}
-                          width={img.width}
-                          height={img.height}
+                          image={photo}
+                          slot={{
+                            ...item.image,
+                            focus: item.image.url ? item.image.focus : (photo.focus ?? item.image.focus),
+                          }}
                           alt=""
                           sizes="(min-width: 760px) 24vw, 46vw"
-                          style={photo.focus ? { objectPosition: photo.focus } : undefined}
                           loading="lazy"
                           decoding="async"
                           draggable={false}

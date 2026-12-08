@@ -3,9 +3,16 @@ import { Metadata } from '@/cms/Metadata';
 import { EditionProvider, fetchEdition, type Edition } from '@/cms/public';
 import { signPreview } from '@/cms/editor-api';
 import { catalog, inspect, isKey, type ContentKey, type Doc } from '@/cms/registry';
+import { E3BookingProvider } from '@/edition3/components/E3BookingContext';
 import { E3ContentProvider } from '@/edition3/E3ContentProvider';
+import { E3About } from '@/edition3/pages/E3About';
+import { E3Concerns } from '@/edition3/pages/E3Concerns';
+import { E3Contact } from '@/edition3/pages/E3Contact';
 import { E3Home } from '@/edition3/pages/E3Home';
+import { E3Journal } from '@/edition3/pages/E3Journal';
+import { E3Lounge } from '@/edition3/pages/E3Lounge';
 import { E3NotFound } from '@/edition3/pages/E3NotFound';
+import { E3Services } from '@/edition3/pages/E3Services';
 import { SmoothScroll } from '@/scroll/SmoothScroll';
 import { AdminGate, PrivateCard, usePrivateMeta } from './Auth';
 import './studio.css';
@@ -52,10 +59,34 @@ function PreviewSite({ owner }: { owner: string }) {
   }, [selected]);
   if (!selected || expired) return <PrivateCard title="Preview not available"><p>Open a fresh preview from the editor. Private previews expire after 30 minutes and cannot be shared by link.</p><a className="studio-button" href="/admin">Go to studio</a></PrivateCard>;
   if (!edition) return <PrivateCard title="Preparing preview"><p role="status">Opening your unpublished changes…</p></PrivateCard>;
+  function renderPage(key: ContentKey) {
+    switch (key) {
+      case 'about-page':
+      case 'about':
+      case 'founder':
+        return <E3About />;
+      case 'services-page':
+        return <E3Services />;
+      case 'concerns-page':
+        return <E3Concerns />;
+      case 'lounge-page':
+        return <E3Lounge />;
+      case 'journal-page':
+        return <E3Journal />;
+      case 'contact-page':
+        return <E3Contact />;
+      case 'not-found':
+        return <E3NotFound />;
+      default:
+        return <><Metadata /><E3Home /></>;
+    }
+  }
   return <EditionProvider edition={edition}>
     <E3ContentProvider>
-      <div className="studio-preview" role="note"><span>Private preview · {catalog[selected.key].title}</span><a href="/admin">Back to studio</a></div>
-      <SmoothScroll>{selected.key === 'not-found' ? <E3NotFound /> : <><Metadata /><E3Home /></>}</SmoothScroll>
+      <E3BookingProvider>
+        <div className="studio-preview" role="note"><span>Private preview · {catalog[selected.key].title}</span><a href="/admin">Back to studio</a></div>
+        <SmoothScroll>{renderPage(selected.key)}</SmoothScroll>
+      </E3BookingProvider>
     </E3ContentProvider>
   </EditionProvider>;
 }

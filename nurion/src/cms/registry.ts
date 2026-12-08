@@ -1,114 +1,712 @@
 import * as b from '@/content/brand';
 import * as i from '@/content/imagery';
 import * as h from '@/content/home';
+import { journalPage, journalPosts, type JournalBlock } from '@/content/journal';
+import { loungePage, philosophyPage, servicesPage, teamPage } from '@/content/pages';
 import { popularCardIds, popularServices, type PopularServiceId } from '@/content/popularServices';
 import { divisions, DETAIL_LABELS, menuNotes, type ServiceDetail } from '@/content/services';
+import { contactPage } from '@/content/visit';
+import { CONCERN_GROUPS, e3Catalogue, MARQUEE_ITEMS } from '@/edition3/data';
+import { e3CategoryCovers, e3JournalHeroImage, e3PopularImages, e3ServicePhoto } from '@/edition3/e3ServiceMedia';
+import type { CategoryId, ServiceSlug } from '@/content/catalogue';
 
 const photo = (image: i.ConceptImage) => ({ url: '', alt: image.shows, focus: image.focus ?? '50% 50%', concept: image.concept !== false });
+const rawPhoto = (alt: string, focus = '50% 50%', concept = false) => ({ url: '', alt, focus, concept });
 const photos = <K extends string>(images: Record<K, i.ConceptImage>) =>
   Object.fromEntries(Object.entries<i.ConceptImage>(images).map(([key, image]) => [key, photo(image)])) as Record<K, ReturnType<typeof photo>>;
 const links = (labels: readonly string[]) => labels.map(label => ({ label, href: '' }));
 const serviceFields = Object.keys(DETAIL_LABELS) as (keyof ServiceDetail)[];
 const serviceTemplate = { name: '', descriptor: '', clinician: false, ...Object.fromEntries(serviceFields.map(key => [key, ''])) } as { name: string; descriptor: string; clinician: boolean } & Required<ServiceDetail>;
 
+export function journalBlocksToText(blocks: readonly JournalBlock[]): string {
+  return blocks
+    .map(block => {
+      if (block.kind === 'h') return `## ${block.text}`;
+      if (block.kind === 'note') return `> ${block.text}`;
+      if (block.kind === 'aside') return `> ${block.label ? `${block.label}: ` : ''}${block.text}`;
+      return block.text;
+    })
+    .join('\n\n');
+}
+
+const defaultStoryCards = [
+  { title: 'Arrival', image: rawPhoto('A silhouetted figure enters a softly lit room.', '50% 50%', true), videoUrl: '' },
+  { title: 'Treatment Suite', image: rawPhoto('A person holding a cup beside sheer curtains.', '42% 50%', true), videoUrl: '' },
+  { title: 'Recovery Sanctuary', image: rawPhoto('A proposed treatment room in blush tones.', '61% 50%', true), videoUrl: '' },
+  { title: 'Movement Studio', image: rawPhoto('A hand on a stone ledge, reflected in still water.', '50% 50%', true), videoUrl: '' },
+  { title: 'Quiet Suite', image: rawPhoto('Daylight beyond an arched doorway.', '50% 50%', true), videoUrl: '' },
+  { title: 'Considered Details', image: rawPhoto('Two armchairs beside a curtained window.', '50% 50%', true), videoUrl: '' },
+];
+
+const defaultFounderProfiles = h.founder.profiles.map((profile, idx) => ({
+  ...profile,
+  focus: teamPage.founders[idx]?.focus ?? '',
+}));
+
+const defaultServiceCategories = e3Catalogue.map(area => ({
+  id: area.id as CategoryId,
+  name: area.name,
+  tagline: area.tagline,
+  intro: area.intro,
+  consultation: area.consultation ?? '',
+  cover: photo(e3CategoryCovers[area.id]),
+  services: area.services.map(svc => ({
+    slug: svc.slug as ServiceSlug,
+    title: svc.title,
+    tagline: svc.tagline,
+    intro: svc.intro,
+    duration: svc.duration ?? '',
+    image: photo(e3ServicePhoto(svc.slug)),
+  })),
+}));
+
+const defaultConcernGroups = CONCERN_GROUPS.map(group => ({
+  id: group.id,
+  eyebrow: group.eyebrow,
+  title: group.title,
+  subtitle: group.subtitle,
+  concerns: group.concerns.map(item => ({
+    title: item.title,
+    detail: item.detail,
+    categoryId: item.categoryId as CategoryId,
+    slug: (item.slug ?? '') as string,
+    image: photo(item.image),
+  })),
+}));
+
+const defaultJournalPosts = journalPosts.map(post => ({
+  slug: post.slug,
+  topic: post.topic,
+  title: post.title,
+  dek: post.dek,
+  bodyText: journalBlocksToText(post.body),
+  image: photo(post.image),
+}));
+
+const defaultContactFaqs = contactPage.faqs.items.map(item => ({
+  q: item.q,
+  a: item.a ?? '',
+}));
+
 // Fixed scenes retain their number of beats, index, IDs and order. All values here are already on the site.
 export const defaults = {
-  hero: { ...b.hero, descriptor: b.brand.descriptor, positioning: b.brand.positioning, location: b.brand.location, scroll: 'Scroll', exploreHref: '#explore' },
+  hero: {
+    ...b.hero,
+    title: ['Beauty &', 'Longevity'] as const,
+    filmCopy: [
+      'Redefining Modern Wellness.',
+      'NURÍON Beauty & Longevity Lounge · Dwarka, New Delhi',
+    ] as const,
+    primaryCta: 'Explore Services',
+    secondaryCta: 'Book a Consultation',
+    descriptor: b.brand.descriptor,
+    positioning: b.brand.positioning,
+    location: b.brand.location,
+    scroll: 'Scroll',
+    exploreHref: '#explore',
+    videoUrl: '',
+    poster: rawPhoto('NURÍON Beauty & Longevity Lounge opening scene', '50% 50%', false),
+  },
   meaning: b.symbol,
   philosophy: b.philosophy,
-  renewal: h.renewal,
+  renewal: {
+    ...h.renewal,
+    label: 'Beauty & Longevity',
+    copy: [
+      'Step into NURÍON, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age.',
+      'We spend our lives doing, achieving, caring. Looking after ourselves becomes one more thing on the list. We believe it should feel different — natural, considered, like you.',
+      'From advanced aesthetics and hair care to body sculpting, Pilates, recovery and Ayurveda, every element is thoughtfully guided under one roof in Dwarka, New Delhi.',
+    ].join('\n\n'),
+    startHeading: 'Considered Care',
+    startCopy:
+      'A visit starts with a conversation about what matters to you and what you have already tried. Our team listens first, assesses suitability before treating, explains every option clearly, and protects your appointment time.',
+    marqueeItems: [...MARQUEE_ITEMS],
+  },
   about: {
     title: 'About Us',
     copy: 'NURION is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without having to visit several different places. You might come in to ask about a skin concern, find a way to move that fits your routine, or simply make time to rest. A visit can start with a conversation about what matters to you and what you’ve already tried. From there, our team can talk you through the options, explain what each one involves and help you decide where to start.',
     image: photo(i.aboutImage),
   },
-  founder: h.founder,
-  'popular-services': { title: 'Popular Services', cards: Object.fromEntries(popularCardIds.map(id => {
-    const { name, summary, image } = popularServices[id];
-    return [id, { name, summary, image: photo(image) }];
-  })) as Record<PopularServiceId, { name: string; summary: string; image: ReturnType<typeof photo> }> },
+  founder: {
+    heading: h.founder.heading,
+    profiles: defaultFounderProfiles,
+  },
+  'popular-services': {
+    title: 'Popular Services',
+    cards: Object.fromEntries(popularCardIds.map(id => {
+      const { name, summary, image } = popularServices[id];
+      const e3Img = (e3PopularImages as Partial<Record<PopularServiceId, i.ConceptImage>>)[id] ?? image;
+      const e3Name = id === 'iv-drips' ? 'IV Drips' : name;
+      const e3Summary = id === 'iv-drips'
+        ? 'Clinically Supervised Nutrient IV Therapy — Vitamins, Minerals And Amino Acids Delivered Intravenously To Support Energy, Recovery, And Metabolic Wellness.'
+        : summary;
+      return [id, { name: e3Name, summary: e3Summary, image: photo(e3Img) }];
+    })) as Record<PopularServiceId, { name: string; summary: string; image: ReturnType<typeof photo> }>,
+  },
   team: h.team,
   gateways: { ...h.gatewayIntro, doors: h.gateways, images: photos(h.gatewayImages), reveal: h.sharedReveal, roomImage: photo(h.revealImage) },
   ideas: { ideas: b.ideas, categories: b.categories, ideasLabel: 'Three ideas', categoryLabel: 'Categories' },
   doors: { intro: b.doorsIntro, doors: b.doors.map(d => ({ ...d, note: d.note ?? '' })), images: photos(i.doorImages), hint: 'Choose a door', menuLabel: 'See the full menu' },
   menu: { divisions: divisions.map(d => ({ ...d, services: d.services.map(s => ({ ...serviceTemplate, ...s })) })), notes: menuNotes, label: 'Experiences', title: ['The menu', 'in six divisions.'] as const },
-  'service-panels': { title: 'Services', cta: 'Explore Services', panels: {
-    A: { ...h.serviceVisuals.A, image: photo(h.serviceVisuals.A.image) },
-    B: { ...h.serviceVisuals.B, image: photo(h.serviceVisuals.B.image) },
-    C: { ...h.serviceVisuals.C, image: photo(h.serviceVisuals.C.image) },
-    D: { ...h.serviceVisuals.D, image: photo(h.serviceVisuals.D.image) },
-    E: { ...h.serviceVisuals.E, image: photo(h.serviceVisuals.E.image) },
-    F: { ...h.serviceVisuals.F, image: photo(h.serviceVisuals.F.image) },
-  } },
-  hour: { ...b.hour, images: photos(i.hourImages) },
+  'service-panels': {
+    title: 'Experiences',
+    cta: 'Explore Services',
+    exploreAllCta: 'Explore Full Service Menu',
+    panels: {
+      A: {
+        ...h.serviceVisuals.A,
+        name: 'Facials & Peels',
+        line: 'From HydraFacial, Pico Laser and facial aesthetics to considered care tailored to your routine.',
+        image: photo(e3CategoryCovers['facials-peels']),
+      },
+      B: {
+        ...h.serviceVisuals.B,
+        name: 'Body Performance',
+        line: 'Body composition analysis, non-surgical contouring and Ballancer lymphatic care.',
+        image: photo(e3CategoryCovers['body-performance']),
+      },
+      C: {
+        ...h.serviceVisuals.C,
+        name: 'Hair & Scalp',
+        line: 'Scalp diagnostics, Keralight Korean Hair Spa and clinician-guided hair care.',
+        image: photo(e3CategoryCovers['hair-scalp']),
+      },
+      D: {
+        ...h.serviceVisuals.D,
+        name: 'Wellness & Restoration',
+        line: 'Heat, cold, gentle compression and restorative stillness at an unhurried pace.',
+        image: photo(e3CategoryCovers['wellness-restoration']),
+      },
+      E: {
+        ...h.serviceVisuals.E,
+        name: 'Movement & Recovery',
+        line: 'Build strength, mobility and everyday resilience in a calm, attentively coached studio.',
+        image: photo(e3CategoryCovers['movement-recovery']),
+      },
+      F: {
+        ...h.serviceVisuals.F,
+        name: 'Ayurveda & Holistic',
+        line: 'Classical Ayurvedic therapies — Shirodhara, Abhyanga and Marma — at an unhurried pace.',
+        image: photo(e3CategoryCovers['ayurveda-holistic']),
+      },
+    },
+  },
+  hour: {
+    ...b.hour,
+    label: 'The NURÍON Hour',
+    title: ['An hour that', 'belongs to you.'] as const,
+    videoUrl: '',
+    poster: rawPhoto('The NURÍON Hour lounge film', '50% 50%', false),
+    images: photos(i.hourImages),
+  },
   care: { care: b.care, values: b.values },
   people: { ...b.people, notice: b.pending.team, voiceLabel: 'Tone of voice', images: photos(i.peopleImages) },
-  environment: { ...b.environment, images: photos(i.environmentImages) },
-  journal: { ...b.journal, notice: b.pending.journal, images: photos({ water: i.journalImages.water }) },
-  contact: { ...b.conversation, image: photo(i.contactImage) },
-  finale: b.finale,
-  'not-found': { title: 'This page', emphasis: "can't be found.", button: 'Return home' },
-  navigation: { links: b.navigation.map(link => ({ ...link })), pages: h.mastheadLinks, bookLabel: b.bookLabel },
+  environment: {
+    ...b.environment,
+    label: 'Inside NURÍON',
+    exploreCta: 'Explore the Lounge',
+    images: photos(i.environmentImages),
+  },
+  stories: {
+    label: 'Dwarka, New Delhi',
+    heading: 'Assessed, Practitioner-Led Care Under One Roof',
+    cards: defaultStoryCards,
+  },
+  journal: {
+    ...b.journal,
+    label: 'The NURÍON Journal',
+    eyebrow: 'The NURÍON Journal',
+    lead: 'Plain-spoken guides on skin, movement, recovery and what to ask before your first visit.',
+    cta: 'Read The NURÍON Journal',
+    notice: b.pending.journal,
+    images: photos({ water: e3JournalHeroImage }),
+  },
+  contact: {
+    ...b.conversation,
+    eyebrow: 'Begin with a Conversation',
+    title: ['Begin with a', 'conversation.'] as const,
+    line: 'Pick your interest and preferred time in under a minute.',
+    cta: 'Book a Consultation',
+    image: photo(i.contactImage),
+  },
+  finale: {
+    ...b.finale,
+    title: ['Come Back', 'to Yourself.'] as const,
+    cta: 'Book a Consultation',
+  },
+  'not-found': {
+    eyebrow: '404',
+    title: 'Page Not Found',
+    emphasis: '',
+    button: 'Back to Home',
+    secondaryCta: 'Explore Services',
+  },
+  navigation: {
+    links: b.navigation.map(link => ({ ...link })),
+    pages: [
+      { label: 'About Us', href: '/about' },
+      { label: 'Services', href: '/services' },
+      { label: 'The Lounge', href: '/lounge' },
+      { label: 'The NURÍON Journal', href: '/blogs' },
+      { label: 'Contact', href: '/contact' },
+    ],
+    bookLabel: 'Book a Consultation',
+    enquireLabel: 'Enquire',
+    appointmentLabel: 'Book Appointment',
+  },
   footer: {
-    tagline: b.brand.tagline, location: b.brand.location, navigateLabel: 'Navigate', visitLabel: 'Visit', contactLabel: 'Contact', followLabel: 'Follow', topLabel: 'Back to top',
+    tagline: b.brand.tagline,
+    blurb: 'A calm space in Dwarka, New Delhi where beauty, movement, recovery and longevity come together.',
+    location: b.brand.location,
+    navigateLabel: 'Navigate',
+    linksHeading: 'Quick Links',
+    loungeHeading: 'The Lounge',
+    visitLabel: 'Visit',
+    contactLabel: 'Contact',
+    followLabel: 'Follow',
+    topLabel: 'Back to top',
+    phoneDisplay: b.loungeDetails.phoneDisplay,
+    email: b.loungeDetails.email,
+    whatsAppLabel: 'Message on WhatsApp',
+    mapCta: 'Open in Maps',
     visit: b.pending.visit.map((label, index) => ({ label, value: index === 0 ? b.loungeDetails.address : '' })),
-    contact: [{ label: 'Telephone', href: b.loungeDetails.phoneHref }, { label: 'WhatsApp', href: b.loungeDetails.whatsAppHref }, { label: 'Email', href: b.loungeDetails.emailHref }],
-    follow: b.loungeDetails.social, legal: links(b.pending.legal),
+    contact: [
+      { label: 'Telephone', href: b.loungeDetails.phoneHref },
+      { label: 'WhatsApp', href: b.loungeDetails.whatsAppHref },
+      { label: 'Email', href: b.loungeDetails.emailHref },
+    ],
+    follow: b.loungeDetails.social,
+    legal: links(b.pending.legal),
   },
   notices: { imageryNotice: b.imageryNotice, pending: b.pending.footnote },
   seo: {
-    title: 'NURION — Beauty & Longevity Lounge, Dwarka, New Delhi',
-    description: 'The Beauty of Feeling Well. NURION is a beauty and longevity lounge in Dwarka, New Delhi — a more considered way to look after yourself.',
-    socialTitle: 'NURION — The Beauty of Feeling Well.',
-    socialDescription: 'A beauty and longevity lounge in Dwarka, New Delhi. A more considered way to look after yourself.',
-    socialImage: '', canonical: '',
+    title: 'NURÍON — Beauty & Longevity Lounge · Dwarka, New Delhi',
+    description: 'Step into NURÍON, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age.',
+    socialTitle: 'NURÍON — The Beauty of Feeling Well.',
+    socialDescription: 'Step into NURÍON, a space where beauty, wellness and longevity come together in Dwarka, New Delhi.',
+    socialImage: '',
+    canonical: '',
+  },
+
+  // Inner pages (full editorial + image control across all Edition 3 subpages)
+  'about-page': {
+    heroLabel: 'About NURÍON',
+    heroTitle: philosophyPage.title,
+    heroLead: philosophyPage.lead,
+    heroImage: photo(i.aboutImage),
+    symbolLabel: philosophyPage.symbol.label,
+    symbolTitle: philosophyPage.symbol.title,
+    symbolCopy: philosophyPage.symbol.copy,
+    symbolImage: photo(i.hourImages.reset),
+    ethosLabel: 'Philosophy',
+    ethosHeading: 'The Ethos',
+    ethosCopy:
+      'We spend our lives doing, achieving, caring. Looking after ourselves becomes one more thing on the list. At NURÍON, aesthetic care, movement, recovery and Ayurveda live together under one roof — so a visit feels like coming back to yourself.',
+    beliefsTitle: philosophyPage.beliefs.title,
+    beliefs: philosophyPage.beliefs.items.map(item => ({ mark: item.mark, title: item.title, detail: item.detail ?? '' })),
+    careTitle: philosophyPage.care.title,
+    careSteps: philosophyPage.care.items.map(item => ({ mark: item.mark, title: item.title, detail: item.detail ?? '' })),
+    principlesEyebrow: 'How We Work',
+    principlesTitle: 'Our Principles',
+    foundersEyebrow: 'Leadership',
+    foundersLead: teamPage.foundersLead,
+    scatterLabel: b.values.label,
+    scatterTitle: [...b.values.title] as [string, string],
+    scatterBody: `${b.philosophy.manifesto[0]} ${b.philosophy.manifesto[1]}`,
+    scatterAside: b.philosophy.manifesto[2],
+    scatterImage: photo(i.journalImages.petal),
+    scatterNotes: [...b.values.items, b.ideas[0], b.ideas[2]].map(item => ({ name: item.name, line: item.line })),
+    locationEyebrow: 'Find Us',
+    locationHeading: 'Our Dwarka Lounge',
+    closeEyebrow: 'Begin Your Visit',
+    closeTitle: philosophyPage.close.title,
+    closeCta: philosophyPage.close.book,
+    closeSecondaryCta: 'Explore Services',
+  },
+
+  'services-page': {
+    eyebrow: 'Experiences',
+    title: servicesPage.title,
+    lead: servicesPage.lead,
+    heroImage: photo(e3CategoryCovers['facials-peels']),
+    footnote: servicesPage.footnote,
+    bannerEyebrow: 'Individual Guidance',
+    bannerTitle: 'Not sure where to begin?',
+    bannerBody:
+      'Start with a short consultation. Our team listens to what matters to you, assesses suitability and walks you through what each experience involves.',
+    bannerCta: 'Book a Consultation',
+    categories: defaultServiceCategories,
+  },
+
+  'concerns-page': {
+    eyebrow: 'Start With What You Notice',
+    title: 'Explore By Concern',
+    allLabel: 'All Concerns',
+    cardCta: 'Explore starting point',
+    heroImage: photo(i.hourImages.experience),
+    groups: defaultConcernGroups,
+    footerEyebrow: 'Not sure where to start?',
+    footerTitle: 'Begin with a conversation.',
+    footerCta: 'Book a Consultation',
+  },
+
+  'lounge-page': {
+    eyebrow: loungePage.label,
+    title: loungePage.title,
+    primaryCta: loungePage.cta,
+    whatsAppCta: 'Message on WhatsApp',
+    heroImage: photo(i.environmentImages.recovery),
+    hourLabel: loungePage.hour.label,
+    hourTitle: loungePage.hour.title,
+    hourLead:
+      'Every visit follows an unhurried rhythm: arrive without rush, confirm what suits you today, experience attentive practitioner-led care, and rest before returning to your day.',
+    stepsEyebrow: 'Your Visit, Step by Step',
+    stepsTitle: 'Five Quiet Moments',
+    steps: loungePage.hour.steps.map(step => ({ mark: step.mark, title: step.title, detail: step.detail ?? '' })),
+    filmLocation: 'Dwarka · New Delhi',
+    galleryEyebrow: 'Spaces & Atmosphere',
+    galleryTitle: 'Inside NURÍON',
+    gallery: [
+      { key: 'arrival', title: 'Arrival', image: photo(i.environmentImages.arrival) },
+      { key: 'treatment', title: 'Treatment Suite', image: photo(i.environmentImages.treatment) },
+      { key: 'recovery', title: 'Recovery Sanctuary', image: photo(i.environmentImages.recovery) },
+      { key: 'studio', title: 'Movement Studio', image: photo(i.environmentImages.studio) },
+      { key: 'corridor', title: 'Quiet Suite', image: photo(i.environmentImages.corridor) },
+      { key: 'detail', title: 'Considered Details', image: photo(i.environmentImages.detail) },
+    ],
+    visitEyebrow: 'Practical Details',
+    visitTitle: loungePage.plan.title,
+    bringTerm: loungePage.plan.bring.term,
+    bringValue: loungePage.plan.bring.value ?? 'Nothing. Robes and towels provided.',
+    visitPrimaryCta: 'Book a Consultation',
+    visitSecondaryCta: 'Explore Services',
+  },
+
+  'journal-page': {
+    eyebrow: 'Editorial Guides',
+    title: journalPage.title,
+    heroImage: photo(e3JournalHeroImage),
+    featuredCta: 'Read Article',
+    cardCta: 'Read',
+    editorialNote: journalPage.editorial,
+    draftNote: journalPage.draft,
+    moreEyebrow: 'Continue Reading',
+    moreTitle: 'More from The NURÍON Journal',
+    posts: defaultJournalPosts,
+  },
+
+  'contact-page': {
+    eyebrow: contactPage.label,
+    title: contactPage.title,
+    heroImage: photo(i.peopleImages.consult),
+    cards: [
+      { eyebrow: 'Fastest', title: 'Book a Consultation', body: 'Pick your interest and preferred time in under a minute.', cta: 'Book Now' },
+      { eyebrow: 'Telephone', title: 'Speak with the Lounge', body: 'Call our Dwarka lounge directly during opening hours.', cta: b.loungeDetails.phoneDisplay },
+      { eyebrow: 'WhatsApp', title: 'Message Us', body: 'Questions, service options or rescheduling on WhatsApp.', cta: 'Open WhatsApp' },
+      { eyebrow: 'Email', title: 'Write to Us', body: 'Send inquiries, partnerships or concierge notes by email.', cta: b.loungeDetails.email },
+    ],
+    formEyebrow: 'Write to Us',
+    formTitle: contactPage.question.title,
+    formLeadPrefix: contactPage.question.lead[0],
+    formLeadLink: contactPage.question.lead[1],
+    formLeadSuffix: contactPage.question.lead[2],
+    formSendLabel: contactPage.question.send,
+    formSentTitle: contactPage.question.sent,
+    formAgainLabel: contactPage.question.again,
+    formBackdrop: photo(i.peopleImages.consult),
+    faqsEyebrow: 'Guidance',
+    faqsTitle: contactPage.faqs.title,
+    faqs: defaultContactFaqs,
+    locationEyebrow: 'Locations',
+    locationTitle: 'Dwarka, New Delhi',
   },
 };
 
-type Widen<T> = T extends string ? string extends T ? string : T extends 'move' | 'pause' | 'expert-care' | 'longevity' | keyof typeof i.hourImages | 'wellness' | 'cosmetic' | 'A' | 'B' | 'C' | 'D' | 'E' | 'F' ? T : string : T extends boolean ? boolean : T extends object ? { [K in keyof T]: Widen<T[K]> } : T;
+type Widen<T> = T extends string
+  ? string extends T
+    ? string
+    : T extends
+        | 'move'
+        | 'pause'
+        | 'expert-care'
+        | 'longevity'
+        | keyof typeof i.hourImages
+        | 'wellness'
+        | 'cosmetic'
+        | 'A'
+        | 'B'
+        | 'C'
+        | 'D'
+        | 'E'
+        | 'F'
+        | CategoryId
+        | ServiceSlug
+      ? T
+      : string
+  : T extends boolean
+    ? boolean
+    : T extends object
+      ? { [K in keyof T]: Widen<T[K]> }
+      : T;
+
 export type SiteContent = Widen<typeof defaults>;
 export type ContentKey = keyof SiteContent;
-export type SectionGroup = 'pages' | 'services' | 'other' | 'global' | 'seo';
+export type SectionGroup = 'pages' | 'inner' | 'services' | 'other' | 'global' | 'seo';
 export type Value = string | boolean | Value[] | { [field: string]: Value };
 export type Doc = Record<string, Value>;
 export type MediaSlot = ReturnType<typeof photo>;
-export interface Descriptor { title: string; group: SectionGroup; description: string; anchor?: string; lists?: Record<string, { item: Value; label: string; max: number }>; locked?: string[]; optional?: string[]; archived?: boolean; hidden?: string[] }
+export interface Descriptor {
+  title: string;
+  group: SectionGroup;
+  description: string;
+  anchor?: string;
+  lists?: Record<string, { item: Value; label: string; max: number }>;
+  locked?: string[];
+  optional?: string[];
+  archived?: boolean;
+  hidden?: string[];
+}
 const list = (item: Value, label: string, max = 24) => ({ item, label, max });
 export const catalog: Record<ContentKey, Descriptor> = {
-  hero: { title: 'Opening scene', group: 'pages', anchor: '#top', description: 'Edit the copy over the opening film and the headline below it.', hidden: ['scroll'] },
-  meaning: { title: 'The symbol', group: 'pages', anchor: '#meaning', description: 'Saisei and its three meanings. The artwork and glyphs stay fixed.', locked: ['beats.*.glyph'] },
-  philosophy: { title: 'Philosophy (archived)', group: 'pages', archived: true, description: 'Previous manifesto, no longer shown on the homepage.' },
-  renewal: { title: 'Our philosophy', group: 'pages', anchor: '#philosophy', description: 'Edit the introduction to NURION and the copy above the services marquee.' },
-  about: { title: 'About NURION image', group: 'pages', description: 'Edit the façade image on the About Us page and in its navigation menu.', hidden: ['title', 'copy'] },
-  'popular-services': { title: 'Popular Services', group: 'services', anchor: '#explore', description: 'Edit the featured cards and their images. IV Drip opens an availability inquiry; the other cards link to the service catalogue. The prenatal and facial microneedling images are used only in the catalogue.', locked: ['cards.iv-drips.name', 'cards.iv-drips.summary'] },
-  founder: { title: 'Founder portraits', group: 'pages', description: 'Edit the founder portraits used on the About Us page.', hidden: ['heading', 'profiles.*.name', 'profiles.*.role', 'profiles.*.copy'] },
-  team: { title: 'Considered Care team (archived)', group: 'pages', archived: true, description: 'Former homepage team section, no longer shown.', lists: { profiles: list(h.teamProfile, 'Profile', 12) }, optional: ['profiles.*.name', 'profiles.*.role', 'profiles.*.experience'] },
-  gateways: { title: 'Four doors (archived)', group: 'pages', archived: true, description: 'Previous homepage cards, replaced by Popular Services.', hidden: ['reveal.lines', 'roomImage'] },
-  ideas: { title: 'Ideas & categories (archived)', group: 'pages', archived: true, description: 'No longer shown on the homepage.' },
-  doors: { title: 'Three doors (archived)', group: 'pages', archived: true, description: 'Previous doors, replaced by Four doors.', lists: { 'doors.*.services': list('', 'Offering') }, optional: ['doors.*.note'] },
-  menu: { title: 'Service availability notice', group: 'services', anchor: '#services', description: 'Edit the availability note below the homepage service categories. Descriptions now appear on the category pages.', locked: ['notes.clinician'], hidden: ['divisions', 'label', 'title', 'notes.clinician', 'notes.detail'], lists: { 'divisions.*.services': list(serviceTemplate, 'Service', 40) }, optional: ['divisions.*.services.*.descriptor', ...serviceFields.map(f => `divisions.*.services.*.${f}`)] },
-  'service-panels': { title: 'Services accordion', group: 'services', anchor: '#services', description: 'Edit the short descriptions and arched images for the six panels. Category names follow the NURÍON service menu.', hidden: ['panels.*.name'] },
-  hour: { title: 'The NURION Hour', group: 'pages', description: 'The four stages, their copy and their thumbnail images. The homepage also shows a separate concept film.' },
-  care: { title: 'Care & values (archived)', group: 'other', archived: true, description: 'Previous care journey and values, no longer shown.', lists: { 'care.highlights': list('', 'Highlight', 8) } },
-  people: { title: 'People (archived)', group: 'other', archived: true, description: 'Previous People section, replaced by profiles in Considered Care.' },
-  environment: { title: 'Lounge gallery', group: 'pages', anchor: '#gallery', description: 'The six photos in the horizontal lounge gallery.' },
-  journal: { title: 'Journal introduction', group: 'other', anchor: '#journal', description: 'The heading and image that introduce the Blogs page on the homepage.', hidden: ['categories', 'notice'], lists: { categories: list({ name: '', line: '' }, 'Topic', 16) } },
-  contact: { title: 'Begin a conversation', group: 'pages', anchor: '#contact', description: 'The invitation shared by the contact section and booking drawer, and the contact image.' },
-  finale: { title: 'Closing scene', group: 'pages', description: 'Closing words and the final invitation to book.' },
-  'not-found': { title: 'Page not found', group: 'pages', description: 'The message and return link for missing pages.' },
-  navigation: { title: 'Navigation & booking', group: 'global', description: 'Page names shared by the desktop, mobile and footer menus. Booking opens the booking page.', hidden: ['links'], locked: ['pages.*.href'], lists: { links: list({ label: '', href: '#contact' }, 'Link', 4) } },
-  footer: { title: 'Footer & contact details', group: 'global', description: 'Add verified contact and social links. Blank destinations are not shown.', hidden: ['tagline'], lists: { follow: list({ label: '', href: '' }, 'Channel', 6), legal: list({ label: '', href: '' }, 'Legal link', 4) }, optional: ['visit.*.value', 'contact.*.href', 'follow.*.href', 'legal.*.href'] },
-  notices: { title: 'Shared notices', group: 'other', description: 'Concept imagery and pre-launch notes. Clinical safety notices stay in the public source.' },
-  seo: { title: 'Search & social', group: 'seo', description: 'Page title, description and browser metadata. Some crawlers use the original HTML metadata until it is updated at the host.', optional: ['socialImage', 'canonical'] },
+  hero: {
+    title: 'Opening scene & hero video',
+    group: 'pages',
+    anchor: '#top',
+    description: 'Edit the opening film video, poster image, headline, subtitle and primary calls to action.',
+    hidden: ['scroll'],
+  },
+  meaning: {
+    title: 'The symbol',
+    group: 'pages',
+    anchor: '#meaning',
+    description: 'Saisei and its three meanings. The artwork and glyphs stay fixed.',
+    locked: ['beats.*.glyph'],
+  },
+  philosophy: {
+    title: 'Philosophy (archived)',
+    group: 'pages',
+    archived: true,
+    description: 'Previous manifesto, no longer shown on the homepage.',
+  },
+  renewal: {
+    title: 'Our philosophy & marquee',
+    group: 'pages',
+    anchor: '#philosophy',
+    description: 'Edit the introduction to NURÍON, Considered Care copy and scrolling service marquee items.',
+    lists: { marqueeItems: list('', 'Marquee item', 30) },
+  },
+  about: {
+    title: 'About NURÍON façade image',
+    group: 'pages',
+    description: 'Edit the façade image and short summary used on the About Us page and navigation preview.',
+  },
+  'popular-services': {
+    title: 'Popular Services',
+    group: 'services',
+    anchor: '#explore',
+    description: 'Edit all featured Popular Services cards, descriptions and photos.',
+  },
+  founder: {
+    title: 'Founders & portraits',
+    group: 'inner',
+    description: 'Edit founder names, roles, focus areas, biographies and portraits on the About Us page.',
+    optional: ['profiles.*.focus'],
+  },
+  team: {
+    title: 'Considered Care team (archived)',
+    group: 'pages',
+    archived: true,
+    description: 'Former homepage team section, no longer shown.',
+    lists: { profiles: list(h.teamProfile, 'Profile', 12) },
+    optional: ['profiles.*.name', 'profiles.*.role', 'profiles.*.experience'],
+  },
+  gateways: {
+    title: 'Four doors (archived)',
+    group: 'pages',
+    archived: true,
+    description: 'Previous homepage cards, replaced by Popular Services.',
+    hidden: ['reveal.lines', 'roomImage'],
+  },
+  ideas: {
+    title: 'Ideas & categories (archived)',
+    group: 'pages',
+    archived: true,
+    description: 'No longer shown on the homepage.',
+  },
+  doors: {
+    title: 'Three doors (archived)',
+    group: 'pages',
+    archived: true,
+    description: 'Previous doors, replaced by Four doors.',
+    lists: { 'doors.*.services': list('', 'Offering') },
+    optional: ['doors.*.note'],
+  },
+  menu: {
+    title: 'Service availability notice',
+    group: 'services',
+    anchor: '#services',
+    description: 'Edit the availability note below the homepage service categories.',
+    locked: ['notes.clinician'],
+    hidden: ['divisions', 'label', 'title', 'notes.clinician', 'notes.detail'],
+    lists: { 'divisions.*.services': list(serviceTemplate, 'Service', 40) },
+    optional: ['divisions.*.services.*.descriptor', ...serviceFields.map(f => `divisions.*.services.*.${f}`)],
+  },
+  'service-panels': {
+    title: 'Homepage experiences accordion',
+    group: 'services',
+    anchor: '#services',
+    description: 'Edit the heading, descriptions, button labels and arched images for the six homepage experience panels.',
+  },
+  hour: {
+    title: 'The NURÍON Hour film',
+    group: 'pages',
+    description: 'Edit The NURÍON Hour film video, poster image, heading and four stages shown on the homepage and Lounge page.',
+  },
+  care: {
+    title: 'Care & values (archived)',
+    group: 'other',
+    archived: true,
+    description: 'Previous care journey and values, no longer shown.',
+    lists: { 'care.highlights': list('', 'Highlight', 8) },
+  },
+  people: {
+    title: 'People (archived)',
+    group: 'other',
+    archived: true,
+    description: 'Previous People section, replaced by profiles in Considered Care.',
+  },
+  environment: {
+    title: 'Inside NURÍON gallery',
+    group: 'pages',
+    anchor: '#gallery',
+    description: 'Edit the heading, button label and six photos in the horizontal homepage gallery.',
+  },
+  stories: {
+    title: 'Spaces & atmosphere carousel',
+    group: 'pages',
+    anchor: '#client-stories',
+    description: 'Edit the six preview cards, titles, poster images and optional custom video clips in the homepage carousel.',
+  },
+  journal: {
+    title: 'Homepage journal teaser',
+    group: 'pages',
+    anchor: '#journal',
+    description: 'Edit the heading, intro copy, button label and photo introducing The NURÍON Journal on the homepage.',
+    hidden: ['categories', 'notice'],
+    lists: { categories: list({ name: '', line: '' }, 'Topic', 16) },
+  },
+  contact: {
+    title: 'Begin a conversation',
+    group: 'pages',
+    anchor: '#contact',
+    description: 'Edit the homepage contact section, invitation copy, CTA and photo.',
+  },
+  finale: {
+    title: 'Closing scene',
+    group: 'pages',
+    description: 'Closing words and the final invitation to book.',
+  },
+  'not-found': {
+    title: 'Page not found (404)',
+    group: 'pages',
+    description: 'The heading and return links shown when a page address is missing.',
+    optional: ['emphasis'],
+  },
+  navigation: {
+    title: 'Navigation & booking buttons',
+    group: 'global',
+    description: 'Page names and booking button labels shared by the header, mobile menu and footer.',
+    hidden: ['links'],
+    locked: ['pages.*.href'],
+    lists: { links: list({ label: '', href: '#contact' }, 'Link', 4) },
+  },
+  footer: {
+    title: 'Footer & contact details',
+    group: 'global',
+    description: 'Edit address, phone, WhatsApp, email, tagline, social channels and legal links across the entire website.',
+    hidden: ['tagline'],
+    lists: { follow: list({ label: '', href: '' }, 'Channel', 6), legal: list({ label: '', href: '' }, 'Legal link', 4) },
+    optional: ['visit.*.value', 'contact.*.href', 'follow.*.href', 'legal.*.href'],
+  },
+  notices: {
+    title: 'Shared notices',
+    group: 'other',
+    description: 'Concept imagery and pre-launch notes. Clinical safety notices stay in the public source.',
+  },
+  seo: {
+    title: 'Search & social metadata',
+    group: 'seo',
+    description: 'Page title, description, canonical URL and social share metadata.',
+    optional: ['socialImage', 'canonical'],
+  },
+
+  // Inner pages
+  'about-page': {
+    title: 'About Us page',
+    group: 'inner',
+    description: 'Edit all sections, beliefs, care steps, manifesto, scatter notes and photos on /about.',
+    locked: ['beliefs.*.mark', 'careSteps.*.mark'],
+  },
+  'services-page': {
+    title: 'Services directory & detail pages',
+    group: 'services',
+    description: 'Edit all 7 service categories, category cover photos, and all 61 service titles, descriptions, durations and images.',
+    locked: ['categories.*.id', 'categories.*.services.*.slug'],
+    optional: ['categories.*.consultation', 'categories.*.services.*.duration'],
+  },
+  'concerns-page': {
+    title: 'Explore by Concern page',
+    group: 'inner',
+    description: 'Edit the concern groups, descriptions, linked services and photos on /concerns.',
+    locked: ['groups.*.id', 'groups.*.concerns.*.categoryId', 'groups.*.concerns.*.slug'],
+  },
+  'lounge-page': {
+    title: 'The Lounge page',
+    group: 'inner',
+    description: 'Edit the hero, 5 visit moments, spaces gallery photos and practical visit details on /lounge.',
+    locked: ['steps.*.mark', 'gallery.*.key'],
+  },
+  'journal-page': {
+    title: 'Journal & articles',
+    group: 'inner',
+    description: 'Edit the Journal landing page and every article headline, summary, body copy and cover photo on /blogs.',
+    locked: ['posts.*.slug'],
+    lists: {
+      posts: list(
+        {
+          slug: 'new-article',
+          topic: 'Wellness',
+          title: 'New Article Title',
+          dek: 'Short editorial summary for the article card.',
+          bodyText: 'Write your article paragraphs here.\n\n## Section Heading\n\nSeparate paragraphs with blank lines.',
+          image: photo(e3JournalHeroImage),
+        },
+        'Article',
+        40,
+      ),
+    },
+  },
+  'contact-page': {
+    title: 'Contact & FAQs page',
+    group: 'inner',
+    description: 'Edit the 4 contact cards, inquiry form headings, backdrop image and FAQ accordion on /contact.',
+    lists: { faqs: list({ q: '', a: '' }, 'FAQ', 20) },
+    optional: ['faqs.*.a', 'formLeadSuffix'],
+  },
 };
 
-export const anchors = ['#top', '#meaning', '#philosophy', '#about', '#founder', '#explore', '#services', '#experiences', '#team', '#gallery', '#journal', '#contact', '#main'];
+export const anchors = ['#top', '#meaning', '#philosophy', '#about', '#founder', '#explore', '#services', '#experiences', '#team', '#gallery', '#client-stories', '#journal', '#contact', '#main'];
 export const assetPath = /^cms-media:(images|videos)\/[a-f0-9-]+\.(webp|jpg|png|avif|gif|mp4|webm)$/;
 export const wildcard = (path: string) => path.replace(/(^|\.)\d+(?=\.|$)/g, '$1*');
 export const isKey = (key: string): key is ContentKey => Object.prototype.hasOwnProperty.call(catalog, key);
-export const isLocked = (key: ContentKey, path: string) => /(^|\.)(id|index|letter|kind)$/.test(path) || catalog[key].locked?.includes(wildcard(path));
-export const isOptional = (key: ContentKey, path: string) => /(^|\.)url$/.test(path) || catalog[key].optional?.includes(wildcard(path));
-export const fieldLimit = (path: string) => /(?:href|url|canonical|socialImage|exploreHref)$/.test(path) ? 4096 : /(?:label|name|heading|title(?:\.\d+)?|cta|Cta|emphasis)$/.test(path) ? 150 : 1600;
+export const isLocked = (key: ContentKey, path: string) => /(^|\.)(id|index|letter|kind|key)$/.test(path) || catalog[key].locked?.includes(wildcard(path));
+export const isOptional = (key: ContentKey, path: string) => /(^|\.)(url|videoUrl)$/.test(path) || catalog[key].optional?.includes(wildcard(path));
+export const fieldLimit = (path: string) => {
+  if (/(?:href|url|videoUrl|canonical|socialImage|exploreHref)$/.test(path)) return 4096;
+  if (/(?:bodyText|body|copy|bio|text|answer|detail|summary|intro|dek|blurb|footnote|lead|subtitle|paragraphs|manifesto|ethosCopy|symbolCopy|bannerBody|hourLead|scatterBody)$/.test(path)) return 12000;
+  if (/(?:label|name|heading|title(?:\.\d+)?|cta|Cta|emphasis|eyebrow|topic|mark|duration)$/.test(path)) return 180;
+  return 2400;
+};
 export function httpsUrl(value: string): boolean {
   try { const url = new URL(value); return url.protocol === 'https:' && !!url.hostname && !url.username && !url.password && !/[\s\\]/.test(value); } catch { return false; }
 }
@@ -122,6 +720,7 @@ export function validField(key: ContentKey, path: string, value: string): boolea
   if (!value.trim()) return !!isOptional(key, path);
   if (value.length > fieldLimit(path)) return false;
   if (field === 'url') return (assetPath.test(value) && value.startsWith('cms-media:images/')) || httpsUrl(value);
+  if (field === 'videoUrl') return (assetPath.test(value) && value.startsWith('cms-media:videos/')) || httpsUrl(value);
   if (field === 'href') return validLink(value);
   if (field === 'exploreHref') return anchors.includes(value);
   if (field === 'canonical' || field === 'socialImage') return httpsUrl(value);

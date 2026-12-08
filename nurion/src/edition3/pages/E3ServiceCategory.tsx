@@ -1,9 +1,9 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
+import { SiteImage, useContent } from "@/cms/public";
 import { careNotice } from "@/content/brand";
 import { categoryHref, serviceAnchorAliases } from "@/content/catalogue";
-import { conceptSources } from "@/content/imagery";
 
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3PageHeader } from "../components/E3PageHeader";
@@ -15,27 +15,36 @@ import { E3NotFound } from "./E3NotFound";
 function E3ServiceCategoryContent() {
   const { category } = useParams();
   const { openBooking } = useE3Booking();
+  const servicesDoc = useContent("services-page");
   const area = e3Catalogue.find((c) => c.id === category);
 
   if (!area) return <E3NotFound />;
 
+  const cmsArea = servicesDoc.categories.find((c) => c.id === area.id);
+  const areaName = cmsArea?.name || area.name;
+  const areaConsultation = cmsArea?.consultation || area.consultation;
+
   return (
     <>
       <E3PageHeader
-        eyebrow="NURÍON · Services"
-        title={area.name}
+        eyebrow={servicesDoc.eyebrow || "NURÍON · Services"}
+        title={areaName}
         image={categoryCoverImage(area)}
+        slot={cmsArea?.cover}
       >
         <div className="e3-filter-bar" aria-label="Switch service category">
-          {e3Catalogue.map((cat) => (
-            <Link
-              key={cat.id}
-              to={categoryHref(cat.id)}
-              className={`e3-filter-pill${cat.id === area.id ? " is-active" : ""}`}
-            >
-              {cat.name}
-            </Link>
-          ))}
+          {e3Catalogue.map((cat) => {
+            const cmsCat = servicesDoc.categories.find((c) => c.id === cat.id);
+            return (
+              <Link
+                key={cat.id}
+                to={categoryHref(cat.id)}
+                className={`e3-filter-pill${cat.id === area.id ? " is-active" : ""}`}
+              >
+                {cmsCat?.name || cat.name}
+              </Link>
+            );
+          })}
         </div>
       </E3PageHeader>
 
@@ -63,11 +72,11 @@ function E3ServiceCategoryContent() {
                   openBooking({
                     interest: area.door,
                     category: area.id,
-                    heading: area.consultation,
+                    heading: areaConsultation,
                   })
                 }
               >
-                <span>{area.consultation}</span>
+                <span>{areaConsultation}</span>
                 <ArrowRight size={15} />
               </button>
               <Link to="/contact#question" className="e3-btn e3-btn--outline">
@@ -78,8 +87,12 @@ function E3ServiceCategoryContent() {
 
           <div className="e3-card-grid-3">
             {area.services.map((svc, idx) => {
+              const cmsSvc = cmsArea?.services.find((s) => s.slug === svc.slug);
+              const title = cmsSvc?.title || svc.title;
+              const tagline = cmsSvc?.tagline || svc.tagline;
+              const intro = cmsSvc?.intro || svc.intro;
+              const duration = cmsSvc?.duration || svc.duration;
               const photo = e3ServicePhoto(svc.slug);
-              const img = conceptSources(photo);
               const aliases = serviceAnchorAliases(svc.slug);
               return (
                 <E3Reveal key={svc.slug} delay={idx * 45}>
@@ -93,23 +106,28 @@ function E3ServiceCategoryContent() {
                       <span key={alias} id={alias} style={{ position: "absolute" }} aria-hidden="true" />
                     ))}
                     <div className="e3-card__media">
-                      <img
-                        src={img.src}
-                        srcSet={img.srcSet}
+                      <SiteImage
+                        image={photo}
+                        slot={
+                          cmsSvc?.image ?? {
+                            url: "",
+                            alt: photo.shows,
+                            focus: photo.focus ?? "50% 50%",
+                            concept: photo.concept !== false,
+                          }
+                        }
                         sizes="(max-width: 640px) 100vw, 33vw"
-                        alt={img.alt}
                         loading="lazy"
-                        style={photo.focus ? { objectPosition: photo.focus } : undefined}
                       />
                       <span className="e3-card__badge">
                         <span className="e3-card__badge-dot" aria-hidden="true" />
-                        <span>{svc.duration ?? area.name}</span>
+                        <span>{duration || areaName}</span>
                       </span>
                     </div>
 
                     <div className="e3-card__body">
                       <h2 className="e3-card__title" style={{ fontSize: 26 }}>
-                        {svc.title}
+                        {title}
                       </h2>
                       <p
                         style={{
@@ -119,9 +137,9 @@ function E3ServiceCategoryContent() {
                           margin: "6px 0 0",
                         }}
                       >
-                        {svc.tagline}
+                        {tagline}
                       </p>
-                      <p className="e3-card__text">{svc.intro}</p>
+                      <p className="e3-card__text">{intro}</p>
 
                       {svc.sections.length > 0 ? (
                         <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
@@ -148,7 +166,7 @@ function E3ServiceCategoryContent() {
                       ) : null}
 
                       <div className="e3-card__foot">
-                        <span>Inquire about {svc.title}</span>
+                        <span>Inquire about {title}</span>
                         <span className="e3-arrow-circle" aria-hidden="true">
                           <ArrowRight size={15} />
                         </span>

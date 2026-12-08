@@ -13,7 +13,7 @@ import { E3ScatterHeading } from "../components/E3ScatterHeading";
 const IMAGES = ["arrival", "corridor", "studio", "recovery", "treatment", "detail"] as const;
 
 export function E3EnvironmentSection() {
-  const { images, label } = useContent("environment");
+  const { images, label, exploreCta } = useContent("environment");
   const [autoScroll] = useState(() =>
     AutoScroll({
       direction: "forward",
@@ -157,7 +157,7 @@ export function E3EnvironmentSection() {
         </div>
       </div>
       <div className="wrap section-book">
-        <Button variant="outline" href="/lounge">Explore The Lounge</Button>
+        <Button variant="outline" href="/lounge">{exploreCta || "Explore The Lounge"}</Button>
       </div>
     </section>
   );

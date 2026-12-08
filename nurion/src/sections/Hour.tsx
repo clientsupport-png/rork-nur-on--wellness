@@ -2,7 +2,7 @@ import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { BookVisit } from "@/components/BookVisit";
-import { useContent } from "@/cms/public";
+import { useContent, useMediaUrl, useVideoUrl } from "@/cms/public";
 import { HOUR_CUTS, HOUR_PLAYBACK, HOUR_RATE } from "@/content/hourFilm";
 import { E3ScatterHeading } from "@/edition3/components/E3ScatterHeading";
 import { E3ScrambleText } from "@/edition3/components/E3ScrambleText";
@@ -24,6 +24,8 @@ function wasInterrupted(error: unknown) {
 
 export function Hour() {
   const hour = useContent("hour");
+  const filmSrc = useVideoUrl(hour.videoUrl, HOUR_PLAYBACK);
+  const posterSrc = useMediaUrl(hour.poster) ?? POSTER;
   const player = useRef<HTMLVideoElement>(null);
   const preference = useRef<"auto" | "play" | "pause">("auto");
   const autoplayBlocked = useRef(false);
@@ -35,6 +37,11 @@ export function Hour() {
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
   const staticStages = failed || (reduced && !hasPlayed);
   const active = playback !== "paused";
+
+  useEffect(() => {
+    setFailed(false);
+    setNotice("");
+  }, [filmSrc]);
 
   useEffect(() => {
     const video = player.current;
@@ -64,7 +71,7 @@ export function Hour() {
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [reduced]);
+  }, [reduced, filmSrc]);
 
   const togglePlayback = () => {
     const video = player.current;
@@ -97,7 +104,7 @@ export function Hour() {
           <BookVisit dark className="hour__book" />
         </header>
         <div className="hour__picture" aria-hidden="true">
-          <video ref={player} className="hour__film" src={HOUR_PLAYBACK} poster={POSTER}
+          <video key={filmSrc} ref={player} className="hour__film" src={filmSrc} poster={posterSrc}
             width={1600} height={900} preload="none" muted playsInline loop
             onPlay={() => setPlayback("loading")}
             onPlaying={() => {

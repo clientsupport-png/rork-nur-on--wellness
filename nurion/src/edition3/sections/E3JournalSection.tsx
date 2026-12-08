@@ -1,7 +1,6 @@
 import { Button } from "@/components/Button";
 import { Picture } from "@/components/Picture";
 import { useContent } from "@/cms/public";
-import { localSlot } from "@/content/visit";
 
 import { E3Reveal } from "../components/E3Reveal";
 import { E3ScatterHeading } from "../components/E3ScatterHeading";
@@ -17,7 +16,7 @@ export function E3JournalSection() {
           <Picture
             className="journal__pic"
             image={e3JournalHeroImage}
-            slot={localSlot(e3JournalHeroImage)}
+            slot={journal.images.water}
             ratio="1 / 1"
             sizes="(min-width: 760px) 46vw, 92vw"
             drift={0}
@@ -25,7 +24,7 @@ export function E3JournalSection() {
         </E3Reveal>
         <div className="journal__intro">
           <p className="t-label">
-            <E3ScrambleText text="Editorial Guides" trigger="view" replayOnHover duration={720} />
+            <E3ScrambleText text={journal.eyebrow || "Editorial Guides"} trigger="view" replayOnHover duration={720} />
           </p>
           <E3ScatterHeading
             as="h2"
@@ -37,11 +36,12 @@ export function E3JournalSection() {
           />
           <E3Reveal delay={90}>
             <p className="journal__lead">
-              Step into the world of NURÍON, where considered aesthetics meets everyday movement and restorative calm.
-              The NURÍON Journal shares plain-spoken guides, practical questions to bring to your first consultation,
-              and grounded perspectives on skin, heat, cold and habits.
+              {journal.lead ||
+                "Step into the world of NURÍON, where considered aesthetics meets everyday movement and restorative calm. The NURÍON Journal shares plain-spoken guides, practical questions to bring to your first consultation, and grounded perspectives on skin, heat, cold and habits."}
             </p>
-            <Button variant="outline" href="/blogs">Discover The NURÍON Journal</Button>
+            <Button variant="outline" href="/blogs">
+              {journal.cta || "Discover The NURÍON Journal"}
+            </Button>
           </E3Reveal>
         </div>
       </div>

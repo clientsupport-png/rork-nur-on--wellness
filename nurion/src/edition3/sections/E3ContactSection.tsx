@@ -11,11 +11,11 @@ import {
   User,
 } from "lucide-react";
 
-import { useContent } from "@/cms/public";
+import { SiteImage, useContent } from "@/cms/public";
 import { useConsultation } from "@/components/consultation/useConsultation";
 import { Emblem } from "@/components/Logo";
 import { careNotice, loungeDetails } from "@/content/brand";
-import { conceptSources, contactImage } from "@/content/imagery";
+import { contactImage } from "@/content/imagery";
 import { bookPage } from "@/content/visit";
 import { CONTACT_FORM_ID, contactInterest } from "@/lib/contactLink";
 
@@ -28,6 +28,15 @@ import { e3Catalogue } from "../data";
  */
 export function E3ContactSection() {
   const conversation = useContent("contact");
+  const footer = useContent("footer");
+  const servicesDoc = useContent("services-page");
+  const categories = servicesDoc.categories.length > 0 ? servicesDoc.categories : e3Catalogue;
+  const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
+  const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
+  const emailHref = footer.contact[2]?.href || (footer.email ? `mailto:${footer.email}` : loungeDetails.emailHref);
+  const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
+  const emailDisplay = footer.email || loungeDetails.email;
+
   const consultation = useConsultation(contactInterest(window.location.search), {
     kind: "consultation",
     emailOptional: true,
@@ -43,9 +52,8 @@ export function E3ContactSection() {
   } = form;
 
   const selectedCategoryId = watch("category");
-  const selectedCategory = e3Catalogue.find((c) => c.id === selectedCategoryId);
+  const selectedCategory = categories.find((c) => c.id === selectedCategoryId);
   const sending = status === "sending";
-  const backdrop = conceptSources(contactImage);
 
   return (
     <section
@@ -56,9 +64,9 @@ export function E3ContactSection() {
     >
       {/* Diffused editorial photo backdrop */}
       <div className="e3-contact-glass-section__bg" aria-hidden="true">
-        <img
-          src={backdrop.src}
-          srcSet={backdrop.srcSet}
+        <SiteImage
+          image={contactImage}
+          slot={conversation.image}
           sizes="100vw"
           alt=""
           loading="lazy"
@@ -80,7 +88,7 @@ export function E3ContactSection() {
               <div className="e3-glass-emblem-wrap" aria-hidden="true">
                 <Emblem className="e3-glass-emblem" />
               </div>
-              <p className="e3-glass-eyebrow">Contact · NURÍON Lounge</p>
+              <p className="e3-glass-eyebrow">{conversation.eyebrow || "Contact · NURÍON Lounge"}</p>
               <h2 id="contact-title" className="e3-glass-title">
                 {conversation.title.join(" ")}
               </h2>
@@ -122,7 +130,7 @@ export function E3ContactSection() {
                         })}
                       >
                         <option value="">Not sure yet</option>
-                        {e3Catalogue.map((area) => (
+                        {categories.map((area) => (
                           <option key={area.id} value={area.id}>
                             {area.name}
                           </option>
@@ -256,19 +264,19 @@ export function E3ContactSection() {
                   <div className="e3-form-error" role="alert">
                     We could not submit right now. Please message us on{" "}
                     <a
-                      href={loungeDetails.whatsAppHref}
+                      href={whatsAppHref}
                       target="_blank"
                       rel="noreferrer"
                       style={{ textDecoration: "underline", fontWeight: 600 }}
                     >
-                      WhatsApp ({loungeDetails.phoneDisplay})
+                      WhatsApp ({phoneDisplay})
                     </a>{" "}
                     or email{" "}
                     <a
-                      href={loungeDetails.emailHref}
+                      href={emailHref}
                       style={{ textDecoration: "underline", fontWeight: 600 }}
                     >
-                      {loungeDetails.email}
+                      {emailDisplay}
                     </a>
                     .
                   </div>
@@ -279,29 +287,29 @@ export function E3ContactSection() {
                   className="e3-btn e3-btn--glass-cta"
                   disabled={sending}
                 >
-                  <span>{sending ? bookPage.sending : "Request a Consultation"}</span>
+                  <span>{sending ? bookPage.sending : conversation.cta || "Request a Consultation"}</span>
                   <ArrowRight size={17} />
                 </button>
 
                 <div className="e3-glass-footer-links">
-                  <a href={loungeDetails.phoneHref} className="e3-glass-quicklink">
+                  <a href={phoneHref} className="e3-glass-quicklink">
                     <Phone size={14} />
-                    <span>{loungeDetails.phoneDisplay}</span>
+                    <span>{phoneDisplay}</span>
                   </a>
                   <span className="e3-glass-footer-sep" aria-hidden="true">·</span>
                   <a
-                    href={loungeDetails.whatsAppHref}
+                    href={whatsAppHref}
                     target="_blank"
                     rel="noreferrer"
                     className="e3-glass-quicklink"
                   >
                     <MessageCircle size={14} />
-                    <span>WhatsApp Concierge</span>
+                    <span>{footer.whatsAppLabel || "WhatsApp Concierge"}</span>
                   </a>
                   <span className="e3-glass-footer-sep" aria-hidden="true">·</span>
-                  <a href={loungeDetails.emailHref} className="e3-glass-quicklink">
+                  <a href={emailHref} className="e3-glass-quicklink">
                     <Mail size={14} />
-                    <span>{loungeDetails.email}</span>
+                    <span>{emailDisplay}</span>
                   </a>
                 </div>
 

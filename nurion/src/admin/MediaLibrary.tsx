@@ -64,7 +64,7 @@ export function MediaLibrary({ workspace, refresh }: { workspace: Workspace; ref
     } catch (error) { setMessage({ text: errorText(error), error: true }); }
   }
   return <>
-    <div className="studio-heading"><div><p className="studio-kicker">Assets</p><h1>Media library</h1><p>Manage the images used across the site, or keep videos ready for future use.</p></div>
+    <div className="studio-heading"><div><p className="studio-kicker">Assets</p><h1>Media library</h1><p>Manage the images and videos used across the homepage, stories and inner pages.</p></div>
       <div className="studio-actions">
         <button className="studio-button" disabled={busy} onClick={() => setExternal(v => !v)}><Link2 size={16} /> Hosted video</button>
         <label className="studio-button studio-primary studio-upload"><Upload size={16} /> {busy ? 'Working…' : 'Upload file'}<input type="file" aria-label="Upload file" disabled={busy} accept="image/webp,image/jpeg,image/png,image/avif,image/gif,video/mp4,video/webm" onChange={e => {

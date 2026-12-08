@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { ArrowRight, ArrowUpRight, BookOpen, CircleHelp, Clock3, FileText, Globe2, Image, Inbox, LayoutGrid, Link2, ListTree, LogOut, Settings2, Shield, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, CircleHelp, Clock3, FileText, Globe2, Image, Inbox, Layers, LayoutGrid, Link2, ListTree, LogOut, Settings2, Shield, type LucideIcon } from 'lucide-react';
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { db, errorText, loadWorkspace, type Workspace } from '@/cms/editor-api';
 import { catalog, isKey, type ContentKey, type SectionGroup } from '@/cms/registry';
@@ -14,11 +14,12 @@ import './studio.css';
 const sections: { id: string; label: string; Icon: LucideIcon; intro?: string }[] = [
   { id: '', label: 'Overview', Icon: LayoutGrid },
   { id: 'requests', label: 'Requests', Icon: Inbox },
-  { id: 'pages', label: 'Website pages', Icon: FileText, intro: 'Edit the existing homepage sections and the page visitors see when a link is missing.' },
+  { id: 'pages', label: 'Homepage', Icon: FileText, intro: 'Edit the homepage hero video, sections, stories and the 404 page.' },
+  { id: 'inner', label: 'Inner pages', Icon: Layers, intro: 'Edit About Us, Explore By Concern, The Lounge, The NURÍON Journal articles and Contact & FAQs.' },
   { id: 'media', label: 'Media library', Icon: Image },
-  { id: 'services', label: 'Services', Icon: ListTree, intro: 'Maintain the experience menu without changing how visitors browse it.' },
-  { id: 'other', label: 'Other website content', Icon: BookOpen, intro: 'Update the care, people and journal information already on the website.' },
-  { id: 'global', label: 'Navigation & footer', Icon: Link2, intro: 'Change the shared links, booking label and contact information.' },
+  { id: 'services', label: 'Services', Icon: ListTree, intro: 'Edit Popular Services, the 7 service categories, and all 61 service cards & detail pages.' },
+  { id: 'other', label: 'Other website content', Icon: BookOpen, intro: 'Update the shared founders, team, values and care information used across pages.' },
+  { id: 'global', label: 'Navigation & footer', Icon: Link2, intro: 'Change the shared links, booking buttons and contact information.' },
   { id: 'seo', label: 'SEO & settings', Icon: Globe2, intro: 'Manage the title and descriptions that identify NURION online.' },
   { id: 'settings', label: 'Admin settings', Icon: Shield },
 ];
@@ -140,7 +141,7 @@ function Studio({ session }: { session: Session }) {
         {error ? <div className="studio-panel studio-empty"><h1>Couldn’t load the studio</h1><p role="alert">{error}</p><button className="studio-button" onClick={load}>Try again</button></div> : !workspace ? <div className="studio-panel studio-empty" role="status">Loading your workspace…</div> :
           <Routes>
             <Route index element={<Overview workspace={workspace} />} />
-            {(['pages', 'services', 'other', 'global', 'seo'] as const).map(group => <Route key={group} path={group} element={<SectionPage group={group} workspace={workspace} />} />)}
+            {(['pages', 'inner', 'services', 'other', 'global', 'seo'] as const).map(group => <Route key={group} path={group} element={<SectionPage group={group} workspace={workspace} />} />)}
             <Route path="requests" element={<Requests />} />
             <Route path="media" element={<MediaLibrary workspace={workspace} refresh={refresh} />} />
             <Route path="edit/:key" element={<EditRoute {...{ workspace, refresh, session }} />} />

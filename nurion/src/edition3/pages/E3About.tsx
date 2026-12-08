@@ -1,6 +1,7 @@
 import { RotateCw } from "lucide-react";
 import { useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { SiteImage, useContent } from "@/cms/public";
+import type { MediaSlot } from "@/cms/registry";
 import { Button } from "@/components/Button";
 import { Kanji } from "@/components/Kanji";
 import { Emblem } from "@/components/Logo";
@@ -47,16 +48,24 @@ function AboutPhoto({
   row,
   scene,
   image,
+  slot,
   titleId,
   children,
 }: {
   row: number;
   scene: "hero" | "symbol" | "feature" | "close";
   image: ConceptImage;
+  slot?: MediaSlot;
   titleId: string;
   children: ReactNode;
 }) {
   const hero = scene === "hero";
+  const resolvedSlot = slot
+    ? {
+        ...slot,
+        focus: slot.url ? slot.focus : (image.focus ?? slot.focus),
+      }
+    : localSlot(image);
   return (
     <>
       <div
@@ -66,7 +75,7 @@ function AboutPhoto({
       >
         <SiteImage
           image={image}
-          slot={localSlot(image)}
+          slot={resolvedSlot}
           sizes="100vw"
           decoding="async"
           loading={hero ? "eager" : "lazy"}
@@ -86,6 +95,9 @@ function AboutPhoto({
 }
 
 function Principles() {
+  const aboutPage = useContent("about-page");
+  const environment = useContent("environment");
+
   return (
     <section
       className="about-layer about-principles"
@@ -94,24 +106,36 @@ function Principles() {
     >
       <div className="about-principles__inner about-inset">
         <header className="about-principles__head about-heading">
-          <p className="t-label">NURÍON Ethos</p>
+          <p className="t-label">{aboutPage.principlesEyebrow || "NURÍON Ethos"}</p>
           <h2 id="about-principles-title" className="about-title">
-            Considered Care
+            {aboutPage.principlesTitle || "Considered Care"}
           </h2>
           <Button variant="outline" href="/services">
-            Explore Services
+            {aboutPage.closeSecondaryCta || "Explore Services"}
           </Button>
         </header>
         <div className="about-principles__cards">
           {[
-            { id: "beliefs-title", image: environmentImages.corridor, ...philosophy.beliefs },
-            { id: "care-title", image: e3AboutConsideredCareImage, ...philosophy.care },
-          ].map(({ id, image, title, items }) => (
+            {
+              id: "beliefs-title",
+              image: environmentImages.corridor,
+              slot: environment.images.corridor,
+              title: aboutPage.beliefsTitle || philosophy.beliefs.title,
+              items: aboutPage.beliefs.length > 0 ? aboutPage.beliefs : philosophy.beliefs.items,
+            },
+            {
+              id: "care-title",
+              image: e3AboutConsideredCareImage,
+              slot: localSlot(e3AboutConsideredCareImage),
+              title: aboutPage.careTitle || philosophy.care.title,
+              items: aboutPage.careSteps.length > 0 ? aboutPage.careSteps : philosophy.care.items,
+            },
+          ].map(({ id, image, slot, title, items }) => (
             <div className="about-principle" key={id}>
               <div className="about-principle__image">
                 <SiteImage
                   image={image}
-                  slot={localSlot(image)}
+                  slot={slot}
                   sizes="(min-width: 1440px) 690px, (min-width: 760px) 52vw, 91vw"
                   loading="lazy"
                   decoding="async"
@@ -119,11 +143,11 @@ function Principles() {
               </div>
               <h3 id={id}>{title}</h3>
               <ol role="list">
-                {items.map(({ mark, title, detail }) => (
-                  <li key={mark}>
+                {items.map(({ mark, title: itemTitle, detail }, idx) => (
+                  <li key={`${idx}-${mark}`}>
                     <span className="t-label">{mark}</span>
                     <div>
-                      <h4>{title}</h4>
+                      <h4>{itemTitle}</h4>
                       <p>{detail}</p>
                     </div>
                   </li>
@@ -139,11 +163,20 @@ function Principles() {
 
 function E3AboutContent() {
   const { openBooking } = useE3Booking();
+  const aboutPage = useContent("about-page");
   const { image: facade } = useContent("about");
+  const doorsDoc = useContent("doors");
+  const footer = useContent("footer");
   const { heading: foundersHeading, profiles } = useContent("founder");
   const { imageryNotice } = useContent("notices");
   const story = useAboutMotion();
   const [flippedFounders, setFlippedFounders] = useState<Record<string, boolean>>({});
+  const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
+  const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
+  const symbolParagraphs = (aboutPage.symbolCopy || "")
+    .split(/\n\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
 
   const toggleFounder = (name: string) => {
     setFlippedFounders((prev) => ({ ...prev, [name]: !prev[name] }));
@@ -167,15 +200,21 @@ function E3AboutContent() {
   return (
     <main id="main" className="home-main">
       <div className="e3-about-story" ref={story}>
-        <AboutPhoto row={1} scene="hero" image={e3AboutHeroBanner} titleId="about-hero-title">
+        <AboutPhoto
+          row={1}
+          scene="hero"
+          image={e3AboutHeroBanner}
+          slot={aboutPage.heroImage}
+          titleId="about-hero-title"
+        >
           <div className="about-hero__inner">
             <header className="about-hero__head">
               <Crumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
               <h1 className="about-title" id="about-hero-title">
-                {philosophy.title}
+                {aboutPage.heroTitle || philosophy.title}
               </h1>
-              <a className="about-quiet-link" href={loungeDetails.phoneHref}>
-                {loungeDetails.phoneDisplay}
+              <a className="about-quiet-link" href={phoneHref}>
+                {phoneDisplay}
               </a>
             </header>
             <nav className="about-hero__nav" aria-label="On this page">
@@ -229,39 +268,55 @@ function E3AboutContent() {
           </div>
           <div className="about-philosophy__copy about-heading">
             <p className="about-philosophy__line t-label">
-              <span>{philosophy.label}</span>
-              <span>Dwarka, New Delhi</span>
+              <span>{aboutPage.heroLabel || philosophy.label}</span>
+              <span>{footer.location || "Dwarka, New Delhi"}</span>
             </p>
             <h2 id="philosophy-title" className="about-title">
-              {philosophy.title}
+              {aboutPage.ethosHeading || philosophy.title}
             </h2>
-            <p className="about-copy">{philosophy.lead}</p>
+            <p className="about-copy">{aboutPage.heroLead || philosophy.lead}</p>
             <Button variant="outline" arrow="down" href="#founders">
               Our Founders
             </Button>
           </div>
         </section>
 
-        <AboutPhoto row={3} scene="symbol" image={studio} titleId="symbol-title">
+        <AboutPhoto
+          row={3}
+          scene="symbol"
+          image={studio}
+          slot={aboutPage.symbolImage}
+          titleId="symbol-title"
+        >
           <div className="about-photo__center about-heading">
             <div className="about-symbol__glyphs">
               <Kanji which="sai" />
               <Kanji which="sei" />
             </div>
-            <p className="t-label">{philosophy.symbol.label}</p>
+            <p className="t-label">{aboutPage.symbolLabel || philosophy.symbol.label}</p>
             <h2 id="symbol-title" className="about-title">
-              A return to yourself.
+              {aboutPage.symbolTitle || "A return to yourself."}
             </h2>
             <div className="about-symbol__paragraphs">
-              <p className="about-copy">Saisei is the Japanese word for renewal and regeneration.</p>
-              <p className="about-copy">
-                At NURÍON, we believe that taking care of yourself should feel like coming back to yourself.
-              </p>
-              <p className="about-copy">
-                Through personalised care, advanced treatments and thoughtful wellness experiences, we help you look
-                good, feel better and reconnect with yourself.
-              </p>
-              <p className="about-copy">Renewal is at the heart of everything we do.</p>
+              {symbolParagraphs.length > 0 ? (
+                symbolParagraphs.map((para, idx) => (
+                  <p key={idx} className="about-copy">
+                    {para}
+                  </p>
+                ))
+              ) : (
+                <>
+                  <p className="about-copy">Saisei is the Japanese word for renewal and regeneration.</p>
+                  <p className="about-copy">
+                    At NURÍON, we believe that taking care of yourself should feel like coming back to yourself.
+                  </p>
+                  <p className="about-copy">
+                    Through personalised care, advanced treatments and thoughtful wellness experiences, we help you look
+                    good, feel better and reconnect with yourself.
+                  </p>
+                  <p className="about-copy">Renewal is at the heart of everything we do.</p>
+                </>
+              )}
             </div>
             <Button tone="yellow" href="/lounge">
               Explore The Lounge
@@ -272,6 +327,7 @@ function E3AboutContent() {
         <Principles />
 
         {doors.map((door, index) => {
+          const cmsDoor = doorsDoc.doors.find((d) => d.id === door.id);
           const id = `about-door-${door.id}`;
           const image =
             door.id === "move"
@@ -288,12 +344,19 @@ function E3AboutContent() {
                 ? e3AboutExpertCareImage
                 : doorImages[door.id];
           return (
-            <AboutPhoto key={door.id} row={5 + index} scene="feature" image={image} titleId={id}>
+            <AboutPhoto
+              key={door.id}
+              row={5 + index}
+              scene="feature"
+              image={image}
+              slot={doorsDoc.images[door.id]}
+              titleId={id}
+            >
               <div className="about-feature__copy about-heading">
                 <h2 id={id} className="about-title">
-                  {door.name}
+                  {cmsDoor?.name || door.name}
                 </h2>
-                <p>{door.line}</p>
+                <p>{cmsDoor?.line || door.line}</p>
               </div>
             </AboutPhoto>
           );
@@ -306,11 +369,11 @@ function E3AboutContent() {
           aria-labelledby="founders-title"
         >
           <header className="about-founders__heading about-heading" data-about-motion="founder-title">
-            <p className="t-label">{team.foundersLabel}</p>
+            <p className="t-label">{aboutPage.foundersEyebrow || team.foundersLabel}</p>
             <h2 id="founders-title" className="about-title">
               {foundersHeading || team.foundersLabel}
             </h2>
-            <p className="about-copy">{team.foundersLead}</p>
+            <p className="about-copy">{aboutPage.foundersLead || team.foundersLead}</p>
           </header>
           <ul className="about-founders__grid about-inset" role="list">
             {team.founders.map((person, index) => {
@@ -318,6 +381,7 @@ function E3AboutContent() {
               const cmsProfile = profiles[index];
               const displayName = cmsProfile?.name || person.name;
               const displayRole = cmsProfile?.role || person.role;
+              const displayFocus = cmsProfile?.focus || person.focus;
               const paragraphs = cmsProfile?.copy
                 ? cmsProfile.copy.split(/\n\n+/).filter(Boolean)
                 : person.copy;
@@ -357,20 +421,20 @@ function E3AboutContent() {
                           <span className="about-founder__caption">
                             <span className="about-founder__name">{displayName}</span>
                             <span className="about-founder__meta">
-                              {displayRole} <span aria-hidden="true">·</span> {person.focus}
+                              {displayRole} <span aria-hidden="true">·</span> {displayFocus}
                             </span>
                           </span>
                         </span>
 
                         <span className="about-founder__face about-founder__face--back">
                           <span className="about-founder__back-head">
-                            <span className="about-founder__back-eyebrow">{person.focus}</span>
+                            <span className="about-founder__back-eyebrow">{displayFocus}</span>
                             <span className="about-founder__back-name">{displayName}</span>
                             <span className="about-founder__back-role">{displayRole}</span>
                           </span>
                           <span className="about-founder__back-bio">
-                            {paragraphs.map((paragraph) => (
-                              <span key={paragraph} className="about-founder__back-para">
+                            {paragraphs.map((paragraph, pIdx) => (
+                              <span key={pIdx} className="about-founder__back-para">
                                 {paragraph}
                               </span>
                             ))}
@@ -394,17 +458,17 @@ function E3AboutContent() {
         <AboutPhoto row={10} scene="close" image={peopleImages.consult} titleId="team-close-title">
           <div className="about-photo__center about-heading">
             <Emblem className="about-close__emblem" />
-            <p className="t-label">{philosophy.label}</p>
+            <p className="t-label">{aboutPage.closeEyebrow || philosophy.label}</p>
             <h2 id="team-close-title" className="about-title">
-              {team.close.title}
+              {aboutPage.closeTitle || team.close.title}
             </h2>
             <p className="about-copy">{careNotice}</p>
             <div className="about-actions">
               <Button tone="yellow" onClick={() => openBooking()}>
-                {team.close.cta}
+                {aboutPage.closeCta || team.close.cta}
               </Button>
               <Button variant="outline" tone="auto" href="/services">
-                Explore Services
+                {aboutPage.closeSecondaryCta || "Explore Services"}
               </Button>
             </div>
           </div>

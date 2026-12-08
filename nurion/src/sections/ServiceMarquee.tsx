@@ -32,6 +32,8 @@ const highlights = [
 ];
 
 export function ServiceMarquee() {
+  const { marqueeItems } = useContent("renewal");
+  const items = marqueeItems.length > 0 ? marqueeItems : highlights;
   const viewport = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
   const [paused, setPaused] = useState(false);
@@ -52,8 +54,8 @@ export function ServiceMarquee() {
           {[false, true].map((duplicate) => (
             <ul key={String(duplicate)} className="service-marquee__list" role="list"
               aria-hidden={duplicate || undefined} aria-label={duplicate ? undefined : "Service highlights"}>
-              {highlights.map((name) => (
-                <li key={name}>{name}<span aria-hidden="true">✦</span></li>
+              {items.map((name, idx) => (
+                <li key={`${idx}-${name}`}>{name}<span aria-hidden="true">✦</span></li>
               ))}
             </ul>
           ))}

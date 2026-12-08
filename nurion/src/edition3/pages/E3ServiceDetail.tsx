@@ -2,9 +2,9 @@ import { ArrowLeft, ArrowRight, Check, ChevronDown, ShieldCheck } from "lucide-r
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 
+import { SiteImage, useContent } from "@/cms/public";
 import { careNotice, loungeDetails } from "@/content/brand";
 import { categoryHref } from "@/content/catalogue";
-import { conceptSources } from "@/content/imagery";
 import { servicePage } from "@/content/visit";
 
 import { E3Layout, useE3Booking } from "../components/E3Layout";
@@ -17,14 +17,23 @@ import { E3NotFound } from "./E3NotFound";
 function E3ServiceDetailContent() {
   const { slug } = useParams();
   const { openBooking } = useE3Booking();
+  const servicesDoc = useContent("services-page");
+  const footer = useContent("footer");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const entry = findServiceEntry(slug);
   if (!entry) return <E3NotFound />;
 
   const { area, item, rich, override } = entry;
+  const cmsArea = servicesDoc.categories.find((c) => c.id === area.id);
+  const cmsSvc = cmsArea?.services.find((s) => s.slug === item.slug);
+  const areaName = cmsArea?.name || area.name;
+  const areaConsultation = cmsArea?.consultation || area.consultation;
+  const title = cmsSvc?.title || item.title;
+  const intro = cmsSvc?.intro || item.intro;
+  const duration = cmsSvc?.duration || item.duration;
+  const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
   const photo = e3ServicePhoto(item.slug);
-  const img = conceptSources(photo);
   const siblings = area.services.filter((s) => s.slug !== item.slug).slice(0, 3);
   const careNoteText = override?.careNote ?? (rich?.clinicianLed ? servicePage.clinician : careNotice);
   const suitabilityHeading = override?.suitabilityHeading ?? servicePage.chosen;
@@ -33,9 +42,10 @@ function E3ServiceDetailContent() {
   return (
     <>
       <E3PageHeader
-        eyebrow={`NURÍON · ${area.name}${item.duration ? ` · ${item.duration}` : ""}`}
-        title={item.title}
+        eyebrow={`NURÍON · ${areaName}${duration ? ` · ${duration}` : ""}`}
+        title={title}
         image={photo}
+        slot={cmsSvc?.image}
       >
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 10, marginTop: 24 }}>
           <Link to={categoryHref(area.id)} className="e3-btn e3-btn--outline">
@@ -50,11 +60,11 @@ function E3ServiceDetailContent() {
                 interest: area.door,
                 category: area.id,
                 service: item.slug,
-                heading: `Inquire about ${item.title}`,
+                heading: `Inquire about ${title}`,
               })
             }
           >
-            <span>Inquire about {item.title}</span>
+            <span>Inquire about {title}</span>
             <ArrowRight size={15} />
           </button>
         </div>
@@ -74,16 +84,21 @@ function E3ServiceDetailContent() {
                   maxHeight: 540,
                 }}
               >
-                <img
-                  src={img.src}
-                  srcSet={img.srcSet}
+                <SiteImage
+                  image={photo}
+                  slot={
+                    cmsSvc?.image ?? {
+                      url: "",
+                      alt: photo.shows,
+                      focus: photo.focus ?? "50% 50%",
+                      concept: photo.concept !== false,
+                    }
+                  }
                   sizes="(max-width: 960px) 100vw, 48vw"
-                  alt={img.alt}
                   style={{
                     width: "100%",
                     height: "100%",
                     objectFit: "cover",
-                    objectPosition: photo.focus ?? "50% 50%",
                   }}
                 />
               </div>
@@ -121,7 +136,7 @@ function E3ServiceDetailContent() {
                 ) : null}
 
                 <p style={{ fontSize: 16.5, lineHeight: 1.75, color: "var(--e3-body)", margin: 0 }}>
-                  {item.intro}
+                  {intro}
                 </p>
 
                 {override?.sections
@@ -227,18 +242,18 @@ function E3ServiceDetailContent() {
                         interest: area.door,
                         category: area.id,
                         service: item.slug,
-                        heading: `Inquire about ${item.title}`,
+                        heading: `Inquire about ${title}`,
                       })
                     }
                   >
-                    <span>{area.consultation}</span>
+                    <span>{areaConsultation}</span>
                     <ArrowRight size={15} />
                   </button>
                   <Link to="/contact#question" className="e3-btn e3-btn--outline e3-btn--lg">
                     <span>Ask a Question</span>
                   </Link>
                   <a
-                    href={loungeDetails.whatsAppHref}
+                    href={whatsAppHref}
                     target="_blank"
                     rel="noreferrer"
                     className="e3-btn e3-btn--outline e3-btn--lg"
@@ -353,18 +368,20 @@ function E3ServiceDetailContent() {
                 <div>
                   <div className="e3-eyebrow">Continue Reading</div>
                   <h2 className="e3-h2">
-                    More in {area.name}
+                    More in {areaName}
                   </h2>
                 </div>
                 <Link to={categoryHref(area.id)} className="e3-btn e3-btn--outline">
-                  <span>Explore {area.name}</span>
+                  <span>Explore {areaName}</span>
                   <ArrowRight size={15} />
                 </Link>
               </div>
               <div className="e3-card-grid-3">
                 {siblings.map((sib) => {
+                  const cmsSib = cmsArea?.services.find((s) => s.slug === sib.slug);
+                  const sibTitle = cmsSib?.title || sib.title;
+                  const sibIntro = cmsSib?.intro || sib.intro;
                   const p = e3ServicePhoto(sib.slug);
-                  const sImg = conceptSources(p);
                   return (
                     <Link
                       key={sib.slug}
@@ -372,22 +389,27 @@ function E3ServiceDetailContent() {
                       className="e3-card"
                     >
                       <div className="e3-card__media" style={{ aspectRatio: "16 / 9" }}>
-                        <img
-                          src={sImg.src}
-                          srcSet={sImg.srcSet}
+                        <SiteImage
+                          image={p}
+                          slot={
+                            cmsSib?.image ?? {
+                              url: "",
+                              alt: p.shows,
+                              focus: p.focus ?? "50% 50%",
+                              concept: p.concept !== false,
+                            }
+                          }
                           sizes="(max-width: 640px) 100vw, 33vw"
-                          alt={sImg.alt}
                           loading="lazy"
-                          style={p.focus ? { objectPosition: p.focus } : undefined}
                         />
                       </div>
                       <div className="e3-card__body">
                         <h3 className="e3-card__title" style={{ fontSize: 24 }}>
-                          {sib.title}
+                          {sibTitle}
                         </h3>
-                        <p className="e3-card__text">{sib.intro}</p>
+                        <p className="e3-card__text">{sibIntro}</p>
                         <div className="e3-card__foot">
-                          <span>Inquire about {sib.title}</span>
+                          <span>Inquire about {sibTitle}</span>
                           <span className="e3-arrow-circle" aria-hidden="true">
                             <ArrowRight size={14} />
                           </span>

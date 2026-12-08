@@ -1,6 +1,7 @@
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useContent } from "@/cms/public";
 import { categoryHref, type CategoryId } from "@/content/catalogue";
 import { useExperience } from "@/state/experience";
 import { e3Catalogue, e3ServiceHref } from "../data";
@@ -15,11 +16,22 @@ type OpenMenu = null | "about" | "services" | "contact";
 
 export function E3Header({ onOpenBooking }: E3HeaderProps) {
   const { openBooking } = useE3Booking();
+  const navigation = useContent("navigation");
+  const servicesDoc = useContent("services-page");
+  const categories = servicesDoc.categories.length > 0 ? servicesDoc.categories : e3Catalogue;
+  const aboutLabel = navigation.pages[0]?.label || "About Us";
+  const servicesLabel = navigation.pages[1]?.label || "Services";
+  const loungeLabel = navigation.pages[2]?.label || "The Lounge";
+  const journalLabel = navigation.pages[3]?.label || "Journal";
+  const contactLabel = navigation.pages[4]?.label || "Contact Us";
+  const enquireLabel = navigation.enquireLabel || "Enquire Now";
+  const appointmentLabel = navigation.appointmentLabel || "Instant Appointment";
+
   const { pathname } = useLocation();
   const loading = useExperience((state) => state.phase !== "ready");
   const [scrolled, setScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
-  const [activeCatId, setActiveCatId] = useState<CategoryId>(e3Catalogue[0].id);
+  const [activeCatId, setActiveCatId] = useState<CategoryId>(categories[0].id);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState<string | null>(null);
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -62,7 +74,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
     }, 150);
   };
 
-  const activeCategory = e3Catalogue.find((c) => c.id === activeCatId) ?? e3Catalogue[0];
+  const activeCategory = categories.find((c) => c.id === activeCatId) ?? categories[0];
 
   return (
     <>
@@ -88,7 +100,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                 className={`e3-nav__link${pathname.startsWith("/about") || pathname.startsWith("/concerns") ? " is-active" : ""}`}
                 aria-expanded={openMenu === "about"}
               >
-                <span>About Us</span>
+                <span>{aboutLabel}</span>
                 <ChevronDown className="e3-nav__chevron" />
               </Link>
 
@@ -125,14 +137,14 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                 className={`e3-nav__link${pathname.startsWith("/services") ? " is-active" : ""}`}
                 aria-expanded={openMenu === "services"}
               >
-                <span>Services</span>
+                <span>{servicesLabel}</span>
                 <ChevronDown className="e3-nav__chevron" />
               </Link>
 
               {openMenu === "services" ? (
                 <div className="e3-mega" role="menu">
                   <div className="e3-mega__left">
-                    {e3Catalogue.map((cat) => (
+                    {categories.map((cat) => (
                       <button
                         key={cat.id}
                         type="button"
@@ -196,7 +208,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                           cursor: "pointer",
                         }}
                       >
-                        {activeCategory.consultation} →
+                        {activeCategory.consultation || "Book a Consultation"} →
                       </button>
                     </div>
                   </div>
@@ -208,14 +220,14 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
               to="/lounge"
               className={`e3-nav__link${pathname.startsWith("/lounge") ? " is-active" : ""}`}
             >
-              The Lounge
+              {loungeLabel}
             </Link>
 
             <Link
               to="/blogs"
               className={`e3-nav__link${pathname.startsWith("/blogs") || pathname.startsWith("/journal") ? " is-active" : ""}`}
             >
-              Journal
+              {journalLabel}
             </Link>
 
             {/* Contact Us Dropdown */}
@@ -229,7 +241,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                 className={`e3-nav__link${pathname.startsWith("/contact") ? " is-active" : ""}`}
                 aria-expanded={openMenu === "contact"}
               >
-                <span>Contact Us</span>
+                <span>{contactLabel}</span>
                 <ChevronDown className="e3-nav__chevron" />
               </Link>
 
@@ -270,10 +282,10 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
 
           <div className="e3-header__actions">
             <Link to="/contact" className="e3-btn e3-btn--outline">
-              Enquire Now
+              {enquireLabel}
             </Link>
             <button type="button" className="e3-btn e3-btn--primary" onClick={onOpenBooking}>
-              <span>Instant Appointment</span>
+              <span>{appointmentLabel}</span>
               <ArrowRight size={14} />
             </button>
           </div>
@@ -319,7 +331,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                   className="e3-drawer__trigger"
                   onClick={() => setMobileAccordion(mobileAccordion === "about" ? null : "about")}
                 >
-                  <span>About Us</span>
+                  <span>{aboutLabel}</span>
                   <ChevronDown
                     size={16}
                     style={{
@@ -346,7 +358,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                     setMobileAccordion(mobileAccordion === "services" ? null : "services")
                   }
                 >
-                  <span>Services</span>
+                  <span>{servicesLabel}</span>
                   <ChevronDown
                     size={16}
                     style={{
@@ -361,7 +373,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                       <span>All Services</span>
                       <ArrowRight size={14} />
                     </Link>
-                    {e3Catalogue.map((cat) => (
+                    {categories.map((cat) => (
                       <Link
                         key={cat.id}
                         to={categoryHref(cat.id)}
@@ -377,21 +389,21 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
 
               <div className="e3-drawer__card">
                 <Link to="/lounge" className="e3-drawer__trigger">
-                  <span>The Lounge</span>
+                  <span>{loungeLabel}</span>
                   <ArrowRight size={15} style={{ opacity: 0.5 }} />
                 </Link>
               </div>
 
               <div className="e3-drawer__card">
                 <Link to="/blogs" className="e3-drawer__trigger">
-                  <span>Journal</span>
+                  <span>{journalLabel}</span>
                   <ArrowRight size={15} style={{ opacity: 0.5 }} />
                 </Link>
               </div>
 
               <div className="e3-drawer__card">
                 <Link to="/contact" className="e3-drawer__trigger">
-                  <span>Contact Us</span>
+                  <span>{contactLabel}</span>
                   <ArrowRight size={15} style={{ opacity: 0.5 }} />
                 </Link>
               </div>
@@ -399,7 +411,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
 
             <div className="e3-drawer__foot">
               <Link to="/contact" className="e3-btn e3-btn--outline" style={{ width: "100%" }}>
-                Enquire Now
+                {enquireLabel}
               </Link>
               <button
                 type="button"
@@ -410,7 +422,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                   onOpenBooking();
                 }}
               >
-                <span>Instant Appointment</span>
+                <span>{appointmentLabel}</span>
                 <ArrowRight size={15} />
               </button>
             </div>

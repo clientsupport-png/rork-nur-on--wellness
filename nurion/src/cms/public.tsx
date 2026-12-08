@@ -69,6 +69,12 @@ export function useMediaUrl(slot: MediaSlot): string | undefined {
   const edition = useContext(EditionContext);
   return slot.url.startsWith('cms-media:') ? edition.assets[slot.url] : slot.url || undefined;
 }
+export function useVideoUrl(videoUrl: string | undefined, fallback: string): string {
+  const edition = useContext(EditionContext);
+  if (!videoUrl) return fallback;
+  if (videoUrl.startsWith('cms-media:')) return edition.assets[videoUrl] || fallback;
+  return videoUrl;
+}
 export function SiteImage({ image, slot, style, ...props }: { image: ConceptImage; slot: MediaSlot } & Omit<ImgHTMLAttributes<HTMLImageElement>, 'slot'>) {
   const fallback = conceptSources(image);
   const replacement = useMediaUrl(slot);

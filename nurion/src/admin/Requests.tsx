@@ -67,6 +67,13 @@ export function Requests() {
               <strong>{row.name}</strong>
               <span className="studio-badge" data-state={handled ? 'Published' : 'Unpublished draft'}>{handled ? 'Handled' : 'New'}</span>
               <span className="studio-badge">{row.kind === 'question' ? 'Question' : 'Consultation'}</span>
+              {row.emailed_at ? (
+                <span className="studio-badge" data-state="Published" title={`Email sent ${formatDate(row.emailed_at)}`}>Emailed</span>
+              ) : row.email_error ? (
+                <span className="studio-badge" title={row.email_error}>Email pending</span>
+              ) : (
+                <span className="studio-badge">Saved only</span>
+              )}
               <time dateTime={row.created_at}>{formatDate(row.created_at)}</time>
             </div>
             <dl className="studio-request__facts">
@@ -77,6 +84,9 @@ export function Requests() {
               {row.page && <div><dt>Sent from</dt><dd>{row.page}</dd></div>}
             </dl>
             {row.message && <p className="studio-request__message">{row.message}</p>}
+            {!row.emailed_at && row.email_error && (
+              <p className="studio-request__email-note">Email notification note: {row.email_error}</p>
+            )}
             <div className="studio-actions">
               <button className="studio-button" disabled={busy === row.id} onClick={() => void mark(row, handled ? 'new' : 'handled')}>
                 {busy === row.id ? 'Saving…' : handled ? 'Mark as new' : 'Mark handled'}

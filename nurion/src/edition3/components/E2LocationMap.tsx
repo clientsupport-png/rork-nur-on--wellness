@@ -2,7 +2,8 @@ import "@fontsource/cormorant-garamond/600.css";
 
 import { ArrowUpRight } from "lucide-react";
 
-import { aboutImage, conceptSources } from "@/content/imagery";
+import { SiteImage, useContent } from "@/cms/public";
+import { aboutImage } from "@/content/imagery";
 
 import "../styles/E2LocationMap.css";
 import { useE3Booking } from "./E3BookingContext";
@@ -13,10 +14,13 @@ const GOOGLE_MAP_EMBED =
   "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sSector+12B,+Dwarka,+New+Delhi,+India!6i15";
 const GOOGLE_MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(AREA_QUERY)}`;
 
-const LOUNGE_IMAGE = conceptSources(aboutImage);
-
 export function E2LocationMap() {
   const { openBooking } = useE3Booking();
+  const about = useContent("about");
+  const aboutPage = useContent("about-page");
+  const footer = useContent("footer");
+  const singleLineAddress = (footer.visit[0]?.value || "No. 58, Second Floor, Sector 12-B, Dwarka, New Delhi").replace(/\s*\n+\s*/g, ", ");
+
   return (
     <section id="locations" className="e2-atlas" aria-labelledby="e2-locations-title">
       {/* Centered Editorial Header Band */}
@@ -24,12 +28,10 @@ export function E2LocationMap() {
         <div className="e2-container">
           <E2Reveal className="e2-atlas__head-inner">
             <h2 id="e2-locations-title" className="e2-atlas__heading">
-              A Sanctuary In
-              <br />
-              Dwarka, New Delhi.
+              {aboutPage.locationHeading || "A Sanctuary In Dwarka, New Delhi."}
             </h2>
             <p className="e2-atlas__sub">
-              Discover a calmer pace at No. 58, Second Floor, Sector 12-B, Dwarka.
+              Discover a calmer pace at {singleLineAddress}.
             </p>
           </E2Reveal>
         </div>
@@ -51,23 +53,22 @@ export function E2LocationMap() {
         {/* Floating White Editorial Destination Card (Right Side on Desktop, Overlapping Below on Mobile) */}
         <aside className="e2-atlas__card" aria-label="NURION Lounge location details">
           <div className="e2-atlas__card-media">
-            <img
-              src={LOUNGE_IMAGE.src}
-              srcSet={LOUNGE_IMAGE.srcSet}
+            <SiteImage
+              image={aboutImage}
+              slot={{
+                ...about.image,
+                focus: about.image.url ? about.image.focus : "50% 34%",
+              }}
               sizes="(min-width: 960px) 320px, 90vw"
-              width={LOUNGE_IMAGE.width}
-              height={LOUNGE_IMAGE.height}
-              alt={LOUNGE_IMAGE.alt}
-              style={{ objectPosition: "50% 34%" }}
               className="e2-atlas__card-img"
             />
           </div>
 
           <div className="e2-atlas__card-body">
-            <p className="e2-atlas__card-kicker">SECTOR 12-B, DWARKA · NEW DELHI</p>
+            <p className="e2-atlas__card-kicker">{(footer.location || "Dwarka, New Delhi").toUpperCase()}</p>
             <h3 className="e2-atlas__card-title">Where Beauty Meets Longevity</h3>
             <p className="e2-atlas__card-desc">
-              No. 58, Second Floor — aesthetics, Pilates, recovery and Ayurveda under one roof.
+              {singleLineAddress} — aesthetics, Pilates, recovery and Ayurveda under one roof.
             </p>
 
             <div className="e2-atlas__card-actions">
@@ -77,7 +78,7 @@ export function E2LocationMap() {
                 rel="noopener noreferrer"
                 className="e2-atlas__card-cta"
               >
-                <span>Get Directions</span>
+                <span>{footer.mapCta || "Get Directions"}</span>
                 <ArrowUpRight size={14} strokeWidth={2} aria-hidden="true" />
               </a>
 

@@ -2,10 +2,10 @@ import { ArrowRight, MapPin, MessageCircle, Pause, Phone, Play, Sparkles } from 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
-import { useContent } from "@/cms/public";
+import { SiteImage, useContent, useMediaUrl, useVideoUrl } from "@/cms/public";
 import { loungeDetails } from "@/content/brand";
 import { HOUR_CUTS, HOUR_PLAYBACK, HOUR_RATE } from "@/content/hourFilm";
-import { conceptSources, environmentImages } from "@/content/imagery";
+import { environmentImages } from "@/content/imagery";
 import { loungePage } from "@/content/pages";
 import { REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/env";
 
@@ -28,6 +28,9 @@ function isAbortError(error: unknown) {
 
 function E3LoungeHourFilm() {
   const hour = useContent("hour");
+  const loungeDoc = useContent("lounge-page");
+  const videoSrc = useVideoUrl(hour.videoUrl, HOUR_PLAYBACK);
+  const posterSrc = useMediaUrl(hour.poster) ?? HOUR_POSTER;
   const player = useRef<HTMLVideoElement>(null);
   const preference = useRef<"auto" | "play" | "pause">("auto");
   const autoplayBlocked = useRef(false);
@@ -78,7 +81,7 @@ function E3LoungeHourFilm() {
       document.removeEventListener("visibilitychange", sync);
       video.pause();
     };
-  }, [reduced]);
+  }, [reduced, videoSrc]);
 
   const togglePlayback = () => {
     const video = player.current;
@@ -106,10 +109,11 @@ function E3LoungeHourFilm() {
       <div className="e3-lounge-film">
         <div className="e3-lounge-film__viewport">
           <video
+            key={videoSrc}
             ref={player}
             className="e3-lounge-film__video"
-            src={HOUR_PLAYBACK}
-            poster={HOUR_POSTER}
+            src={videoSrc}
+            poster={posterSrc}
             width={1600}
             height={900}
             preload="metadata"
@@ -139,7 +143,7 @@ function E3LoungeHourFilm() {
           <div className="e3-lounge-film__top">
             <span className="e3-lounge-film__badge">
               <span className="e3-lounge-film__dot" aria-hidden="true" />
-              <span>{loungePage.hour.label}</span>
+              <span>{loungeDoc.hourLabel || loungePage.hour.label}</span>
             </span>
             <span className="e3-lounge-film__glyph" aria-hidden="true">
               再生
@@ -190,57 +194,68 @@ function E3LoungeHourFilm() {
               </span>
               <span className="e3-lounge-film__stage-line">{currentStage.line}</span>
             </div>
-            <span className="e3-lounge-film__location">Dwarka · New Delhi</span>
+            <span className="e3-lounge-film__location">
+              {loungeDoc.filmLocation || "Dwarka · New Delhi"}
+            </span>
           </div>
         </div>
       </div>
 
       <div className="e3-metal-bar e3-lounge-film__bar">
         <Sparkles size={15} style={{ color: "var(--e3-clay)", flexShrink: 0 }} />
-        <span>{loungePage.plan.bring.value}</span>
+        <span>{loungeDoc.bringValue || loungePage.plan.bring.value}</span>
       </div>
     </div>
   );
 }
 
-const GALLERY = [
-  { key: "arrival", title: "Arrival", img: environmentImages.arrival },
-  { key: "treatment", title: "Treatment Suite", img: environmentImages.treatment },
-  { key: "recovery", title: "Recovery Sanctuary", img: environmentImages.recovery },
-  { key: "studio", title: "Movement Studio", img: environmentImages.studio },
-  { key: "corridor", title: "Quiet Suite", img: environmentImages.corridor },
-  { key: "detail", title: "Considered Details", img: environmentImages.detail },
-] as const;
+const GALLERY_FALLBACKS = {
+  arrival: environmentImages.arrival,
+  treatment: environmentImages.treatment,
+  recovery: environmentImages.recovery,
+  studio: environmentImages.studio,
+  corridor: environmentImages.corridor,
+  detail: environmentImages.detail,
+} as const;
 
 function E3LoungeContent() {
   const { openBooking } = useE3Booking();
+  const loungeDoc = useContent("lounge-page");
   const footer = useContent("footer");
   const address = footer.visit[0]?.value || loungeDetails.address;
+  const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
+  const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
+  const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
+  const email = footer.email || loungeDetails.email;
+  const emailHref = footer.contact[2]?.href || (email ? `mailto:${email}` : loungeDetails.emailHref);
+  const steps = loungeDoc.steps.length > 0 ? loungeDoc.steps : loungePage.hour.steps;
+  const galleryItems = loungeDoc.gallery;
 
   return (
     <>
       <E3PageHeader
-        eyebrow={loungePage.label}
-        title={loungePage.title}
+        eyebrow={loungeDoc.eyebrow || loungePage.label}
+        title={loungeDoc.title || loungePage.title}
         image={environmentImages.recovery}
+        slot={loungeDoc.heroImage}
       >
         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, marginTop: 24 }}>
           <button
             type="button"
             className="e3-btn e3-btn--gold e3-btn--lg"
-            onClick={() => openBooking({ heading: loungePage.cta })}
+            onClick={() => openBooking({ heading: loungeDoc.primaryCta || loungePage.cta })}
           >
-            <span>{loungePage.cta}</span>
+            <span>{loungeDoc.primaryCta || loungePage.cta}</span>
             <ArrowRight size={15} />
           </button>
           <a
-            href={loungeDetails.whatsAppHref}
+            href={whatsAppHref}
             target="_blank"
             rel="noreferrer"
             className="e3-btn e3-btn--outline e3-btn--lg"
           >
             <MessageCircle size={15} />
-            <span>Message on WhatsApp</span>
+            <span>{loungeDoc.whatsAppCta || "Message on WhatsApp"}</span>
           </a>
         </div>
       </E3PageHeader>
@@ -251,23 +266,22 @@ function E3LoungeContent() {
           <div className="e3-lounge-split">
             <E3Reveal>
               <div>
-                <div className="e3-eyebrow">{loungePage.hour.label}</div>
-                <h2 className="e3-h2">{loungePage.hour.title}</h2>
+                <div className="e3-eyebrow">{loungeDoc.hourLabel || loungePage.hour.label}</div>
+                <h2 className="e3-h2">{loungeDoc.hourTitle || loungePage.hour.title}</h2>
                 <p className="e3-lead">
-                  Every visit follows an unhurried rhythm: arrive without rush, confirm what suits
-                  you today, experience attentive practitioner-led care, and rest before returning
-                  to your day.
+                  {loungeDoc.hourLead ||
+                    "Every visit follows an unhurried rhythm: arrive without rush, confirm what suits you today, experience attentive practitioner-led care, and rest before returning to your day."}
                 </p>
 
                 <div style={{ marginTop: 28 }}>
                   <div className="e3-eyebrow" style={{ marginBottom: 4 }}>
-                    Your Visit, Step by Step
+                    {loungeDoc.stepsEyebrow || "Your Visit, Step by Step"}
                   </div>
                   <h3 className="e3-serif" style={{ fontSize: 28, fontWeight: 400, margin: "0 0 14px", color: "var(--e3-fg)" }}>
-                    Five Quiet Moments
+                    {loungeDoc.stepsTitle || "Five Quiet Moments"}
                   </h3>
                   <div className="e3-steps">
-                    {loungePage.hour.steps.map((step) => (
+                    {steps.map((step) => (
                       <div key={step.mark} className="e3-step">
                         <span className="e3-step__num">0{step.mark}</span>
                         <div>
@@ -296,26 +310,25 @@ function E3LoungeContent() {
           <E3Reveal>
             <div className="e3-section-head">
               <div>
-                <div className="e3-eyebrow">Spaces &amp; Atmosphere</div>
-                <h2 className="e3-h2">Inside NURÍON</h2>
+                <div className="e3-eyebrow">{loungeDoc.galleryEyebrow || "Spaces & Atmosphere"}</div>
+                <h2 className="e3-h2">{loungeDoc.galleryTitle || "Inside NURÍON"}</h2>
               </div>
             </div>
           </E3Reveal>
 
           <div className="e3-card-grid-3">
-            {GALLERY.map((item, idx) => {
-              const src = conceptSources(item.img);
+            {galleryItems.map((item, idx) => {
+              const fallbackImg =
+                GALLERY_FALLBACKS[item.key as keyof typeof GALLERY_FALLBACKS] ?? environmentImages.arrival;
               return (
                 <E3Reveal key={item.key} delay={idx * 55}>
                   <figure className="e3-card" style={{ margin: 0 }}>
                     <div className="e3-card__media" style={{ aspectRatio: "4 / 3" }}>
-                      <img
-                        src={src.src}
-                        srcSet={src.srcSet}
+                      <SiteImage
+                        image={fallbackImg}
+                        slot={item.image}
                         sizes="(max-width: 640px) 100vw, 33vw"
-                        alt={src.alt}
                         loading="lazy"
-                        style={item.img.focus ? { objectPosition: item.img.focus } : undefined}
                       />
                     </div>
                     <figcaption
@@ -340,9 +353,9 @@ function E3LoungeContent() {
       <section className="e3-section e3-grid-bg" id="visit">
         <div className="e3-container">
           <div className="e3-location-card" style={{ maxWidth: 820, margin: "0 auto" }}>
-            <div className="e3-eyebrow">Practical Details</div>
+            <div className="e3-eyebrow">{loungeDoc.visitEyebrow || "Practical Details"}</div>
             <h2 className="e3-h2" style={{ marginBottom: 22 }}>
-              {loungePage.plan.title}
+              {loungeDoc.visitTitle || loungePage.plan.title}
             </h2>
 
             <div className="e3-card-grid-2">
@@ -366,34 +379,34 @@ function E3LoungeContent() {
                   </div>
                   <div style={{ fontSize: 15, color: "var(--e3-fg)", marginTop: 4 }}>
                     <a
-                      href={loungeDetails.phoneHref}
+                      href={phoneHref}
                       style={{ fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 4 }}
                     >
-                      {loungeDetails.phoneDisplay}
+                      {phoneDisplay}
                     </a>{" "}
                     ·{" "}
                     <a
-                      href={loungeDetails.whatsAppHref}
+                      href={whatsAppHref}
                       target="_blank"
                       rel="noreferrer"
                       style={{ textDecoration: "underline", textUnderlineOffset: 4 }}
                     >
-                      Message on WhatsApp
+                      {loungeDoc.whatsAppCta || "Message on WhatsApp"}
                     </a>
                   </div>
                   <div style={{ fontSize: 14.5, color: "var(--e3-fg)", marginTop: 6 }}>
                     <a
-                      href={loungeDetails.emailHref}
+                      href={emailHref}
                       style={{ textDecoration: "underline", textUnderlineOffset: 4 }}
                     >
-                      {loungeDetails.email}
+                      {email}
                     </a>
                   </div>
                   <div style={{ fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--e3-subtle)", marginTop: 14 }}>
-                    {loungePage.plan.bring.term}
+                    {loungeDoc.bringTerm || loungePage.plan.bring.term}
                   </div>
                   <div style={{ fontSize: 13.5, color: "var(--e3-muted)", marginTop: 4 }}>
-                    {loungePage.plan.bring.value}
+                    {loungeDoc.bringValue || loungePage.plan.bring.value}
                   </div>
                 </div>
               </div>
@@ -403,13 +416,13 @@ function E3LoungeContent() {
               <button
                 type="button"
                 className="e3-btn e3-btn--primary"
-                onClick={() => openBooking({ heading: "Book a Consultation" })}
+                onClick={() => openBooking({ heading: loungeDoc.visitPrimaryCta || "Book a Consultation" })}
               >
-                <span>Book a Consultation</span>
+                <span>{loungeDoc.visitPrimaryCta || "Book a Consultation"}</span>
                 <ArrowRight size={15} />
               </button>
               <Link to="/services" className="e3-btn e3-btn--outline">
-                <span>Explore Services</span>
+                <span>{loungeDoc.visitSecondaryCta || "Explore Services"}</span>
               </Link>
             </div>
           </div>

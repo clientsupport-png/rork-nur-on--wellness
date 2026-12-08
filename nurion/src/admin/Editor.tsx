@@ -101,7 +101,7 @@ export function Editor({ docKey, workspace, refresh, owner }: { docKey: ContentK
         <button className="studio-button" disabled={blocked || !dirty} onClick={() => void save(false)}><Save size={16} /> Save draft</button>
         <button className="studio-button studio-primary" disabled={blocked || (!dirty && !hasDraft)} onClick={() => { if (validate()) setConfirm('publish'); }}><Send size={16} /> Publish</button>
         <button className="studio-text-link" disabled={blocked || (!dirty && !hasDraft)} onClick={() => setConfirm('discard')}><RotateCcw size={14} /> Discard draft</button>
-        {blocked && <p role="status">{uploading ? 'Uploading image…' : 'Updating…'}</p>}
+        {blocked && <p role="status">{uploading ? 'Uploading media…' : 'Updating…'}</p>}
         {!blocked && feedback && <p role={feedback.error ? 'alert' : 'status'} className={feedback.error ? 'studio-error' : 'studio-feedback'}>{feedback.text}</p>}
       </aside>
     </div>

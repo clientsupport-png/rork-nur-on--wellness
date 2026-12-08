@@ -1,10 +1,11 @@
 import { ArrowRight, Check, ChevronDown, Mail, MapPin, MessageCircle, MessageSquare, Phone, User } from "lucide-react";
 import { useState } from "react";
 
+import { SiteImage, useContent } from "@/cms/public";
 import { useConsultation } from "@/components/consultation/useConsultation";
 import { Emblem } from "@/components/Logo";
 import { careNotice, loungeDetails } from "@/content/brand";
-import { conceptSources, peopleImages } from "@/content/imagery";
+import { peopleImages } from "@/content/imagery";
 import { contactPage } from "@/content/visit";
 
 import { E3Layout, useE3Booking } from "../components/E3Layout";
@@ -13,6 +14,8 @@ import { E3Reveal } from "../components/E3Reveal";
 
 function E3ContactContent() {
   const { openBooking } = useE3Booking();
+  const contactDoc = useContent("contact-page");
+  const footer = useContent("footer");
   const { form, status, submit, startOver, formId } = useConsultation("unsure", {
     kind: "question",
     emailOptional: true,
@@ -26,14 +29,22 @@ function E3ContactContent() {
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const sending = status === "sending";
-  const formBackdrop = conceptSources(peopleImages.consult);
+  const address = footer.visit[0]?.value || loungeDetails.address;
+  const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
+  const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
+  const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
+  const email = footer.email || loungeDetails.email;
+  const emailHref = footer.contact[2]?.href || (email ? `mailto:${email}` : loungeDetails.emailHref);
+  const cards = contactDoc.cards;
+  const faqs = contactDoc.faqs.length > 0 ? contactDoc.faqs : contactPage.faqs.items.map((item) => ({ q: item.q, a: item.a ?? "" }));
 
   return (
     <>
       <E3PageHeader
-        eyebrow={contactPage.label}
-        title={contactPage.title}
+        eyebrow={contactDoc.eyebrow || contactPage.label}
+        title={contactDoc.title || contactPage.title}
         image={peopleImages.consult}
+        slot={contactDoc.heroImage}
       />
 
       <section className="e3-section e3-grid-bg">
@@ -46,21 +57,21 @@ function E3ContactContent() {
                 style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
               >
                 <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  Fastest
+                  {cards[0]?.eyebrow || "Fastest"}
                 </div>
                 <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  Book a Consultation
+                  {cards[0]?.title || "Book a Consultation"}
                 </h2>
                 <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  Pick your interest and preferred time in under a minute.
+                  {cards[0]?.body || "Pick your interest and preferred time in under a minute."}
                 </p>
                 <div style={{ marginTop: "auto", paddingTop: 10 }}>
                   <button
                     type="button"
                     className="e3-btn e3-btn--primary"
-                    onClick={() => openBooking({ heading: "Book a Consultation" })}
+                    onClick={() => openBooking({ heading: cards[0]?.title || "Book a Consultation" })}
                   >
-                    <span>Book Now</span>
+                    <span>{cards[0]?.cta || "Book Now"}</span>
                     <ArrowRight size={14} />
                   </button>
                 </div>
@@ -73,18 +84,18 @@ function E3ContactContent() {
                 style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
               >
                 <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  Telephone
+                  {cards[1]?.eyebrow || "Telephone"}
                 </div>
                 <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  Speak with the Lounge
+                  {cards[1]?.title || "Speak with the Lounge"}
                 </h2>
                 <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  Call our Dwarka lounge directly during opening hours.
+                  {cards[1]?.body || "Call our Dwarka lounge directly during opening hours."}
                 </p>
                 <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                  <a href={loungeDetails.phoneHref} className="e3-btn e3-btn--outline e3-btn--sm">
+                  <a href={phoneHref} className="e3-btn e3-btn--outline e3-btn--sm">
                     <Phone size={14} />
-                    <span>{loungeDetails.phoneDisplay}</span>
+                    <span>{cards[1]?.cta || phoneDisplay}</span>
                   </a>
                 </div>
               </div>
@@ -96,23 +107,23 @@ function E3ContactContent() {
                 style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
               >
                 <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  WhatsApp
+                  {cards[2]?.eyebrow || "WhatsApp"}
                 </div>
                 <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  Message Us
+                  {cards[2]?.title || "Message Us"}
                 </h2>
                 <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  Questions, service options or rescheduling on WhatsApp.
+                  {cards[2]?.body || "Questions, service options or rescheduling on WhatsApp."}
                 </p>
                 <div style={{ marginTop: "auto", paddingTop: 10 }}>
                   <a
-                    href={loungeDetails.whatsAppHref}
+                    href={whatsAppHref}
                     target="_blank"
                     rel="noreferrer"
                     className="e3-btn e3-btn--outline e3-btn--sm"
                   >
                     <MessageCircle size={14} />
-                    <span>Open WhatsApp</span>
+                    <span>{cards[2]?.cta || "Open WhatsApp"}</span>
                   </a>
                 </div>
               </div>
@@ -124,18 +135,18 @@ function E3ContactContent() {
                 style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
               >
                 <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  Email
+                  {cards[3]?.eyebrow || "Email"}
                 </div>
                 <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  Write to Us
+                  {cards[3]?.title || "Write to Us"}
                 </h2>
                 <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  Send inquiries, partnerships or concierge notes by email.
+                  {cards[3]?.body || "Send inquiries, partnerships or concierge notes by email."}
                 </p>
                 <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                  <a href={loungeDetails.emailHref} className="e3-btn e3-btn--outline e3-btn--sm">
+                  <a href={emailHref} className="e3-btn e3-btn--outline e3-btn--sm">
                     <Mail size={14} />
-                    <span>{loungeDetails.email}</span>
+                    <span>{cards[3]?.cta || email}</span>
                   </a>
                 </div>
               </div>
@@ -147,9 +158,9 @@ function E3ContactContent() {
             <E3Reveal>
               <div className="e3-glass-stage">
                 <div className="e3-glass-stage__bg" aria-hidden="true">
-                  <img
-                    src={formBackdrop.src}
-                    srcSet={formBackdrop.srcSet}
+                  <SiteImage
+                    image={peopleImages.consult}
+                    slot={contactDoc.formBackdrop}
                     sizes="(max-width: 960px) 100vw, 50vw"
                     alt=""
                     loading="lazy"
@@ -162,12 +173,12 @@ function E3ContactContent() {
                     <div className="e3-glass-emblem-wrap" aria-hidden="true">
                       <Emblem className="e3-glass-emblem" />
                     </div>
-                    <p className="e3-glass-eyebrow">Write to Us</p>
+                    <p className="e3-glass-eyebrow">{contactDoc.formEyebrow || "Write to Us"}</p>
                     <h2 className="e3-glass-title" style={{ fontSize: "clamp(28px, 3vw, 36px)" }}>
-                      {contactPage.question.title}
+                      {contactDoc.formTitle || contactPage.question.title}
                     </h2>
                     <p className="e3-glass-subtitle">
-                      {contactPage.question.lead[0]}
+                      {contactDoc.formLeadPrefix || contactPage.question.lead[0]}
                       <button
                         type="button"
                         onClick={() => openBooking({ heading: "Book a Consultation" })}
@@ -182,9 +193,9 @@ function E3ContactContent() {
                           cursor: "pointer",
                         }}
                       >
-                        {contactPage.question.lead[1]}
+                        {contactDoc.formLeadLink || contactPage.question.lead[1]}
                       </button>
-                      {contactPage.question.lead[2]}
+                      {contactDoc.formLeadSuffix ?? contactPage.question.lead[2]}
                     </p>
                   </header>
 
@@ -194,14 +205,14 @@ function E3ContactContent() {
                         <Check size={22} />
                       </div>
                       <h3 className="e3-serif" style={{ fontSize: 28, margin: "0 0 14px" }}>
-                        {contactPage.question.sent}
+                        {contactDoc.formSentTitle || contactPage.question.sent}
                       </h3>
                       <button
                         type="button"
                         className="e3-btn e3-btn--outline e3-btn--sm"
                         onClick={startOver}
                       >
-                        {contactPage.question.again}
+                        {contactDoc.formAgainLabel || contactPage.question.again}
                       </button>
                     </div>
                   ) : (
@@ -261,19 +272,19 @@ function E3ContactContent() {
                         <div className="e3-form-error" role="alert">
                           We could not send your question right now. Please message us directly on{" "}
                           <a
-                            href={loungeDetails.whatsAppHref}
+                            href={whatsAppHref}
                             target="_blank"
                             rel="noreferrer"
                             style={{ textDecoration: "underline", fontWeight: 600 }}
                           >
-                            WhatsApp ({loungeDetails.phoneDisplay})
+                            WhatsApp ({phoneDisplay})
                           </a>{" "}
                           or email{" "}
                           <a
-                            href={loungeDetails.emailHref}
+                            href={emailHref}
                             style={{ textDecoration: "underline", fontWeight: 600 }}
                           >
-                            {loungeDetails.email}
+                            {email}
                           </a>
                           .
                         </div>
@@ -284,7 +295,11 @@ function E3ContactContent() {
                         className="e3-btn e3-btn--glass-cta"
                         disabled={sending}
                       >
-                        <span>{sending ? contactPage.question.sending : contactPage.question.send}</span>
+                        <span>
+                          {sending
+                            ? contactPage.question.sending
+                            : contactDoc.formSendLabel || contactPage.question.send}
+                        </span>
                         <ArrowRight size={16} />
                       </button>
                     </form>
@@ -295,16 +310,16 @@ function E3ContactContent() {
 
             <E3Reveal delay={80}>
               <div>
-                <div className="e3-eyebrow">Guidance</div>
+                <div className="e3-eyebrow">{contactDoc.faqsEyebrow || "Guidance"}</div>
                 <h2 className="e3-h2" style={{ marginBottom: 22 }}>
-                  {contactPage.faqs.title}
+                  {contactDoc.faqsTitle || contactPage.faqs.title}
                 </h2>
 
                 <div className="e3-faq-list">
-                  {contactPage.faqs.items.map((item, idx) => {
+                  {faqs.map((item, idx) => {
                     const isOpen = openFaq === idx;
                     return (
-                      <div key={item.q} className="e3-faq-item">
+                      <div key={`${idx}-${item.q}`} className="e3-faq-item">
                         <button
                           type="button"
                           className="e3-faq-q"
@@ -324,24 +339,26 @@ function E3ContactContent() {
                         </button>
                         {isOpen ? (
                           <div className="e3-faq-a">
-                            {item.a ?? (
+                            {item.a.trim() ? (
+                              item.a
+                            ) : (
                               <span>
                                 Details are confirmed directly with the lounge — call, message us
                                 on{" "}
                                 <a
-                                  href={loungeDetails.whatsAppHref}
+                                  href={whatsAppHref}
                                   target="_blank"
                                   rel="noreferrer"
                                   style={{ textDecoration: "underline" }}
                                 >
-                                  WhatsApp ({loungeDetails.phoneDisplay})
+                                  WhatsApp ({phoneDisplay})
                                 </a>{" "}
                                 or email{" "}
                                 <a
-                                  href={loungeDetails.emailHref}
+                                  href={emailHref}
                                   style={{ textDecoration: "underline" }}
                                 >
-                                  {loungeDetails.email}
+                                  {email}
                                 </a>
                                 .
                               </span>
@@ -363,23 +380,23 @@ function E3ContactContent() {
           {/* Location Anchor */}
           <div id="locations" className="e3-location-card">
             <div className="e3-eyebrow" style={{ marginBottom: 6 }}>
-              Locations
+              {contactDoc.locationEyebrow || "Locations"}
             </div>
             <h2 className="e3-serif" style={{ fontSize: 32, margin: "0 0 12px" }}>
-              Dwarka, New Delhi
+              {contactDoc.locationTitle || footer.location || "Dwarka, New Delhi"}
             </h2>
             <div style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14.5, color: "var(--e3-muted)" }}>
               <MapPin size={16} style={{ color: "var(--e3-clay)", marginTop: 3, flexShrink: 0 }} />
-              <span style={{ whiteSpace: "pre-line" }}>{loungeDetails.address}</span>
+              <span style={{ whiteSpace: "pre-line" }}>{address}</span>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 24px", marginTop: 14, fontSize: 14.5, color: "var(--e3-fg)" }}>
-              <a href={loungeDetails.phoneHref} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <a href={phoneHref} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <Phone size={15} style={{ color: "var(--e3-clay)", flexShrink: 0 }} />
-                <span>{loungeDetails.phoneDisplay}</span>
+                <span>{phoneDisplay}</span>
               </a>
-              <a href={loungeDetails.emailHref} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+              <a href={emailHref} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <Mail size={15} style={{ color: "var(--e3-clay)", flexShrink: 0 }} />
-                <span>{loungeDetails.email}</span>
+                <span>{email}</span>
               </a>
             </div>
           </div>

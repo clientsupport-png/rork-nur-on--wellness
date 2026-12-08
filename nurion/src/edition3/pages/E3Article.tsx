@@ -1,33 +1,65 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 
-import { journalMedia, journalPage, journalPost, journalPosts } from "@/content/journal";
+import { SiteImage, useContent } from "@/cms/public";
+import { journalBlocksToText } from "@/cms/registry";
+import { journalPage, journalPost, type JournalBlock } from "@/content/journal";
 
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3PageHeader } from "../components/E3PageHeader";
+import { e3JournalHeroImage } from "../e3ServiceMedia";
 import { E3NotFound } from "./E3NotFound";
+
+function parseBodyText(text: string): JournalBlock[] {
+  return text
+    .split(/\n\s*\n+/)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean)
+    .map((chunk): JournalBlock => {
+      if (chunk.startsWith("## ")) return { kind: "h", text: chunk.slice(3).trim() };
+      if (chunk.startsWith("> ")) return { kind: "note", text: chunk.slice(2).trim() };
+      return { kind: "p", text: chunk };
+    });
+}
 
 function E3ArticleContent() {
   const { slug } = useParams();
   const { openBooking } = useE3Booking();
-  const post = journalPost(slug);
+  const journalDoc = useContent("journal-page");
+  const cmsPost = journalDoc.posts.find((p) => p.slug === slug);
+  const bundled = journalPost(slug);
 
-  if (!post) return <E3NotFound />;
+  if (!cmsPost && !bundled) return <E3NotFound />;
 
-  const media = journalMedia(post.image);
-  const related = journalPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const title = cmsPost?.title || bundled?.title || "";
+  const topic = cmsPost?.topic || bundled?.topic || "";
+  const fallbackImage = bundled?.image ?? e3JournalHeroImage;
+  const heroSlot = cmsPost?.image ?? {
+    url: "",
+    alt: fallbackImage.shows,
+    focus: fallbackImage.focus ?? "50% 50%",
+    concept: fallbackImage.concept !== false,
+  };
+  const bundledPlain = bundled ? journalBlocksToText(bundled.body).trim() : "";
+  const blocks: readonly JournalBlock[] =
+    bundled && (!cmsPost || cmsPost.bodyText.trim() === bundledPlain)
+      ? bundled.body
+      : parseBodyText(cmsPost?.bodyText ?? "");
+
+  const related = journalDoc.posts.filter((p) => p.slug !== (cmsPost?.slug ?? bundled?.slug)).slice(0, 3);
 
   return (
     <>
       <E3PageHeader
-        eyebrow={post.topic}
-        title={post.title}
-        image={post.image}
+        eyebrow={topic}
+        title={title}
+        image={fallbackImage}
+        slot={heroSlot}
       >
         <div style={{ marginTop: 22 }}>
           <Link to="/blogs" className="e3-btn e3-btn--outline e3-btn--sm">
             <ArrowLeft size={14} />
-            <span>The NURÍON Journal</span>
+            <span>{journalDoc.title || "The NURÍON Journal"}</span>
           </Link>
         </div>
       </E3PageHeader>
@@ -43,12 +75,11 @@ function E3ArticleContent() {
               maxHeight: 480,
             }}
           >
-            <img
-              src={media.src}
-              srcSet={media.srcSet}
+            <SiteImage
+              image={fallbackImage}
+              slot={heroSlot}
               sizes="(max-width: 960px) 100vw, 900px"
-              alt={media.alt}
-              style={{ width: "100%", height: "100%", maxHeight: 480, objectFit: "cover", display: "block", ...media.style }}
+              style={{ width: "100%", height: "100%", maxHeight: 480, objectFit: "cover", display: "block" }}
             />
           </div>
 
@@ -63,7 +94,7 @@ function E3ArticleContent() {
               gap: 18,
             }}
           >
-            {post.body.map((block, idx) => {
+            {blocks.map((block, idx) => {
               if (block.kind === "h") {
                 return (
                   <h2
@@ -135,44 +166,46 @@ function E3ArticleContent() {
             })}
 
             <p style={{ fontSize: 12.5, color: "var(--e3-subtle)", marginTop: 12, paddingTop: 18, borderTop: "1px solid var(--e3-border)" }}>
-              {journalPage.editorial}
-              {post.clinicianDraft ? ` ${journalPage.draft}` : ""}
+              {journalDoc.editorialNote || journalPage.editorial}
+              {bundled?.clinicianDraft ? ` ${journalDoc.draftNote || journalPage.draft}` : ""}
             </p>
           </article>
 
           {/* More Articles */}
-          <div style={{ marginTop: 56 }}>
-            <div className="e3-eyebrow" style={{ marginBottom: 6 }}>
-              Continue Reading
-            </div>
-            <h2 className="e3-h2" style={{ marginBottom: 24 }}>
-              More from The NURÍON Journal
-            </h2>
-            <div className="e3-card-grid-3">
-              {related.map((item) => {
-                const m = journalMedia(item.image);
-                return (
-                  <Link key={item.slug} to={`/blogs/${item.slug}`} className="e3-card">
-                    <div className="e3-card__media">
-                      <img src={m.src} srcSet={m.srcSet} sizes="33vw" alt={m.alt} loading="lazy" style={m.style} />
-                    </div>
-                    <div className="e3-card__body">
-                      <span className="e3-card__pill-inline">{item.topic}</span>
-                      <h3 className="e3-card__title" style={{ fontSize: 22 }}>
-                        {item.title}
-                      </h3>
-                      <div className="e3-card__foot">
-                        <span>Read</span>
-                        <span className="e3-arrow-circle" aria-hidden="true">
-                          <ArrowRight size={14} />
-                        </span>
+          {related.length > 0 ? (
+            <div style={{ marginTop: 56 }}>
+              <div className="e3-eyebrow" style={{ marginBottom: 6 }}>
+                {journalDoc.moreEyebrow || "Continue Reading"}
+              </div>
+              <h2 className="e3-h2" style={{ marginBottom: 24 }}>
+                {journalDoc.moreTitle || "More from The NURÍON Journal"}
+              </h2>
+              <div className="e3-card-grid-3">
+                {related.map((item) => {
+                  const itemFallback = journalPost(item.slug)?.image ?? e3JournalHeroImage;
+                  return (
+                    <Link key={item.slug} to={`/blogs/${item.slug}`} className="e3-card">
+                      <div className="e3-card__media">
+                        <SiteImage image={itemFallback} slot={item.image} sizes="33vw" loading="lazy" />
                       </div>
-                    </div>
-                  </Link>
-                );
-              })}
+                      <div className="e3-card__body">
+                        <span className="e3-card__pill-inline">{item.topic}</span>
+                        <h3 className="e3-card__title" style={{ fontSize: 22 }}>
+                          {item.title}
+                        </h3>
+                        <div className="e3-card__foot">
+                          <span>{journalDoc.cardCta || "Read"}</span>
+                          <span className="e3-arrow-circle" aria-hidden="true">
+                            <ArrowRight size={14} />
+                          </span>
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </section>
     </>
@@ -181,9 +214,12 @@ function E3ArticleContent() {
 
 export function E3Article() {
   const { slug } = useParams();
-  const post = journalPost(slug);
+  const journalDoc = useContent("journal-page");
+  const cmsPost = journalDoc.posts.find((p) => p.slug === slug);
+  const bundled = journalPost(slug);
+  const title = cmsPost?.title || bundled?.title;
   return (
-    <E3Layout title={post ? `${post.title} — The NURÍON Journal` : "Page Not Found — NURÍON"}>
+    <E3Layout title={title ? `${title} — The NURÍON Journal` : "Page Not Found — NURÍON"}>
       <E3ArticleContent />
     </E3Layout>
   );

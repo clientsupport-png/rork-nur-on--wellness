@@ -2,9 +2,10 @@ import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
+import { SiteImage, useContent } from "@/cms/public";
 import { careNotice } from "@/content/brand";
 import { categoryHref } from "@/content/catalogue";
-import { conceptSources, hourImages } from "@/content/imagery";
+import { hourImages } from "@/content/imagery";
 import { servicesPage } from "@/content/pages";
 
 import { E3Layout, useE3Booking } from "../components/E3Layout";
@@ -14,23 +15,31 @@ import { CONCERN_GROUPS, e3ServiceHref } from "../data";
 
 function E3ConcernsContent() {
   const { openBooking } = useE3Booking();
+  const concernsDoc = useContent("concerns-page");
+  const servicesDoc = useContent("services-page");
   const [activeGroup, setActiveGroup] = useState<string>("all");
 
+  const groups = concernsDoc.groups.length > 0 ? concernsDoc.groups : [];
   const visibleGroups =
     activeGroup === "all"
-      ? CONCERN_GROUPS
-      : CONCERN_GROUPS.filter((g) => g.id === activeGroup);
+      ? groups
+      : groups.filter((g) => g.id === activeGroup);
 
   return (
     <>
       <E3PageHeader
-        eyebrow="Start With What You Notice"
+        eyebrow={concernsDoc.eyebrow || "Start With What You Notice"}
         title={
-          <>
-            Explore By <em>Concern</em>
-          </>
+          concernsDoc.title === "Explore By Concern" ? (
+            <>
+              Explore By <em>Concern</em>
+            </>
+          ) : (
+            concernsDoc.title || "Explore By Concern"
+          )
         }
         image={hourImages.experience}
+        slot={concernsDoc.heroImage}
       >
         <div className="e3-filter-bar" role="tablist" aria-label="Filter concerns">
           <button
@@ -38,9 +47,9 @@ function E3ConcernsContent() {
             className={`e3-filter-pill${activeGroup === "all" ? " is-active" : ""}`}
             onClick={() => setActiveGroup("all")}
           >
-            All Concerns
+            {concernsDoc.allLabel || "All Concerns"}
           </button>
-          {CONCERN_GROUPS.map((g) => (
+          {groups.map((g) => (
             <button
               key={g.id}
               type="button"
@@ -55,56 +64,57 @@ function E3ConcernsContent() {
 
       <section className="e3-section e3-grid-bg">
         <div className="e3-container" style={{ display: "flex", flexDirection: "column", gap: 60 }}>
-          {visibleGroups.map((group) => (
-            <div key={group.id}>
-              <E3Reveal>
-                <div className="e3-section-head">
-                  <div>
-                    <div className="e3-eyebrow">{group.eyebrow}</div>
-                    <h2 className="e3-h2">{group.title}</h2>
-                    <p className="e3-lead">{group.subtitle}</p>
+          {visibleGroups.map((group, groupIdx) => {
+            const bundledGroup = CONCERN_GROUPS.find((b) => b.id === group.id) ?? CONCERN_GROUPS[groupIdx];
+            return (
+              <div key={group.id}>
+                <E3Reveal>
+                  <div className="e3-section-head">
+                    <div>
+                      <div className="e3-eyebrow">{group.eyebrow}</div>
+                      <h2 className="e3-h2">{group.title}</h2>
+                      <p className="e3-lead">{group.subtitle}</p>
+                    </div>
                   </div>
-                </div>
-              </E3Reveal>
+                </E3Reveal>
 
-              <div className="e3-card-grid-3">
-                {group.concerns.map((concern, idx) => {
-                  const img = conceptSources(concern.image);
-                  const dest = concern.slug
-                    ? e3ServiceHref(concern.categoryId, concern.slug)
-                    : categoryHref(concern.categoryId);
-                  return (
-                    <E3Reveal key={concern.title} delay={idx * 55}>
-                      <Link to={dest} className="e3-card" style={{ height: "100%" }}>
-                        <div className="e3-card__media" style={{ aspectRatio: "16 / 10" }}>
-                          <img
-                            src={img.src}
-                            srcSet={img.srcSet}
-                            sizes="(max-width: 640px) 100vw, 33vw"
-                            alt={img.alt}
-                            loading="lazy"
-                            style={concern.image.focus ? { objectPosition: concern.image.focus } : undefined}
-                          />
-                        </div>
-                        <div className="e3-card__body">
-                          <h3 className="e3-card__title" style={{ fontSize: 25 }}>
-                            {concern.title}
-                          </h3>
-                          <p className="e3-card__text">{concern.detail}</p>
-                          <div className="e3-card__foot">
-                            <span>Explore starting point</span>
-                            <span className="e3-arrow-circle" aria-hidden="true">
-                              <ArrowRight size={14} />
-                            </span>
+                <div className="e3-card-grid-3">
+                  {group.concerns.map((concern, idx) => {
+                    const bundledConcern = bundledGroup?.concerns[idx] ?? CONCERN_GROUPS[0].concerns[0];
+                    const dest = concern.slug
+                      ? e3ServiceHref(concern.categoryId, concern.slug)
+                      : categoryHref(concern.categoryId);
+                    return (
+                      <E3Reveal key={`${idx}-${concern.title}`} delay={idx * 55}>
+                        <Link to={dest} className="e3-card" style={{ height: "100%" }}>
+                          <div className="e3-card__media" style={{ aspectRatio: "16 / 10" }}>
+                            <SiteImage
+                              image={bundledConcern.image}
+                              slot={concern.image}
+                              sizes="(max-width: 640px) 100vw, 33vw"
+                              loading="lazy"
+                            />
                           </div>
-                        </div>
-                      </Link>
-                    </E3Reveal>
-                  );
-                })}
+                          <div className="e3-card__body">
+                            <h3 className="e3-card__title" style={{ fontSize: 25 }}>
+                              {concern.title}
+                            </h3>
+                            <p className="e3-card__text">{concern.detail}</p>
+                            <div className="e3-card__foot">
+                              <span>{concernsDoc.cardCta || "Explore starting point"}</span>
+                              <span className="e3-arrow-circle" aria-hidden="true">
+                                <ArrowRight size={14} />
+                              </span>
+                            </div>
+                          </div>
+                        </Link>
+                      </E3Reveal>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           <div
             style={{
@@ -116,20 +126,20 @@ function E3ConcernsContent() {
             }}
           >
             <div className="e3-eyebrow" style={{ marginBottom: 6 }}>
-              Not sure where to start?
+              {concernsDoc.footerEyebrow || "Not sure where to start?"}
             </div>
             <h3 className="e3-serif" style={{ fontSize: 32, margin: "0 0 10px" }}>
-              Begin with a conversation.
+              {concernsDoc.footerTitle || "Begin with a conversation."}
             </h3>
             <p style={{ fontSize: 15, color: "var(--e3-muted)", maxWidth: 560, margin: "0 auto 20px" }}>
-              {servicesPage.footnote} {careNotice}
+              {servicesDoc.footnote || servicesPage.footnote} {careNotice}
             </p>
             <button
               type="button"
               className="e3-btn e3-btn--primary e3-btn--lg"
-              onClick={() => openBooking({ heading: "Book a Consultation" })}
+              onClick={() => openBooking({ heading: concernsDoc.footerCta || "Book a Consultation" })}
             >
-              <span>Book a Consultation</span>
+              <span>{concernsDoc.footerCta || "Book a Consultation"}</span>
               <ArrowRight size={15} />
             </button>
           </div>

@@ -12,7 +12,7 @@ import { e3CategoryCovers } from "../e3ServiceMedia";
 
 export function E3MenuSection() {
   const { notes } = useContent("menu");
-  const { title, cta, panels } = useContent("service-panels");
+  const { title, cta, exploreAllCta, panels } = useContent("service-panels");
   const [active, setActive] = useState(0);
 
   return (
@@ -34,7 +34,7 @@ export function E3MenuSection() {
             const expanded = index === active;
             const item = panels[letter];
             const categoryId = homepageCategories[letter];
-            const name = serviceCopy.find((category) => category.id === categoryId)?.name ?? item.name;
+            const name = item.name || serviceCopy.find((category) => category.id === categoryId)?.name || "";
             const cover = e3CategoryCovers[categoryId] ?? serviceVisuals[letter].image;
             return (
               <article key={letter} className="service-panel" data-expanded={expanded}>
@@ -85,7 +85,7 @@ export function E3MenuSection() {
         </div>
       </div>
       <div className="wrap section-book">
-        <Button variant="outline" href="/services">Explore Services</Button>
+        <Button variant="outline" href="/services">{exploreAllCta || "Explore Services"}</Button>
       </div>
     </section>
   );

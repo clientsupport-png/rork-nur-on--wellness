@@ -1,16 +1,23 @@
 import { useEffect, useRef, useState } from "react";
-import { useContent } from "@/cms/public";
+import { useContent, useMediaUrl, useVideoUrl } from "@/cms/public";
 import { useExperience } from "@/state/experience";
 
-const FILM = "https://r2-pub.rork.com/attachments/859ek9zvhznec72lmznkm.mp4";
-const POSTER = "/images/editorial-hero-v1.webp";
+const DEFAULT_FILM = "/videos/hero-opening-v1.mp4";
+const DEFAULT_POSTER = "/images/editorial-hero-v1.webp";
 
 export function Hero() {
-  const { filmCopy: [lead, ...lines] } = useContent("hero");
+  const hero = useContent("hero");
+  const [lead, ...lines] = hero.filmCopy;
+  const filmSrc = useVideoUrl(hero.videoUrl, DEFAULT_FILM);
+  const posterSrc = useMediaUrl(hero.poster) ?? DEFAULT_POSTER;
   const player = useRef<HTMLVideoElement>(null);
   const [failed, setFailed] = useState(false);
   const [reduced, setReduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const entered = useExperience((state) => state.phase === "ready");
+
+  useEffect(() => {
+    setFailed(false);
+  }, [filmSrc]);
 
   useEffect(() => {
     const query = matchMedia("(prefers-reduced-motion: reduce)");
@@ -31,14 +38,20 @@ export function Hero() {
     observer.observe(video);
     document.addEventListener("visibilitychange", sync);
     return () => { observer.disconnect(); document.removeEventListener("visibilitychange", sync); video.pause(); };
-  }, [entered, reduced, failed]);
+  }, [entered, reduced, failed, filmSrc]);
 
   return (
     <section className="landscape is-opaque" id="top" aria-label="NURION opening landscape">
       <div className="landscape__frame">
-        <img className="landscape__poster" src={POSTER} alt="" fetchPriority="high" />
+        <img
+          className="landscape__poster"
+          src={posterSrc}
+          alt=""
+          style={hero.poster.focus ? { objectPosition: hero.poster.focus } : undefined}
+          fetchPriority="high"
+        />
         {reduced || failed ? null : (
-          <video ref={player} className="landscape__film" src={FILM} poster={POSTER}
+          <video key={filmSrc} ref={player} className="landscape__film" src={filmSrc} poster={posterSrc}
             muted playsInline loop preload="auto" aria-hidden="true"
             onError={() => setFailed(true)} />
         )}

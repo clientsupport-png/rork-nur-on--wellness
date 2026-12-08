@@ -1,5 +1,6 @@
 import { ArrowRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useContent } from "@/cms/public";
 import { brand, careNotice, imageryNotice, loungeDetails } from "@/content/brand";
 import { E3BrandLogo } from "./E3BrandLogo";
 
@@ -18,6 +19,19 @@ const QUICK_LINKS: readonly ({ label: string; to: string } | { label: string; ac
 ];
 
 export function E3Footer({ onOpenBooking }: E3FooterProps) {
+  const footer = useContent("footer");
+  const navigation = useContent("navigation");
+  const notices = useContent("notices");
+
+  const address = footer.visit[0]?.value || loungeDetails.address;
+  const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
+  const email = footer.email || loungeDetails.email;
+  const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
+  const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
+  const emailHref = footer.contact[2]?.href || (email ? `mailto:${email}` : loungeDetails.emailHref);
+  const instagramHref = footer.follow[0]?.href || loungeDetails.social[0].href;
+  const bookLabel = navigation.bookLabel || "Book a Consultation";
+
   return (
     <footer className="e3-footer" data-masthead-tone="finale">
       <div className="e3-container">
@@ -34,21 +48,20 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 maxWidth: 380,
               }}
             >
-              Step into NURÍON, a space where beauty, wellness and longevity come together. Discover a
-              more considered approach to caring for how you look, how you feel, how you move and how
-              you age.
+              {footer.blurb ||
+                "Step into NURÍON, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age."}
             </p>
 
             <div style={{ marginTop: 24 }}>
               <button type="button" className="e3-btn e3-btn--white" onClick={onOpenBooking}>
-                <span>Book a Consultation</span>
+                <span>{bookLabel}</span>
                 <ArrowRight size={15} />
               </button>
             </div>
 
             <div className="e3-social-row">
               <a
-                href={loungeDetails.social[0].href}
+                href={instagramHref}
                 target="_blank"
                 rel="noreferrer"
                 className="e3-social-btn"
@@ -57,7 +70,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 <Instagram size={17} />
               </a>
               <a
-                href={loungeDetails.whatsAppHref}
+                href={whatsAppHref}
                 target="_blank"
                 rel="noreferrer"
                 className="e3-social-btn"
@@ -66,16 +79,16 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 <MessageCircle size={17} />
               </a>
               <a
-                href={loungeDetails.phoneHref}
+                href={phoneHref}
                 className="e3-social-btn"
-                aria-label={`Tel: ${loungeDetails.phoneDisplay}`}
+                aria-label={`Tel: ${phoneDisplay}`}
               >
                 <Phone size={16} />
               </a>
               <a
-                href={loungeDetails.emailHref}
+                href={emailHref}
                 className="e3-social-btn"
-                aria-label={`Email: ${loungeDetails.email}`}
+                aria-label={`Email: ${email}`}
               >
                 <Mail size={16} />
               </a>
@@ -84,7 +97,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
 
           {/* Column 2: Quick Links (2-column dashed list) */}
           <div>
-            <h3 className="e3-footer__heading">About NURÍON</h3>
+            <h3 className="e3-footer__heading">{footer.linksHeading || "About NURÍON"}</h3>
             <div className="e3-footer__links">
               {QUICK_LINKS.map((item) =>
                 "action" in item ? (
@@ -102,7 +115,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                       cursor: "pointer",
                     }}
                   >
-                    {item.label}
+                    {bookLabel}
                   </button>
                 ) : (
                   <Link key={item.label} to={item.to} className="e3-footer__link">
@@ -115,17 +128,17 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
 
           {/* Column 3: Contact & Dwarka Lounge */}
           <div>
-            <h3 className="e3-footer__heading">Dwarka Lounge</h3>
+            <h3 className="e3-footer__heading">{footer.loungeHeading || "Dwarka Lounge"}</h3>
             <div style={{ display: "flex", flexDirection: "column", gap: 14, fontSize: 14 }}>
               <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
                 <MapPin size={16} style={{ color: "var(--e3-gold)", marginTop: 3, flexShrink: 0 }} />
                 <span style={{ whiteSpace: "pre-line", color: "rgba(250, 248, 243, 0.82)" }}>
-                  {loungeDetails.address}
+                  {address}
                 </span>
               </div>
 
               <a
-                href={loungeDetails.phoneHref}
+                href={phoneHref}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -135,11 +148,11 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 }}
               >
                 <Phone size={15} style={{ color: "var(--e3-gold)", flexShrink: 0 }} />
-                <span>Tel: {loungeDetails.phoneDisplay}</span>
+                <span>Tel: {phoneDisplay}</span>
               </a>
 
               <a
-                href={loungeDetails.whatsAppHref}
+                href={whatsAppHref}
                 target="_blank"
                 rel="noreferrer"
                 style={{
@@ -150,11 +163,11 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 }}
               >
                 <MessageCircle size={15} style={{ color: "var(--e3-gold)", flexShrink: 0 }} />
-                <span>WhatsApp Concierge</span>
+                <span>{footer.whatsAppLabel || "WhatsApp Concierge"}</span>
               </a>
 
               <a
-                href={loungeDetails.emailHref}
+                href={emailHref}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -163,7 +176,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 }}
               >
                 <Mail size={15} style={{ color: "var(--e3-gold)", flexShrink: 0 }} />
-                <span>{loungeDetails.email}</span>
+                <span>{email}</span>
               </a>
 
               <Link
@@ -177,7 +190,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                   marginTop: 4,
                 }}
               >
-                <span>View Map</span>
+                <span>{footer.mapCta || "View Map"}</span>
                 <ArrowRight size={14} />
               </Link>
             </div>
@@ -193,7 +206,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
               margin: 0,
             }}
           >
-            {careNotice} {imageryNotice}
+            {careNotice} {notices.imageryNotice || imageryNotice}
           </p>
           <div
             style={{
@@ -208,7 +221,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
             }}
           >
             <span>
-              © {new Date().getFullYear()} {brand.name} · {brand.descriptor} · {brand.location}
+              © {new Date().getFullYear()} {brand.name} · {brand.descriptor} · {footer.location || brand.location}
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
               <Link to="/services">Services</Link>
@@ -227,7 +240,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                   cursor: "pointer",
                 }}
               >
-                Book a Consultation
+                {bookLabel}
               </button>
             </div>
           </div>

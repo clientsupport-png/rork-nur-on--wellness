@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import { journalMedia, journalPage, journalPosts } from "@/content/journal";
+import { SiteImage, useContent } from "@/cms/public";
+import { journalPage, journalPost } from "@/content/journal";
 
 import { E3Layout } from "../components/E3Layout";
 import { E3PageHeader } from "../components/E3PageHeader";
@@ -9,14 +10,16 @@ import { E3Reveal } from "../components/E3Reveal";
 import { e3JournalHeroImage } from "../e3ServiceMedia";
 
 function E3JournalContent() {
-  const [featured, ...rest] = journalPosts;
+  const journalDoc = useContent("journal-page");
+  const [featured, ...rest] = journalDoc.posts;
 
   return (
     <>
       <E3PageHeader
-        eyebrow="Editorial Guides"
-        title={journalPage.title}
+        eyebrow={journalDoc.eyebrow || "Editorial Guides"}
+        title={journalDoc.title || journalPage.title}
         image={e3JournalHeroImage}
+        slot={journalDoc.heroImage}
       />
 
       <section className="e3-section e3-grid-bg">
@@ -31,24 +34,17 @@ function E3JournalContent() {
               >
                 <div className="e3-lounge-split" style={{ gap: 0 }}>
                   <div style={{ height: "100%", minHeight: 320, overflow: "hidden" }}>
-                    {(() => {
-                      const media = journalMedia(featured.image);
-                      return (
-                        <img
-                          src={media.src}
-                          srcSet={media.srcSet}
-                          sizes="(max-width: 960px) 100vw, 52vw"
-                          alt={media.alt}
-                          style={{
-                            width: "100%",
-                            height: "100%",
-                            objectFit: "cover",
-                            display: "block",
-                            ...media.style,
-                          }}
-                        />
-                      );
-                    })()}
+                    <SiteImage
+                      image={journalPost(featured.slug)?.image ?? e3JournalHeroImage}
+                      slot={featured.image}
+                      sizes="(max-width: 960px) 100vw, 52vw"
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        display: "block",
+                      }}
+                    />
                   </div>
 
                   <div style={{ padding: "36px 34px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
@@ -60,7 +56,7 @@ function E3JournalContent() {
                       {featured.dek}
                     </p>
                     <div className="e3-card__foot" style={{ marginTop: 26 }}>
-                      <span>Read Article</span>
+                      <span>{journalDoc.featuredCta || "Read Article"}</span>
                       <span className="e3-arrow-circle" aria-hidden="true">
                         <ArrowRight size={15} />
                       </span>
@@ -75,18 +71,16 @@ function E3JournalContent() {
           {rest.length ? (
             <div className="e3-card-grid-3">
               {rest.map((post, idx) => {
-                const media = journalMedia(post.image);
+                const fallbackImage = journalPost(post.slug)?.image ?? e3JournalHeroImage;
                 return (
-                  <E3Reveal key={post.slug} delay={idx * 55}>
+                  <E3Reveal key={`${idx}-${post.slug}`} delay={idx * 55}>
                     <Link to={`/blogs/${post.slug}`} className="e3-card" style={{ height: "100%" }}>
                       <div className="e3-card__media">
-                        <img
-                          src={media.src}
-                          srcSet={media.srcSet}
+                        <SiteImage
+                          image={fallbackImage}
+                          slot={post.image}
                           sizes="(max-width: 640px) 100vw, 33vw"
-                          alt={media.alt}
                           loading="lazy"
-                          style={media.style}
                         />
                         <span className="e3-card__badge">
                           <span className="e3-card__badge-dot" aria-hidden="true" />
@@ -97,7 +91,7 @@ function E3JournalContent() {
                         <h3 className="e3-card__title">{post.title}</h3>
                         <p className="e3-card__text">{post.dek}</p>
                         <div className="e3-card__foot">
-                          <span>Read</span>
+                          <span>{journalDoc.cardCta || "Read"}</span>
                           <span className="e3-arrow-circle" aria-hidden="true">
                             <ArrowRight size={14} />
                           </span>
@@ -111,7 +105,7 @@ function E3JournalContent() {
           ) : null}
 
           <p style={{ textAlign: "center", fontSize: 12.5, color: "var(--e3-subtle)", margin: 0 }}>
-            {journalPage.editorial}
+            {journalDoc.editorialNote || journalPage.editorial}
           </p>
         </div>
       </section>

@@ -14,7 +14,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -26,6 +26,7 @@ export type Database = {
           id: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor?: string | null
@@ -47,6 +48,7 @@ export type Database = {
           created_at: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -60,21 +62,22 @@ export type Database = {
       cms_documents: {
         Row: {
           created_at: string
-          draft: Json
+          draft: NonNullable<Json>
           id: string
           key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          draft: Json
+          draft: NonNullable<Json>
           id?: string
           key: string
           updated_at?: string
         }
         Update: {
           created_at?: string
-          draft?: Json
+          draft?: NonNullable<Json>
           id?: string
           key?: string
           updated_at?: string
@@ -92,6 +95,7 @@ export type Database = {
           path: string | null
           url: string
         }
+        ComputedFields: never
         Insert: {
           byte_size?: number | null
           created_at?: string
@@ -116,19 +120,20 @@ export type Database = {
       }
       cms_published: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           key: string
           published_at: string
         }
+        ComputedFields: never
         Insert: {
-          content: Json
+          content: NonNullable<Json>
           id?: string
           key: string
           published_at?: string
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           key?: string
           published_at?: string
@@ -147,6 +152,8 @@ export type Database = {
         Row: {
           created_at: string
           email: string | null
+          email_error: string | null
+          emailed_at: string | null
           id: string
           interest: string | null
           kind: string
@@ -158,9 +165,12 @@ export type Database = {
           time_preference: string | null
           whatsapp_updates: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
+          email_error?: string | null
+          emailed_at?: string | null
           id?: string
           interest?: string | null
           kind?: string
@@ -175,6 +185,8 @@ export type Database = {
         Update: {
           created_at?: string
           email?: string | null
+          email_error?: string | null
+          emailed_at?: string | null
           id?: string
           interest?: string | null
           kind?: string
@@ -201,7 +213,7 @@ export type Database = {
         Args: { p_expected: string; p_key: string }
         Returns: undefined
       }
-      cms_is_admin: { Args: never; Returns: boolean }
+      cms_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       cms_live_asset: { Args: { p_path: string }; Returns: boolean }
       cms_references: {
         Args: { payload: Json; target: string }

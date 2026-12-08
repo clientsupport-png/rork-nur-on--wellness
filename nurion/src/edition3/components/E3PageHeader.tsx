@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import { SiteImage } from "@/cms/public";
+import type { MediaSlot } from "@/cms/registry";
 import { conceptSources, environmentRooms, type ConceptImage } from "@/content/imagery";
 
 import { E3ScatterHeading } from "./E3ScatterHeading";
@@ -9,6 +11,7 @@ interface E3PageHeaderProps {
   eyebrow: string;
   title: ReactNode;
   image?: ConceptImage;
+  slot?: MediaSlot;
   children?: ReactNode;
 }
 
@@ -16,6 +19,7 @@ export function E3PageHeader({
   eyebrow,
   title,
   image = environmentRooms[0].wide,
+  slot,
   children,
 }: E3PageHeaderProps) {
   const sources = conceptSources(image);
@@ -23,17 +27,32 @@ export function E3PageHeader({
   return (
     <section className="e3-page-header e3-page-header--with-image">
       <div className="e3-page-header__media" aria-hidden="true">
-        <img
-          key={sources.src}
-          src={sources.src}
-          srcSet={sources.srcSet}
-          sizes="100vw"
-          alt=""
-          className="e3-page-header__img"
-          style={image.focus ? { objectPosition: image.focus } : undefined}
-          loading="eager"
-          decoding="async"
-        />
+        {slot ? (
+          <SiteImage
+            image={image}
+            slot={{
+              ...slot,
+              focus: slot.url ? slot.focus : (image.focus ?? slot.focus),
+            }}
+            alt=""
+            className="e3-page-header__img"
+            sizes="100vw"
+            loading="eager"
+            decoding="async"
+          />
+        ) : (
+          <img
+            key={sources.src}
+            src={sources.src}
+            srcSet={sources.srcSet}
+            sizes="100vw"
+            alt=""
+            className="e3-page-header__img"
+            style={image.focus ? { objectPosition: image.focus } : undefined}
+            loading="eager"
+            decoding="async"
+          />
+        )}
         <div className="e3-page-header__scrim" />
       </div>
 
