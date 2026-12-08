@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – The Lounge</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="lounge" hint-size="100%,128px"></dc-import>
+<section>
+<p>THE LOUNGE · DWARKA</p>
+<h1>A space made for calm.</h1>
+<a href="Book.dc.html">Book a visit</a>
+</section>
+<section>
+ARRIVAL
+A QUIET PAUSE
+A ROOM FOR CARE
+BY THE WATER
+A PLACE TO TALK
+STEPPING BACK OUT
+</section>
+<section>
+<p>THE NURION HOUR</p>
+<h2>An hour that belongs to you.</h2>
+<ol>
+<sc-for list="{{hour}}" as="h" hint-placeholder-count="5">
+<li>
+{{h.n}}
+<h3>{{h.t}}</h3>
+<p>{{h.d}}</p>
+</li>
+</sc-for>
+</ol>
+</section>
+<section>
+<h2>Plan your visit</h2>
+<dl>
+<dt>ADDRESS</dt><dd>[Address], Dwarka, New Delhi</dd>
+<dt>HOURS</dt><dd>[Days] · [Hours]</dd>
+<dt>GETTING HERE</dt><dd>[Nearest metro] · [Parking]</dd>
+<dt>WHAT TO BRING</dt><dd>Nothing. Robes and towels provided.</dd>
+</dl>
+<a href="Contact.dc.html">Get directions</a>
+<p>WHAT PEOPLE SAY</p>
+<h3>Reviews appear here after launch.</h3>
+<p>Hidden until real Google reviews exist. No invented testimonials.</p>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { stickyLabel: 'Book a visit',
+      hour: [
+        { n: '1', t: 'Arrive', d: 'Leave the outside world behind.' },
+        { n: '2', t: 'Talk', d: 'A short conversation about today.' },
+        { n: '3', t: 'Care', d: 'Your treatment or session, unhurried.' },
+        { n: '4', t: 'Rest', d: 'Time in the lounge, a warm drink.' },
+        { n: '5', t: 'Step back out', d: 'Leave feeling renewed.' }
+      ]
+    };
+  }
+}
+</script>

@@ -1,0 +1,84 @@
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+
+import { loadStage } from "@/gl/loadStage";
+import { REDUCED_MOTION_QUERY, supportsWebGL2, useMediaQuery } from "@/lib/env";
+import { experience, useExperience } from "@/state/experience";
+
+// The water is its own chunk, never loaded during the opening.
+const Stage = lazy(loadStage);
+
+/** If the water cannot be drawn (a failed chunk, a driver problem) the page carries on with its stand-ins. */
+class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError(): { failed: boolean } {
+    return { failed: true };
+  }
+
+  componentDidCatch(): void {
+    experience.set({ glFailed: true });
+  }
+
+  render(): ReactNode {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
+/** The still is always there. Live water starts once a scene comes within a screen of the viewport. */
+function Water({ variant }: { variant: WaterVariant }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [enabled, setEnabled] = useState(false);
+  const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
+  // The homepage has its own frozen shader composition for the finale under reduced motion.
+  const still = variant === "lost" || (reduced && variant !== "home");
+  const phase = useExperience((state) => state.phase);
+  const glFailed = useExperience((state) => state.glFailed);
+
+  useEffect(() => {
+    if (still || phase !== "ready" || enabled || glFailed) return;
+    const scenes = stage.current?.parentElement?.querySelectorAll('[data-scene="daylight"], [data-scene="finale"]');
+    if (!scenes?.length) return;
+    const enable = () => {
+      if (supportsWebGL2()) setEnabled(true);
+      else experience.set({ glFailed: true });
+    };
+    if (!("IntersectionObserver" in window)) { enable(); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      enable();
+    }, { rootMargin: `${window.innerHeight}px 0px` });
+    scenes.forEach((scene) => observer.observe(scene));
+    return () => observer.disconnect();
+  }, [still, phase, enabled, glFailed]);
+
+  return (
+    <div ref={stage} className="water-stage" aria-hidden="true">
+      {/* A stage that fails takes itself out of the page once the GPU has finished with it. */}
+      {enabled && !still ? (
+        <StageBoundary>
+          <Suspense fallback={null}>
+            <Stage />
+          </Suspense>
+        </StageBoundary>
+      ) : null}
+    </div>
+  );
+}
+
+type WaterVariant = "home" | "page" | "book" | "lost";
+
+/** Wrap only the public content; the fixed masthead and dialogs keep their own stacking order. */
+export function WaterScroll({ variant, inert, children }: {
+  variant: WaterVariant;
+  inert?: boolean;
+  children: ReactNode;
+}) {
+  const page = variant === "home" || variant === "page";
+  return (
+    <div className={`water-scroll water-scroll--${variant}${page ? " page" : ""}`} inert={inert}>
+      <Water variant={variant} />
+      {children}
+    </div>
+  );
+}

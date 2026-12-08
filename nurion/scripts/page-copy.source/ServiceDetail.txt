@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – HydraFacial in Dwarka, New Delhi</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="services" hint-size="100%,128px"></dc-import>
+<nav aria-label="Breadcrumb">
+<a href="Services.dc.html">Services</a>/<a href="Services.dc.html">{{area}}</a>/{{name}}
+</nav>
+<!-- HERO: VALUE + NUMBER CAPTURE -->
+<section>
+📍 Dwarka, New Delhi
+{{badge}}
+<sc-if value="{{med}}" hint-placeholder-val="{{ false }}">Clinician-led</sc-if>
+<h1>{{name}} in Dwarka: {{tagline}}</h1>
+<ul>
+<sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
+<li>[icon]{{q}}</li>
+</sc-for>
+</ul>
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
+{{f.k}}{{f.v}}
+</sc-for>
+PHOTO · {{photo}}
+<form>
+GET THE PRICE IN 2 MINUTES
+Price, slots and a free consultation, on WhatsApp.
+<label>Your WhatsApp number
++91<input type="tel" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="98xxx xxxxx"></label>
+<button type="button">Send me the price</button>
+We reply within [10] minutes, [10 am–8 pm] · No spam, ever
+<a href="Book.dc.html">Book a visit to the lounge →</a>
+<a href="Contact.dc.html">Call us</a>
+</form>
+</section>
+<!-- TRUST STRIP -->
+<section>
+Dr. Ujala Roy · BDS, Facial Aesthetics
+★ [4.9] Google · [__] reviews
+Assessment first · every treatment
+📍 [Sector __], Dwarka · near metro
+Open today · [10 am–8 pm]
+</section>
+<!-- VISIT US IN DWARKA -->
+<section id="visit">
+NURION · Dwarka
+[icon]
+GOOGLE MAPS EMBED · PIN ON NURION
+<p>📍 VISIT US</p>
+<h2>Find us in Dwarka, New Delhi.</h2>
+ADDRESS[Building, Sector __], Dwarka, New Delhi [1100__]
+HOURS[Mon–Sat · 10 am–8 pm]<br>[Sun · by appointment]
+BY METRO[__] min walk from [Dwarka Sector __] metro (Blue Line)
+BY CAR[Free parking on site] · via Dwarka Expressway
+<p>Easy to reach from all Dwarka sectors, Janakpuri, Palam, Uttam Nagar, Najafgarh, Delhi Airport and Gurugram. [Confirm travel times]</p>
+<a href="Contact.dc.html">Get directions</a>
+<a href="Contact.dc.html">WhatsApp your location question</a>
+</section>
+<sc-if value="{{med}}" hint-placeholder-val="{{ false }}">
+<section><p>This treatment is clinician-led. It is offered only after an individual assessment, and is subject to the required approvals and availability.</p></section>
+</sc-if>
+<!-- WHY -->
+<section>
+<h2>Why guests choose NURION for {{short}}</h2>
+<sc-for list="{{why}}" as="w" hint-placeholder-count="3">
+{{w.n}}
+<h3>{{w.t}}</h3>
+<p>{{w.d}}</p>
+</sc-for>
+</section>
+<!-- STEPS -->
+<section>
+<h2>Your visit, step by step</h2>
+Session: {{total}}
+<ol>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="5">
+<li>
+STEP {{s.n}}
+<h3>{{s.t}}</h3>
+<p>{{s.d}}</p>
+</li>
+</sc-for>
+</ol>
+</section>
+<!-- FOR WHO -->
+<section>
+<h3>Often chosen by guests who</h3>
+<ul>
+<sc-for list="{{chosen}}" as="c" hint-placeholder-count="3"><li>{{c}}</li></sc-for>
+</ul>
+<h3>Talk to us first if you</h3>
+<ul>
+<sc-for list="{{talk}}" as="t" hint-placeholder-count="3"><li>{{t}}</li></sc-for>
+</ul>
+</section>
+<!-- REVIEWS -->
+<section>
+<h2>What guests in Dwarka say</h2>
+Google · [4.9] ★ · [__] reviews
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+★★★★★
+<p>[Real Google review: what they came in for, how the team made them feel, a staff name.]</p>
+[Guest name] · [area] · [date]
+</sc-for>
+Live Google reviews only. Hidden until real reviews exist.
+</section>
+<!-- FAQ -->
+<section>
+<h2>{{name}}: your questions</h2>
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="7">
+<details>
+<summary>{{q.q}}+</summary>
+<p>{{q.a}}</p>
+</details>
+</sc-for>
+</section>
+<!-- SECOND NUMBER CAPTURE -->
+<section>
+STILL DECIDING?
+<h2>Get a personal plan for {{short}} on WhatsApp.</h2>
+Price, what to expect, and the next free slot at our Dwarka lounge.
+<form>
+<label>WhatsApp number
+<input type="tel" name="phone" inputmode="numeric" placeholder="+91"></label>
+<button type="button">Send my plan</button>
+</form>
+</section>
+<!-- RELATED -->
+<section>
+<h2>Often paired with</h2>
+<sc-for list="{{related}}" as="r" hint-placeholder-count="3">
+<a href="{{r.href}}">
+{{r.cat}}
+<h3>{{r.name}}</h3>
+</a>
+</sc-for>
+</section>
+<!-- STICKY: NUMBER FIRST -->
+{{name}} · from ₹[__] · 📍 Dwarka
+<form>

@@ -1,0 +1,556 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  NURION design system, after the brand deck.
+  Warm off-white carries the editorial page. Body copy is black; Deep Brown remains the heading ink and the night.
+  Blush Pink and Dusty Rose stay in support. The symbol is drawn in the ink of whatever it stands on.
+  Type: Instrument Sans for headings, text and labels; DM Serif Display for editorial accents.
+*/
+
+@layer base {
+  :root {
+    /* The deck's five: the page, the primary, two in support, the accent. */
+    --ivory: #f2ebe2;
+    --cream: #faf8f3;
+    --cream-light: #fbf1e4;
+    --cream-deep: #f5f2eb;
+    --yellow: #f4e1a7;
+    --blush: #e7ccc5;
+    --rose: #daa095;
+    --brown: #3b2414;
+    /* Brown let down, for what the deck leaves open: a second ink, a quieter third, and a hairline. */
+    --umber: #65493a;
+    --clay: #9a6452;
+    --line: #d5cbc1;
+
+    /* The surface a block sits on. `.on-brown`, `.on-yellow` and `.on-blush` re-point these. */
+    --bg: var(--cream);
+    --body-ink: #000;
+    --fg: var(--brown);
+    --fg-2: var(--umber);
+    /* For marks that only keep time: a stroke between phrases, a letter not yet reached. */
+    --fg-3: var(--clay);
+    --rule: var(--line);
+    --mark: var(--brown);
+
+    /* Scrollbar thumbs: on a light surface, and on brown. The root spells these out; see `html` below. */
+    --thumb: rgb(59 36 20 / 0.28);
+    --thumb-night: rgb(242 235 226 / 0.36);
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    --gutter: clamp(1.25rem, 4vw, 4rem);
+    --gap: clamp(1rem, 2vw, 2rem);
+    --nav-h: 4.5rem;
+
+    --font-display: "DM Serif Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --font-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --type-copy: clamp(0.875rem, 0.84rem + 0.14vw, 0.9375rem);
+    --type-lead: clamp(0.9375rem, 0.87rem + 0.28vw, 1.0625rem);
+
+    /* shadcn tokens, remapped onto the brand palette (HSL triplets): ivory, brown, yellow, blush. */
+    --background: 34 38% 92%;
+    --foreground: 25 49% 15%;
+    --card: 34 38% 92%;
+    --card-foreground: 25 49% 15%;
+    --popover: 34 38% 92%;
+    --popover-foreground: 25 49% 15%;
+    --primary: 25 49% 15%;
+    --primary-foreground: 34 38% 92%;
+    --secondary: 45 78% 81%;
+    --secondary-foreground: 25 49% 15%;
+    --muted: 12 41% 84%;
+    --muted-foreground: 21 27% 31%;
+    --accent: 45 78% 81%;
+    --accent-foreground: 25 49% 15%;
+    --destructive: 25 49% 15%;
+    --destructive-foreground: 34 38% 92%;
+    --border: 30 19% 80%;
+    --input: 25 49% 15% / 0.35;
+    --ring: 25 49% 15%;
+    --radius: 0.25rem;
+
+    --sidebar-background: 34 38% 92%;
+    --sidebar-foreground: 25 49% 15%;
+    --sidebar-primary: 25 49% 15%;
+    --sidebar-primary-foreground: 34 38% 92%;
+    --sidebar-accent: 45 78% 81%;
+    --sidebar-accent-foreground: 25 49% 15%;
+    --sidebar-border: 30 19% 80%;
+    --sidebar-ring: 25 49% 15%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  /*
+    The two declarations that change with the page's state (`background`, `scrollbar-color`) are written
+    out here rather than read from the palette. This element declares the palette, and when a declaration
+    on it that reads a custom property is overridden, Chromium works out the style of every element in the
+    document again: 1,282 of them against 49, measured with `scripts/restyle.mjs`. Keep them literal.
+  */
+  html {
+    background: #faf8f3;
+    color: var(--brown);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    /* The gutter is always reserved, so locking scroll never shifts the layout. */
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(59 36 20 / 0.28) transparent;
+  }
+
+  /* The page's own scrollbar follows the surface under it. */
+  html.is-night,
+  html.is-menu-open {
+    background: #3b2414;
+    scrollbar-color: rgb(242 235 226 / 0.36) transparent;
+  }
+
+  html.is-locked {
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100svh;
+    /* Transparent on purpose: the water is drawn behind the page, and scenes let it through. */
+    background: transparent;
+    color: var(--fg);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-x: clip;
+    /*
+      The scrollbar colour is inherited, and the one above changes as the page turns to night.
+      Held here, that change stops at the root instead of restyling every element in the page;
+      the surfaces below (`.on-brown`, `.on-yellow`, `.on-blush`) say which thumb their own scrollers take.
+    */
+    scrollbar-color: var(--thumb) transparent;
+  }
+
+  /* Radix locks the body and compensates for the scrollbar; the stable gutter already does that. */
+  html body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /*
+    A dialog (the menu, the consultation drawer, a door's room) switches the body's pointer events off
+    while it is open. That value is inherited: left alone it reaches every element in the page, and each
+    has its style worked out again in the frame of the tap that opens the dialog, and again when it closes
+    (about 1,160 elements each time, measured with `scripts/restyle.mjs`). Held here, it stops at the body.
+  */
+  #root {
+    pointer-events: auto;
+  }
+
+  /*
+    The page must still not answer while something is open over it, so a sheet of glass lies on it instead:
+    one box over the page and its header, under the dialogs (150 and up) and the travelling door window (120).
+  */
+  html.is-menu-open #root::after,
+  html.is-room-open #root::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+  }
+
+  ::selection {
+    background: var(--brown);
+    color: var(--yellow);
+  }
+
+  .on-brown ::selection {
+    background: var(--yellow);
+    color: var(--brown);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  figure,
+  blockquote,
+  dl,
+  dd,
+  ol,
+  ul {
+    margin: 0;
+  }
+
+  ol,
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    text-align: inherit;
+    background: none;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+  }
+
+  img,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  img {
+    height: auto;
+  }
+
+  em {
+    font-style: normal;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* An in-page link lands with the heading clear of the navigation. */
+  [id] {
+    scroll-margin-top: var(--nav-h);
+  }
+
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Deep Brown: ivory for the words, blush for the second voice, and Soft Yellow for the symbol. */
+.on-brown {
+  --bg: var(--brown);
+  --body-ink: var(--ivory);
+  --fg: var(--ivory);
+  --fg-2: var(--blush);
+  --fg-3: var(--rose);
+  --rule: rgb(242 235 226 / 0.2);
+  --mark: var(--yellow);
+  color: var(--fg);
+  scrollbar-color: var(--thumb-night) transparent;
+}
+
+.on-yellow {
+  --bg: var(--yellow);
+  --fg: var(--brown);
+  --fg-2: var(--umber);
+  --fg-3: var(--clay);
+  --rule: #d6c38f;
+  --mark: var(--brown);
+  color: var(--fg);
+  scrollbar-color: var(--thumb) transparent;
+}
+
+.on-blush {
+  --bg: var(--blush);
+  --fg: var(--brown);
+  --fg-2: var(--umber);
+  --fg-3: var(--clay);
+  --rule: #cbb1a9;
+  --mark: var(--brown);
+  color: var(--fg);
+  scrollbar-color: var(--thumb) transparent;
+}
+
+/* ---------- The water, behind everything ---------- */
+
+/* Shown only when the water cannot be drawn. */
+.fallback-only {
+  display: none;
+}
+
+html.no-webgl .fallback-only {
+  display: block;
+}
+
+/* A part of the page the water does not show through. */
+.is-opaque {
+  position: relative;
+  background: var(--bg);
+  color: var(--body-ink);
+}
+
+/* ---------- Type ---------- */
+
+:where(.home-main, .pg-book, .drawer) { color: var(--body-ink); }
+:where(.home-main, .pg-book, .drawer) :is(h1, h2, h3, h4, h5, h6) { color: var(--fg); }
+
+:where(.home-main, .pg-book) {
+  font-size: var(--type-copy);
+}
+
+.t-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+}
+
+/* An editorial line, in the display face: most are set in its italic. */
+.t-serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.005em;
+}
+
+/* A lead line: the text face a size up, as the deck sets a sentence under a heading. */
+.t-lead {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+
+.t-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+.t-body {
+  font-size: var(--type-copy);
+  line-height: 1.6;
+}
+
+.t-note {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--body-ink);
+}
+
+.on-brown .t-note { color: var(--fg-2); }
+
+/* A compact headline scale in the same face as the body. */
+.title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+.it {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.title .it { font-family: inherit; font-weight: inherit; }
+
+.title--xl {
+  font-size: clamp(1.55rem, min(4.3vw, 7.4svh), 3.75rem);
+}
+
+.title--l {
+  font-size: clamp(1.3rem, 0.85rem + 1.95vw, 2.6rem);
+}
+
+.title--m {
+  font-size: clamp(1.15rem, 0.84rem + 1.35vw, 1.95rem);
+}
+
+.title--s {
+  font-size: clamp(1rem, 0.84rem + 0.62vw, 1.25rem);
+}
+
+/* ---------- Layout ---------- */
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.rule {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: var(--rule);
+}
+
+/* ---------- Reveals ---------- */
+
+/* Lines of display type. Each `.ln` rises through its `.lm` mask; the padding keeps accents and tails. */
+.lm {
+  display: block;
+  overflow: hidden;
+  padding: 0.16em 0.1em 0.2em;
+  margin: -0.16em -0.1em -0.2em;
+}
+
+.ln {
+  display: block;
+}
+
+/* Running text split into lines by script. Hidden until it has been split, so it never flashes. */
+@media (prefers-reduced-motion: no-preference) {
+  .rv {
+    visibility: hidden;
+  }
+}
+
+.rv-line {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* Anything that simply arrives: it rises a little and clears. */
+.soft-in {
+  opacity: 0;
+  transform: translate3d(0, 0.875rem, 0);
+  transition:
+    opacity 0.9s linear var(--delay, 0s),
+    transform 1.3s var(--ease-expo) var(--delay, 0s);
+}
+
+.soft-in[data-play="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* A hairline that is drawn from the left. */
+.rule-in {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.4s var(--ease-expo) var(--delay, 0s);
+}
+
+.rule-in[data-play="true"] {
+  transform: none;
+}
+
+/* A picture that is uncovered from its foot. */
+.frame-in {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.5s var(--ease-expo) var(--delay, 0s);
+}
+
+.frame-in[data-play="true"] {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soft-in,
+  .rule-in,
+  .frame-in {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+/* ---------- Pictures ---------- */
+
+/* Concept imagery. The frame crops; the picture inside is a little taller so it can drift as the page moves. */
+.pic {
+  position: relative;
+  overflow: hidden;
+  background: var(--blush);
+}
+
+.pic > img {
+  position: absolute;
+  top: -7%;
+  left: 0;
+  width: 100%;
+  height: 114%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.pic--arch {
+  border-radius: 999rem 999rem 0 0;
+}
+
+/* ---------- Access ---------- */
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 400;
+  padding: 0.75rem 1.25rem;
+  background: var(--brown);
+  color: var(--ivory);
+  font-size: 0.875rem;
+  border-radius: 999px;
+  transform: translateY(-200%);
+  transition: transform 0.25s var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline-offset: 2px;
+  outline-color: var(--brown);
+}
+
+.dagger {
+  font-style: normal;
+  font-family: var(--font-sans);
+  font-weight: 400;
+}

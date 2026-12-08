@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Our Team</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="team" hint-size="100%,128px"></dc-import>
+<section>
+<p>OUR TEAM</p>
+<h1>The people behind your care.</h1>
+<p>Clinical experience, hospitality and an athlete's understanding of recovery, brought together in one lounge.</p>
+</section>
+<section>
+<sc-for list="{{founders}}" as="f" hint-placeholder-count="3">
+<article>
+PORTRAIT
+{{f.role}}
+<h2>{{f.name}}</h2>
+{{f.focus}}
+<p>{{f.p1}}</p>
+<p>{{f.p2}}</p>
+</article>
+</sc-for>
+</section>
+<section>
+<h2>Considered care</h2>
+<p>Our clinical and wellness team. Full profiles, with registrations, are added before launch.</p>
+<sc-for list="{{team}}" as="t" hint-placeholder-count="4">
+<h3>[Name]</h3>
+{{t.role}}
+{{t.cred}}
+</sc-for>
+</section>
+<section>
+<h2>Meet us in person.</h2>
+<a href="Book.dc.html">Book a consultation</a>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { stickyLabel: 'Meet us · Book',
+      founders: [
+        { role: 'FOUNDER', name: 'Dr. Ujala Roy', focus: 'Skin and facial aesthetics',
+          p1: 'Dr. Ujala Roy holds a Bachelor of Dental Surgery (BDS) and is registered with the Bihar State Dental Council. She completed a Diploma in Facial Aesthetics with an A grade at the International Academy of Aesthetics & Medicine in 2023.',
+          p2: 'She previously served as Clinic Head at Rejové Clinique, Delhi, and worked with VLCC from August 2022 to May 2024. Her experience includes skin consultations, injectables such as Botox and fillers, PRP, skin resurfacing and clinical management.' },
+        { role: 'CO-FOUNDER', name: 'Rajeev Roushan', focus: 'Space, hospitality and operations',
+          p1: 'An engineer and law graduate by education and an entrepreneur by passion, Rajeev has built and runs his own café brand.',
+          p2: 'At NURION he brings design, legal structure and hospitality together to create a warm, well-run space where people feel welcome.' },
+        { role: 'CO-FOUNDER', name: 'Rahul Ratn', focus: 'Recovery and everyday wellbeing',
+          p1: 'Rahul represented Patna in age-group cricket and Bihar in the U19 Vinoo Mankad and Cooch Behar trophies.',
+          p2: 'His sporting journey shapes his belief in recovery. His vision is to make recovery and wellness part of everyday life.' }
+      ],
+      team: [
+        { role: 'Medical lead', cred: '[Qualification · registration no.]' },
+        { role: 'Skin therapist', cred: '[Training and certifications]' },
+        { role: 'Physiotherapist', cred: '[Qualification · registration no.]' },
+        { role: 'Pilates & movement lead', cred: '[Certifications]' }
+      ]
+    };
+  }
+}
+</script>

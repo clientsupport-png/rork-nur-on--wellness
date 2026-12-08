@@ -1,0 +1,4694 @@
+{
+ "Cocoon": {
+  "name": "Cocoon FIR Wellness Pod",
+  "short": "the Cocoon pod",
+  "tagline": "warmth, light and stillness in one ritual.",
+  "badge": "Radiant heat, not hot air",
+  "photo": "THE POD GLOWING RED",
+  "area": "Recovery",
+  "door": "How I feel",
+  "quick": [
+   "Instead of heating the air around you, the pod surrounds you with far-infrared radiant warmth.",
+   "Full-body red light, vibration massage, PEMF, negative ions and your own music, in one session.",
+   "For rest, recovery and a glow-focused ritual, whether or not you train."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [__] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Radiant heat, not hot air",
+    "d": "Far-infrared warmth is absorbed as radiant heat, so it feels deep and steady rather than stuffy."
+   },
+   {
+    "n": "02",
+    "t": "Light, sound and touch",
+    "d": "Full-body red light, vibration massage and your own playlist turn the session into a ritual."
+   },
+   {
+    "n": "03",
+    "t": "Cocoon & Plunge",
+    "d": "Our signature pairing: warmth in the pod, then a short guided cold plunge."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Warmth, full-body red light and gentle vibration, with your music."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want to unwind after work or training",
+   "want a glow-focused ritual before an event",
+   "enjoy pairing heat with the cold plunge"
+  ],
+  "talk": [
+   "are pregnant",
+   "have a heart condition or blood-pressure concerns",
+   "have an implanted device, a fever or heat sensitivity"
+  ],
+  "faqs": [
+   {
+    "q": "What is Cocoon FIR Wellness Pod?",
+    "a": "An enclosed pod that combines far-infrared warmth, full-body red light, vibration massage, PEMF, negative ions and music in one session."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [__] min, plus time to settle in."
+   },
+   {
+    "q": "How much does the Cocoon pod cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "As often as suits you. Many guests pair it with the cold plunge."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; have a heart condition or blood-pressure concerns; have an implanted device, a fever or heat sensitivity."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Cold plunge, Compression in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Cold plunge",
+    "href": "s-plunge.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "HydraFacial",
+    "href": "ServiceDetail.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": false,
+  "total": "About [__] min",
+  "bookLabel": "Book a the Cocoon pod consultation",
+  "stickyLabel": "Book the Cocoon pod",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "Haguihara": {
+  "name": "Haguihara® Method",
+  "short": "Haguihara®",
+  "tagline": "the power of touch, from Brazil.",
+  "badge": "New in India · from Brazil 🇧🇷",
+  "photo": "THERAPIST HANDS + ULTRATOUCH",
+  "area": "Body Care",
+  "door": "How I look",
+  "quick": [
+   "A method developed in Brazil that brings together therapeutic touch, technology and structured protocols.",
+   "Used in personalised body, facial and lymphatic-focused care, on the UltraTouch platform.",
+   "Your protocol is planned after an assessment by our team."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Touch, science and technology",
+    "d": "Skilled hands work with the UltraTouch platform, so every session follows a structured protocol."
+   },
+   {
+    "n": "02",
+    "t": "[Among the first in Delhi NCR]",
+    "d": "Our therapists train in the method [with the Brazilian team — confirm]. Few places in India offer it yet."
+   },
+   {
+    "n": "03",
+    "t": "Planned and tracked",
+    "d": "We start with an assessment and track progress with body composition analysis."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Hands-on work with the UltraTouch platform (RGB light, therapeutic currents)."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want lymphatic-focused body care",
+   "want a toning or body-shaping routine alongside movement",
+   "want lifting-focused facial care"
+  ],
+  "talk": [
+   "are pregnant",
+   "have a pacemaker, implant or recent surgery",
+   "have a condition under treatment [clinician to confirm full list]"
+  ],
+  "faqs": [
+   {
+    "q": "What is Haguihara® Method?",
+    "a": "A Brazil-developed approach that combines therapeutic touch with technology and structured protocols for body, facial and wellness care, delivered on the UltraTouch platform."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does Haguihara® cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "It depends on your goal. Your therapist will suggest a plan after your assessment."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; have a pacemaker, implant or recent surgery; have a condition under treatment [clinician to confirm full list]."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body contouring (BodySure), Body composition analysis in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body contouring (BodySure)",
+    "href": "s-bodysure.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "EMS training",
+    "href": "s-ems.dc.html",
+    "cat": "Movement"
+   }
+  ],
+  "med": false,
+  "total": "About [60] min",
+  "bookLabel": "Book a Haguihara® consultation",
+  "stickyLabel": "Book Haguihara®",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "ServiceDetail": {
+  "name": "HydraFacial",
+  "short": "HydraFacial",
+  "tagline": "cleanse, clear and hydrate in one session.",
+  "badge": "Genuine HydraFacial system",
+  "photo": "HYDRAFACIAL IN THE TREATMENT ROOM",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "A wand cleanses and exfoliates, clears pores with gentle suction and finishes with hydrating serums.",
+   "No needles. Most guests go straight back to their day. [Clinician to confirm]",
+   "Planned after a skin check by Dr. Ujala Roy’s team."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led skin care",
+    "d": "Led by Dr. Ujala Roy, BDS, with a Diploma in Facial Aesthetics and experience as a clinic head in Delhi."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Cleanse, exfoliate, clear pores, then hydrating serums."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want a refresh before an event or after a busy season",
+   "feel their skin looks dull or congested",
+   "prefer a gentle, no-needle facial"
+  ],
+  "talk": [
+   "have active breakouts, a rash or very sensitive skin",
+   "had a peel, laser or retinoid recently",
+   "are pregnant or have a skin condition under treatment"
+  ],
+  "faqs": [
+   {
+    "q": "What is HydraFacial?",
+    "a": "A facial that cleanses, exfoliates, clears pores with suction and applies hydrating serums, using one handheld system."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45] min, plus time to settle in."
+   },
+   {
+    "q": "How much does HydraFacial cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Many guests book one before an event; others make it a monthly ritual. Your expert will suggest a rhythm."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have active breakouts, a rash or very sensitive skin; had a peel, laser or retinoid recently; are pregnant or have a skin condition under treatment."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Facial analyser, KeraLight scalp care in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "KeraLight scalp care",
+    "href": "s-keralight.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "Cocoon FIR Wellness Pod",
+    "href": "Cocoon.dc.html",
+    "cat": "Recovery"
+   }
+  ],
+  "med": false,
+  "total": "About [45] min",
+  "bookLabel": "Book a HydraFacial consultation",
+  "stickyLabel": "Book HydraFacial",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-ayurveda": {
+  "name": "Ayurveda",
+  "short": "Ayurveda",
+  "tagline": "balance, the traditional way.",
+  "badge": "Consultation-led",
+  "photo": "AYURVEDA ROOM",
+  "area": "Holistic Wellness",
+  "door": "How I age",
+  "quick": [
+   "Ayurveda-led consultations and therapies.",
+   "A plan around your routine, food and rest.",
+   "Pairs with modern recovery and movement."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60–90] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "We listen first",
+    "d": "Every plan starts with a conversation about your life, not a menu."
+   },
+   {
+    "n": "02",
+    "t": "Screening where it matters",
+    "d": "Pregnancy, medication and health history are checked first."
+   },
+   {
+    "n": "03",
+    "t": "One team, many disciplines",
+    "d": "Ayurveda, movement, nutrition and recovery under one roof."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Consultation, then the therapy chosen for you."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want a traditional, whole-person approach",
+   "want help with routine and rest",
+   "enjoy oil-based therapies"
+  ],
+  "talk": [
+   "are pregnant",
+   "take regular medication",
+   "have allergies to oils or herbs"
+  ],
+  "faqs": [
+   {
+    "q": "What is Ayurveda?",
+    "a": "Ayurveda-led consultations and wellness therapies, planned around you."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60–90] min, plus time to settle in."
+   },
+   {
+    "q": "How much does Ayurveda cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "One consultation, then therapies as advised."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; take regular medication; have allergies to oils or herbs."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Nutrition counselling, Holistic relaxation in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Nutrition counselling",
+    "href": "s-nutrition.dc.html",
+    "cat": "Holistic Wellness"
+   },
+   {
+    "name": "Holistic relaxation",
+    "href": "s-relaxation.dc.html",
+    "cat": "Holistic Wellness"
+   },
+   {
+    "name": "Yoga",
+    "href": "s-yoga.dc.html",
+    "cat": "Movement"
+   }
+  ],
+  "med": false,
+  "total": "About [60–90] min",
+  "bookLabel": "Book a Ayurveda consultation",
+  "stickyLabel": "Book Ayurveda",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-ballancer": {
+  "name": "Ballancer",
+  "short": "Ballancer",
+  "tagline": "lymphatic-focused compression.",
+  "badge": "Relaxing",
+  "photo": "BALLANCER SUIT",
+  "area": "Body Care",
+  "door": "How I look",
+  "quick": [
+   "A compression-based body treatment focused on lymphatic drainage.",
+   "You lie back while air chambers gently compress and release.",
+   "Often paired with contouring or after a long week."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [30–45] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Assessment first",
+    "d": "We start with your goals, health history and suitability, not a sales pitch."
+   },
+   {
+    "n": "02",
+    "t": "Progress you can see",
+    "d": "Track change with body composition analysis, not guesswork."
+   },
+   {
+    "n": "03",
+    "t": "Combined with movement",
+    "d": "Pair body care with Pilates, EMS or the BodySpace treadmill in one plan."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "You relax while the suit compresses in gentle waves."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "feel heavy or puffy after travel or long days",
+   "want a restful, hands-off session",
+   "are following a body-contouring plan"
+  ],
+  "talk": [
+   "have a heart condition, DVT or blood clots",
+   "are pregnant",
+   "have an infection or open wounds"
+  ],
+  "faqs": [
+   {
+    "q": "What is Ballancer?",
+    "a": "Ballancer is a compression-based lymphatic drainage treatment that uses gentle, sequential pressure."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [30–45] min, plus time to settle in."
+   },
+   {
+    "q": "How much does Ballancer cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Single sessions or a short series. Your expert will suggest a rhythm."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a heart condition, DVT or blood clots; are pregnant; have an infection or open wounds."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Compression, Body contouring (BodySure) in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Body contouring (BodySure)",
+    "href": "s-bodysure.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "Haguihara® Method",
+    "href": "Haguihara.dc.html",
+    "cat": "Body Care"
+   }
+  ],
+  "med": false,
+  "total": "About [30–45] min",
+  "bookLabel": "Book a Ballancer consultation",
+  "stickyLabel": "Book Ballancer",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-bca": {
+  "name": "Body composition analysis",
+  "short": "body composition analysis",
+  "tagline": "know your baseline.",
+  "badge": "Start here",
+  "photo": "BCA MACHINE",
+  "area": "Body Care",
+  "door": "How I look",
+  "quick": [
+   "Estimates body fat, lean mass and body water.",
+   "A baseline to plan movement, nutrition and body care.",
+   "Repeat to track trends, not single numbers."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [10–15] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Assessment first",
+    "d": "We start with your goals, health history and suitability, not a sales pitch."
+   },
+   {
+    "n": "02",
+    "t": "Progress you can see",
+    "d": "Track change with body composition analysis, not guesswork."
+   },
+   {
+    "n": "03",
+    "t": "Combined with movement",
+    "d": "Pair body care with Pilates, EMS or the BodySpace treadmill in one plan."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "You stand on the analyser for about a minute, then review results."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "are starting a fitness or body programme",
+   "want to track progress beyond the scale",
+   "like decisions based on data"
+  ],
+  "talk": [
+   "have a pacemaker or implanted device",
+   "are pregnant",
+   "have eaten or trained heavily just before"
+  ],
+  "faqs": [
+   {
+    "q": "What is Body composition analysis?",
+    "a": "A body composition analyser estimates body fat, lean mass and water using bioelectrical impedance. It is best used for tracking trends."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [10–15] min, plus time to settle in."
+   },
+   {
+    "q": "How much does body composition analysis cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "At the start, then every [4–8] weeks to compare."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a pacemaker or implanted device; are pregnant; have eaten or trained heavily just before."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body contouring (BodySure), EMS training in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body contouring (BodySure)",
+    "href": "s-bodysure.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "EMS training",
+    "href": "s-ems.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Nutrition counselling",
+    "href": "s-nutrition.dc.html",
+    "cat": "Holistic Wellness"
+   }
+  ],
+  "med": false,
+  "total": "About [10–15] min",
+  "bookLabel": "Book a body composition analysis consultation",
+  "stickyLabel": "Book body composition analysis",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-body-hifu": {
+  "name": "Body HIFU",
+  "short": "body HIFU",
+  "tagline": "focused ultrasound, for selected areas.",
+  "badge": "Assessment first",
+  "photo": "BODY ROOM",
+  "area": "Body Care",
+  "door": "How I look",
+  "quick": [
+   "Focused ultrasound directed at selected depths in a chosen area.",
+   "Protocols vary by device and area.",
+   "Eligibility and settings assessed individually."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–90] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Assessment first",
+    "d": "We start with your goals, health history and suitability, not a sales pitch."
+   },
+   {
+    "n": "02",
+    "t": "Progress you can see",
+    "d": "Track change with body composition analysis, not guesswork."
+   },
+   {
+    "n": "03",
+    "t": "Combined with movement",
+    "d": "Pair body care with Pilates, EMS or the BodySpace treadmill in one plan."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "The handpiece delivers focused ultrasound across the marked area."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want a non-surgical option for a selected area",
+   "are close to their goal shape",
+   "prefer fewer, longer sessions"
+  ],
+  "talk": [
+   "are pregnant",
+   "have implants or recent surgery in the area",
+   "have a skin condition or are on blood thinners"
+  ],
+  "faqs": [
+   {
+    "q": "What is Body HIFU?",
+    "a": "Body HIFU uses high-intensity focused ultrasound on selected areas. The exact protocol depends on the area and your assessment."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–90] min, plus time to settle in."
+   },
+   {
+    "q": "How much does body HIFU cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Often [1–3] sessions with follow-up. Your expert will explain realistic expectations."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; have implants or recent surgery in the area; have a skin condition or are on blood thinners."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body contouring (BodySure), Body composition analysis in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body contouring (BodySure)",
+    "href": "s-bodysure.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "Ballancer",
+    "href": "s-ballancer.dc.html",
+    "cat": "Body Care"
+   }
+  ],
+  "med": false,
+  "total": "About [45–90] min",
+  "bookLabel": "Book a body HIFU consultation",
+  "stickyLabel": "Book body HIFU",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-bodysure": {
+  "name": "Body contouring (BodySure)",
+  "short": "body contouring",
+  "tagline": "targeted shaping, without surgery.",
+  "badge": "Popular · not a weight-loss treatment",
+  "photo": "BODY ROOM · BODYSURE",
+  "area": "Body Care",
+  "door": "How I look",
+  "quick": [
+   "Radiofrequency, vacuum, mechanical rollers, infrared and cavitation in one system.",
+   "For selected areas such as abdomen, thighs, arms or back.",
+   "Part of a planned programme, with progress tracked."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Assessment first",
+    "d": "We start with your goals, health history and suitability, not a sales pitch."
+   },
+   {
+    "n": "02",
+    "t": "Progress you can see",
+    "d": "Track change with body composition analysis, not guesswork."
+   },
+   {
+    "n": "03",
+    "t": "Combined with movement",
+    "d": "Pair body care with Pilates, EMS or the BodySpace treadmill in one plan."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Handpieces chosen for the area: cavitation, then RF, vacuum and rollers."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want to refine the shape of a specific area",
+   "are already active and eating well",
+   "want progress measured, not guessed"
+  ],
+  "talk": [
+   "are pregnant or breastfeeding",
+   "have a pacemaker, metal implant or recent surgery in the area",
+   "have a skin condition or condition under treatment"
+  ],
+  "faqs": [
+   {
+    "q": "What is Body contouring (BodySure)?",
+    "a": "BodySure is a body-contouring system combining radiofrequency, vacuum, mechanical rollers, focused infrared and cavitation. It is not a weight-loss treatment."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does body contouring cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually a planned series of [6–10] sessions. Your plan and expected changes are discussed at assessment."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant or breastfeeding; have a pacemaker, metal implant or recent surgery in the area; have a skin condition or condition under treatment."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body composition analysis, Haguihara® Method in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "Haguihara® Method",
+    "href": "Haguihara.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "EMS training",
+    "href": "s-ems.dc.html",
+    "cat": "Movement"
+   }
+  ],
+  "med": false,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a body contouring consultation",
+  "stickyLabel": "Book body contouring",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-boosters": {
+  "name": "Botox, threads & skin boosters",
+  "short": "injectables",
+  "tagline": "refinement, personalised.",
+  "badge": "Clinician-led",
+  "photo": "CONSULTATION ROOM",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "Botulinum toxin softens selected expression lines; skin boosters support hydration.",
+   "Thread lifts are a minimally invasive option for selected laxity.",
+   "Every plan starts with a medical assessment by the clinician."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [20–60] min, by treatment"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led, assessment first",
+    "d": "This treatment is offered only by a qualified clinician after an individual assessment, and is subject to the required approvals."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Assessment, mapping, then treatment by the clinician."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "notice forehead, frown or crow’s-feet lines",
+   "want hydration-focused skin quality care",
+   "want a subtle, tailored result"
+  ],
+  "talk": [
+   "are pregnant or breastfeeding",
+   "have a neuromuscular condition",
+   "have an infection or take blood thinners"
+  ],
+  "faqs": [
+   {
+    "q": "What is Botox, threads & skin boosters?",
+    "a": "This covers clinician-administered injectables: botulinum toxin, skin boosters and thread lifts. Each is chosen after a medical assessment."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [20–60] min, by treatment, plus time to settle in."
+   },
+   {
+    "q": "How much does injectables cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Depends on the treatment. Results are temporary and need maintenance, which your clinician will explain."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant or breastfeeding; have a neuromuscular condition; have an infection or take blood thinners."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Fillers, HIFU face in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Fillers",
+    "href": "s-fillers.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "HIFU face",
+    "href": "s-hifu-face.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "HydraFacial",
+    "href": "ServiceDetail.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": true,
+  "total": "About [20–60] min, by treatment",
+  "bookLabel": "Book a injectables consultation",
+  "stickyLabel": "Book injectables",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-compression": {
+  "name": "Compression",
+  "short": "compression",
+  "tagline": "lighter-feeling legs.",
+  "badge": "Hands-free",
+  "photo": "COMPRESSION BOOTS",
+  "area": "Recovery",
+  "door": "How I feel",
+  "quick": [
+   "Sequential pressure around the legs, in gentle waves.",
+   "Often used after training, travel or long days on your feet.",
+   "You simply lie back and rest."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [30] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Screening first",
+    "d": "A quick health check before heat, cold, oxygen or IV sessions."
+   },
+   {
+    "n": "02",
+    "t": "Heat, cold and pressure",
+    "d": "Combine the Cocoon pod, plunge and compression in one visit."
+   },
+   {
+    "n": "03",
+    "t": "Time to rest",
+    "d": "A calm lounge to recover before you step back out."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Boots inflate and release in sequence while you rest."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "feel heavy legs after training or travel",
+   "stand for long hours",
+   "want a passive recovery session"
+  ],
+  "talk": [
+   "have DVT, blood clots or circulation conditions",
+   "are pregnant",
+   "have leg injuries or open wounds"
+  ],
+  "faqs": [
+   {
+    "q": "What is Compression?",
+    "a": "A compression recovery system delivers sequential pressure around the limbs."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [30] min, plus time to settle in."
+   },
+   {
+    "q": "How much does compression cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Single sessions, or regularly after training."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have DVT, blood clots or circulation conditions; are pregnant; have leg injuries or open wounds."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Cocoon FIR Wellness Pod, Cold plunge in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Cocoon FIR Wellness Pod",
+    "href": "Cocoon.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Cold plunge",
+    "href": "s-plunge.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Ballancer",
+    "href": "s-ballancer.dc.html",
+    "cat": "Body Care"
+   }
+  ],
+  "med": false,
+  "total": "About [30] min",
+  "bookLabel": "Book a compression consultation",
+  "stickyLabel": "Book compression",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-ems": {
+  "name": "EMS training",
+  "short": "EMS training",
+  "tagline": "a short, supervised workout.",
+  "badge": "20-minute sessions",
+  "photo": "EMS SUIT SESSION",
+  "area": "Movement",
+  "door": "How I move",
+  "quick": [
+   "A wearable suit with electrodes activates muscle groups during guided exercise.",
+   "Short, supervised sessions tailored to your goals.",
+   "Suitability screening before you start."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [20–30] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Small, supervised sessions",
+    "d": "Coaches who know your name and your history."
+   },
+   {
+    "n": "02",
+    "t": "Paced for you",
+    "d": "For beginners and anyone returning after a break."
+   },
+   {
+    "n": "03",
+    "t": "Recovery built in",
+    "d": "Finish with compression, the Cocoon pod or the plunge."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Suit on, then a coach-led workout with muscle stimulation."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "are short on time",
+   "want guided strength and toning",
+   "like having a coach with them"
+  ],
+  "talk": [
+   "have a pacemaker or implanted device",
+   "are pregnant or have epilepsy",
+   "have a heart condition or recent surgery"
+  ],
+  "faqs": [
+   {
+    "q": "What is EMS training?",
+    "a": "EMS training uses a wearable suit to stimulate targeted muscle groups during a supervised workout. It is not a substitute for movement or nutrition."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [20–30] min, plus time to settle in."
+   },
+   {
+    "q": "How much does EMS training cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually [1–2] sessions a week, with rest days between."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a pacemaker or implanted device; are pregnant or have epilepsy; have a heart condition or recent surgery."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body composition analysis, Pilates in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "Pilates",
+    "href": "s-pilates.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   }
+  ],
+  "med": false,
+  "total": "About [20–30] min",
+  "bookLabel": "Book a EMS training consultation",
+  "stickyLabel": "Book EMS training",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-facial-analyser": {
+  "name": "Facial analyser",
+  "short": "skin analysis",
+  "tagline": "see your skin in detail.",
+  "badge": "Start here",
+  "photo": "FACIAL ANALYSER SCREEN",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "Magnified imaging documents texture, pores, pigmentation and more.",
+   "A clear baseline to plan treatments and track change.",
+   "Supports consultation; it does not replace a medical diagnosis."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [15–20] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led skin care",
+    "d": "Led by Dr. Ujala Roy, BDS, with a Diploma in Facial Aesthetics and experience as a clinic head in Delhi."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Imaging, then a walk-through of your results with your expert."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "are not sure which skin treatment to choose",
+   "want to track progress over time",
+   "like seeing the detail before deciding"
+  ],
+  "talk": [
+   "are looking for a medical diagnosis (we’ll refer you)",
+   "are wearing heavy make-up (come bare-faced)",
+   "have a condition under treatment elsewhere"
+  ],
+  "faqs": [
+   {
+    "q": "What is Facial analyser?",
+    "a": "A magnified imaging system that records visible skin texture, pores and pigmentation to support your consultation and plan."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [15–20] min, plus time to settle in."
+   },
+   {
+    "q": "How much does skin analysis cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Once to start, then at review points to compare."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are looking for a medical diagnosis (we’ll refer you); are wearing heavy make-up (come bare-faced); have a condition under treatment elsewhere."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with HydraFacial, MNRF microneedling in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "HydraFacial",
+    "href": "ServiceDetail.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "MNRF microneedling",
+    "href": "s-mnrf.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "Pico laser · Er:YAG resurfacing",
+    "href": "s-pico.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": false,
+  "total": "About [15–20] min",
+  "bookLabel": "Book a skin analysis consultation",
+  "stickyLabel": "Book skin analysis",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-fillers": {
+  "name": "Fillers",
+  "short": "fillers",
+  "tagline": "subtle volume and definition.",
+  "badge": "Clinician-led",
+  "photo": "CONSULTATION ROOM",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "A clinician injects dermal fillers to add volume or define selected areas.",
+   "The goal is natural-looking balance, planned around your anatomy.",
+   "Offered only after an individual medical assessment."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [30–45] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led, assessment first",
+    "d": "This treatment is offered only by a qualified clinician after an individual assessment, and is subject to the required approvals."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Mapping, cleansing, then precise injections by the clinician."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want subtle definition of lips, cheeks or jawline",
+   "want to soften selected folds",
+   "prefer a planned, conservative approach"
+  ],
+  "talk": [
+   "are pregnant or breastfeeding",
+   "have had fillers elsewhere recently",
+   "have allergies, a bleeding disorder or take blood thinners"
+  ],
+  "faqs": [
+   {
+    "q": "What is Fillers?",
+    "a": "Dermal fillers are injectable products a clinician uses to restore selected volume and refine contours."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [30–45] min, plus time to settle in."
+   },
+   {
+    "q": "How much does fillers cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually one session, with a review after about [2] weeks. Maintenance varies by product and area."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant or breastfeeding; have had fillers elsewhere recently; have allergies, a bleeding disorder or take blood thinners."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Botox, threads & skin boosters, HIFU face in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Botox, threads & skin boosters",
+    "href": "s-boosters.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "HIFU face",
+    "href": "s-hifu-face.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": true,
+  "total": "About [30–45] min",
+  "bookLabel": "Book a fillers consultation",
+  "stickyLabel": "Book fillers",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-gym": {
+  "name": "Gym & strength",
+  "short": "strength training",
+  "tagline": "strong, at your pace.",
+  "badge": "Supervised",
+  "photo": "STRENGTH FLOOR",
+  "area": "Movement",
+  "door": "How I move",
+  "quick": [
+   "General and supervised strength training.",
+   "A plan built around your goals and history.",
+   "Pairs well with recovery sessions."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Small, supervised sessions",
+    "d": "Coaches who know your name and your history."
+   },
+   {
+    "n": "02",
+    "t": "Paced for you",
+    "d": "For beginners and anyone returning after a break."
+   },
+   {
+    "n": "03",
+    "t": "Recovery built in",
+    "d": "Finish with compression, the Cocoon pod or the plunge."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "A coached session following your plan."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want to build strength safely",
+   "are new to the gym",
+   "want a structured plan"
+  ],
+  "talk": [
+   "have a recent injury or surgery",
+   "are pregnant",
+   "have a heart condition"
+  ],
+  "faqs": [
+   {
+    "q": "What is Gym & strength?",
+    "a": "Strength and conditioning sessions, on your own or with a coach."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does strength training cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually [2–4] sessions a week. Memberships available."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a recent injury or surgery; are pregnant; have a heart condition."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body composition analysis, EMS training in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "EMS training",
+    "href": "s-ems.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   }
+  ],
+  "med": false,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a strength training consultation",
+  "stickyLabel": "Book strength training",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-hair-mist": {
+  "name": "Hair mist therapy",
+  "short": "hair mist",
+  "tagline": "warm mist, deep conditioning.",
+  "badge": "Add-on",
+  "photo": "HAIR MIST STATION",
+  "area": "Hair & Scalp",
+  "door": "How I age",
+  "quick": [
+   "Warm micro-mist around hair and scalp during conditioning.",
+   "Helps masks and serums feel more nourishing.",
+   "Temperature set for your comfort."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [20–30] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "A scalp scan first",
+    "d": "Magnified imaging shows what your scalp needs before anything is chosen."
+   },
+   {
+    "n": "02",
+    "t": "A ritual, not a rush",
+    "d": "Unhurried sessions in a quiet room."
+   },
+   {
+    "n": "03",
+    "t": "Skin and hair together",
+    "d": "Plan scalp and skin care with the same team."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Mask applied, then warm mist while you relax."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "have dry or frizzy-feeling hair",
+   "want to add something to a hair spa",
+   "enjoy a warm, relaxing ritual"
+  ],
+  "talk": [
+   "are sensitive to heat",
+   "have a scalp condition",
+   "have product allergies"
+  ],
+  "faqs": [
+   {
+    "q": "What is Hair mist therapy?",
+    "a": "A conditioning ritual that uses warm vapour or micro-mist around the hair and scalp."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [20–30] min, plus time to settle in."
+   },
+   {
+    "q": "How much does hair mist cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "As an add-on to a hair spa, or on its own."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are sensitive to heat; have a scalp condition; have product allergies."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Korean hair spa, KeraLight scalp care in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Korean hair spa",
+    "href": "s-hair-spa.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "KeraLight scalp care",
+    "href": "s-keralight.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "Scalp analysis",
+    "href": "s-scalp-analysis.dc.html",
+    "cat": "Hair & Scalp"
+   }
+  ],
+  "med": false,
+  "total": "About [20–30] min",
+  "bookLabel": "Book a hair mist consultation",
+  "stickyLabel": "Book hair mist",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-hair-spa": {
+  "name": "Korean hair spa",
+  "short": "Korean hair spa",
+  "tagline": "a calming scalp ritual.",
+  "badge": "Relaxing",
+  "photo": "HAIR SPA BASIN",
+  "area": "Hair & Scalp",
+  "door": "How I age",
+  "quick": [
+   "Scalp assessment, deep cleanse, massage and care, step by step.",
+   "Inspired by Korean head-spa rituals.",
+   "Products chosen for your scalp."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60–75] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "A scalp scan first",
+    "d": "Magnified imaging shows what your scalp needs before anything is chosen."
+   },
+   {
+    "n": "02",
+    "t": "A ritual, not a rush",
+    "d": "Unhurried sessions in a quiet room."
+   },
+   {
+    "n": "03",
+    "t": "Skin and hair together",
+    "d": "Plan scalp and skin care with the same team."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Cleanse, exfoliate, mask and massage at the spa basin."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want to switch off for an hour",
+   "have a build-up of products or an oily scalp",
+   "want healthy-feeling hair before an event"
+  ],
+  "talk": [
+   "have a scalp condition or open wounds",
+   "have allergies to any products",
+   "had a chemical treatment recently"
+  ],
+  "faqs": [
+   {
+    "q": "What is Korean hair spa?",
+    "a": "A spa ritual for the scalp: assessment, cleansing, exfoliation, massage and conditioning."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60–75] min, plus time to settle in."
+   },
+   {
+    "q": "How much does Korean hair spa cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "One-off as a treat, or every [2–4] weeks as a routine."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a scalp condition or open wounds; have allergies to any products; had a chemical treatment recently."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with KeraLight scalp care, Hair mist therapy in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "KeraLight scalp care",
+    "href": "s-keralight.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "Hair mist therapy",
+    "href": "s-hair-mist.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "Scalp analysis",
+    "href": "s-scalp-analysis.dc.html",
+    "cat": "Hair & Scalp"
+   }
+  ],
+  "med": false,
+  "total": "About [60–75] min",
+  "bookLabel": "Book a Korean hair spa consultation",
+  "stickyLabel": "Book Korean hair spa",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-hbot": {
+  "name": "HBOT single-seater",
+  "short": "HBOT",
+  "tagline": "oxygen, under medical guidance.",
+  "badge": "Clinician-led",
+  "photo": "HBOT CHAMBER",
+  "area": "Recovery",
+  "door": "How I feel",
+  "quick": [
+   "Breathing oxygen in a pressurised single-seater chamber.",
+   "Individual, monitored sessions.",
+   "Medical eligibility and pressure assessed before use."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60–90] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led, assessment first",
+    "d": "This treatment is offered only by a qualified clinician after an individual assessment, and is subject to the required approvals."
+   },
+   {
+    "n": "02",
+    "t": "Heat, cold and pressure",
+    "d": "Combine the Cocoon pod, plunge and compression in one visit."
+   },
+   {
+    "n": "03",
+    "t": "Time to rest",
+    "d": "A calm lounge to recover before you step back out."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Seated in the chamber, monitored by the team."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "have been referred or advised by a doctor",
+   "want a monitored, individual session",
+   "are following a clinician-led recovery plan"
+  ],
+  "talk": [
+   "have ear, sinus or lung conditions",
+   "are pregnant",
+   "have claustrophobia or recent illness"
+  ],
+  "faqs": [
+   {
+    "q": "What is HBOT single-seater?",
+    "a": "Hyperbaric oxygen therapy means breathing oxygen in a pressurised chamber. It is used medically for selected approved indications and is offered after assessment."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60–90] min, plus time to settle in."
+   },
+   {
+    "q": "How much does HBOT cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Frequency depends on medical assessment."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have ear, sinus or lung conditions; are pregnant; have claustrophobia or recent illness."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with IV drips, Cocoon FIR Wellness Pod in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "IV drips",
+    "href": "s-iv.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Cocoon FIR Wellness Pod",
+    "href": "Cocoon.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   }
+  ],
+  "med": true,
+  "total": "About [60–90] min",
+  "bookLabel": "Book a HBOT consultation",
+  "stickyLabel": "Book HBOT",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-hifu-face": {
+  "name": "HIFU face",
+  "short": "HIFU",
+  "tagline": "non-surgical lift and firmness.",
+  "badge": "Non-invasive · no needles",
+  "photo": "HIFU FACE SESSION",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "Focused ultrasound reaches selected depths beneath the skin.",
+   "Chosen for selected laxity and contour concerns.",
+   "Depth, settings and suitability assessed for you."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led skin care",
+    "d": "Led by Dr. Ujala Roy, BDS, with a Diploma in Facial Aesthetics and experience as a clinic head in Delhi."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "The handpiece delivers focused ultrasound in lines across the area."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "notice mild loss of firmness around the jaw or brows",
+   "want a non-surgical option",
+   "are happy to wait for gradual change"
+  ],
+  "talk": [
+   "have fillers or threads in the area",
+   "have an active skin infection or open wounds",
+   "are pregnant or have an implant in the face"
+  ],
+  "faqs": [
+   {
+    "q": "What is HIFU face?",
+    "a": "HIFU (high-intensity focused ultrasound) directs energy to selected depths of the skin. Face protocols are used for selected laxity and contour concerns."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does HIFU cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Often a single session, with follow-up as advised. Results and timing vary by person."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have fillers or threads in the area; have an active skin infection or open wounds; are pregnant or have an implant in the face."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with MNRF microneedling, Facial analyser in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "MNRF microneedling",
+    "href": "s-mnrf.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "Botox, threads & skin boosters",
+    "href": "s-boosters.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": false,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a HIFU consultation",
+  "stickyLabel": "Book HIFU",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-iv": {
+  "name": "IV drips",
+  "short": "IV drips",
+  "tagline": "medically supervised infusions.",
+  "badge": "Clinician-led",
+  "photo": "IV LOUNGE CHAIR",
+  "area": "Recovery",
+  "door": "How I feel",
+  "quick": [
+   "Fluids, vitamins and minerals delivered directly into a vein.",
+   "A clinician assesses suitability and chooses the drip.",
+   "Supervised throughout in a comfortable lounge chair."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led, assessment first",
+    "d": "This treatment is offered only by a qualified clinician after an individual assessment, and is subject to the required approvals."
+   },
+   {
+    "n": "02",
+    "t": "Heat, cold and pressure",
+    "d": "Combine the Cocoon pod, plunge and compression in one visit."
+   },
+   {
+    "n": "03",
+    "t": "Time to rest",
+    "d": "A calm lounge to recover before you step back out."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Assessment, cannula, then the drip while you rest."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want a clinician-led hydration plan",
+   "are recovering from travel or a busy schedule",
+   "prefer a supervised, seated session"
+  ],
+  "talk": [
+   "have kidney or heart conditions",
+   "are pregnant",
+   "take regular medication or have allergies"
+  ],
+  "faqs": [
+   {
+    "q": "What is IV drips?",
+    "a": "IV therapy delivers fluids and selected nutrients into a vein under medical supervision. A clinician decides whether it suits you."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does IV drips cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Decided by the clinician after your assessment."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have kidney or heart conditions; are pregnant; take regular medication or have allergies."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with HBOT single-seater, Cocoon FIR Wellness Pod in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "HBOT single-seater",
+    "href": "s-hbot.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Cocoon FIR Wellness Pod",
+    "href": "Cocoon.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   }
+  ],
+  "med": true,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a IV drips consultation",
+  "stickyLabel": "Book IV drips",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-keralight": {
+  "name": "KeraLight scalp care",
+  "short": "KeraLight",
+  "tagline": "technology-assisted scalp care.",
+  "badge": "Device-led",
+  "photo": "KERALIGHT DEVICE",
+  "area": "Hair & Scalp",
+  "door": "How I age",
+  "quick": [
+   "A device-assisted scalp ritual with cleansing and treatment steps.",
+   "Often added to a hair spa or scalp plan.",
+   "Parameters set for your scalp."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "A scalp scan first",
+    "d": "Magnified imaging shows what your scalp needs before anything is chosen."
+   },
+   {
+    "n": "02",
+    "t": "A ritual, not a rush",
+    "d": "Unhurried sessions in a quiet room."
+   },
+   {
+    "n": "03",
+    "t": "Skin and hair together",
+    "d": "Plan scalp and skin care with the same team."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Scalp prep, then the KeraLight device steps."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want a more advanced scalp ritual",
+   "are following a scalp-care plan",
+   "like technology-led treatments"
+  ],
+  "talk": [
+   "have a scalp condition under treatment",
+   "are pregnant",
+   "are sensitive to light or heat"
+  ],
+  "faqs": [
+   {
+    "q": "What is KeraLight scalp care?",
+    "a": "KeraLight is a technology-assisted scalp-care treatment. Exact steps depend on your scalp assessment. [Manufacturer details to confirm.]"
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does KeraLight cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually a series. Your expert will suggest a plan after scalp analysis."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a scalp condition under treatment; are pregnant; are sensitive to light or heat."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Korean hair spa, Scalp analysis in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Korean hair spa",
+    "href": "s-hair-spa.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "Scalp analysis",
+    "href": "s-scalp-analysis.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "PRP & growth factor",
+    "href": "s-prp.dc.html",
+    "cat": "Hair & Scalp"
+   }
+  ],
+  "med": false,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a KeraLight consultation",
+  "stickyLabel": "Book KeraLight",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-laser-hair": {
+  "name": "Diode laser hair reduction",
+  "short": "laser hair reduction",
+  "tagline": "smoother skin, planned as a series.",
+  "badge": "Long-term hair reduction",
+  "photo": "LASER ROOM, EYEWEAR ON",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "Controlled light energy targets the pigment in active hair follicles.",
+   "Done as a series, because hair grows in cycles.",
+   "Settings chosen for your skin and hair type by a trained operator."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "[15–60] min, by area"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led skin care",
+    "d": "Led by Dr. Ujala Roy, BDS, with a Diploma in Facial Aesthetics and experience as a clinic head in Delhi."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Laser passes over the area with cooling, eyewear on."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want long-term hair reduction on face or body",
+   "get irritation or bumps from shaving or waxing",
+   "prefer a planned, predictable routine"
+  ],
+  "talk": [
+   "are tanned, or have used self-tan recently",
+   "take medication that makes skin light-sensitive",
+   "are pregnant or have a skin condition in the area"
+  ],
+  "faqs": [
+   {
+    "q": "What is Diode laser hair reduction?",
+    "a": "Diode laser hair reduction uses controlled light to target pigment in active hair follicles, reducing regrowth over a series of sessions."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "[15–60] min, by area, plus time to settle in."
+   },
+   {
+    "q": "How much does laser hair reduction cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually a series of [6–8] sessions, [4–6] weeks apart, plus occasional maintenance. Your plan depends on area, skin and hair type."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are tanned, or have used self-tan recently; take medication that makes skin light-sensitive; are pregnant or have a skin condition in the area."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Facial analyser, HydraFacial in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "HydraFacial",
+    "href": "ServiceDetail.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "Pico laser · Er:YAG resurfacing",
+    "href": "s-pico.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": false,
+  "total": "[15–60] min, by area",
+  "bookLabel": "Book a laser hair reduction consultation",
+  "stickyLabel": "Book laser hair reduction",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-microneedling": {
+  "name": "Microneedling",
+  "short": "microneedling",
+  "tagline": "a smoother-looking surface.",
+  "badge": "Popular",
+  "photo": "MICRONEEDLING TREATMENT",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "Fine needles create tiny, controlled punctures in the skin.",
+   "Can help improve uneven texture and the look of some scars.",
+   "Sterile equipment and tailored aftercare every time."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led skin care",
+    "d": "Led by Dr. Ujala Roy, BDS, with a Diploma in Facial Aesthetics and experience as a clinic head in Delhi."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Numbing, then a microneedling pen across the area."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want smoother-looking texture",
+   "have some acne scarring",
+   "prefer a simpler option than MNRF"
+  ],
+  "talk": [
+   "have active acne or an infection",
+   "scar easily or form keloids",
+   "are pregnant or on blood thinners"
+  ],
+  "faqs": [
+   {
+    "q": "What is Microneedling?",
+    "a": "Microneedling uses fine needles to create tiny punctures that encourage the skin’s own renewal. It differs from MNRF, which adds radiofrequency."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does microneedling cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Often a series of [3–6] sessions. Your expert will suggest a plan."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have active acne or an infection; scar easily or form keloids; are pregnant or on blood thinners."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with MNRF microneedling, HydraFacial in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "MNRF microneedling",
+    "href": "s-mnrf.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "HydraFacial",
+    "href": "ServiceDetail.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": false,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a microneedling consultation",
+  "stickyLabel": "Book microneedling",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-mnrf": {
+  "name": "MNRF microneedling",
+  "short": "MNRF",
+  "tagline": "texture and tone, from within.",
+  "badge": "Microneedling + radiofrequency",
+  "photo": "MNRF HANDPIECE CLOSE-UP",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "Fine needles and radiofrequency energy work together in one treatment.",
+   "Commonly chosen for texture, pores and some acne scars.",
+   "Numbing and aftercare planned by your expert."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60] min incl. numbing"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led skin care",
+    "d": "Led by Dr. Ujala Roy, BDS, with a Diploma in Facial Aesthetics and experience as a clinic head in Delhi."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Numbing, then the MNRF handpiece works across the area."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "have uneven texture or enlarged-looking pores",
+   "have some acne scarring",
+   "want a planned series rather than a quick fix"
+  ],
+  "talk": [
+   "have active acne, cold sores or an infection",
+   "scar easily or form keloids",
+   "are pregnant or have a pacemaker or implant"
+  ],
+  "faqs": [
+   {
+    "q": "What is MNRF microneedling?",
+    "a": "MNRF combines controlled micro-injury from fine needles with radiofrequency energy to support collagen remodelling."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60] min incl. numbing, plus time to settle in."
+   },
+   {
+    "q": "How much does MNRF cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually [3–4] sessions, about [4–6] weeks apart. Downtime and suitability vary."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have active acne, cold sores or an infection; scar easily or form keloids; are pregnant or have a pacemaker or implant."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Microneedling, Facial analyser in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Microneedling",
+    "href": "s-microneedling.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "HydraFacial",
+    "href": "ServiceDetail.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": false,
+  "total": "About [60] min incl. numbing",
+  "bookLabel": "Book a MNRF consultation",
+  "stickyLabel": "Book MNRF",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-nutrition": {
+  "name": "Nutrition counselling",
+  "short": "nutrition counselling",
+  "tagline": "food habits, gently reviewed.",
+  "badge": "One-to-one",
+  "photo": "CONSULTATION ROOM",
+  "area": "Holistic Wellness",
+  "door": "How I age",
+  "quick": [
+   "A review of what, when and how you eat.",
+   "Practical changes that fit your week.",
+   "Ongoing support to keep it going."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "We listen first",
+    "d": "Every plan starts with a conversation about your life, not a menu."
+   },
+   {
+    "n": "02",
+    "t": "Screening where it matters",
+    "d": "Pregnancy, medication and health history are checked first."
+   },
+   {
+    "n": "03",
+    "t": "One team, many disciplines",
+    "d": "Ayurveda, movement, nutrition and recovery under one roof."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "A one-to-one conversation and a simple plan."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want healthier habits that last",
+   "are following a body or fitness plan",
+   "want support, not a strict diet"
+  ],
+  "talk": [
+   "have a medical condition needing a specific diet",
+   "are pregnant",
+   "have a history of disordered eating (we’ll refer you)"
+  ],
+  "faqs": [
+   {
+    "q": "What is Nutrition counselling?",
+    "a": "Nutrition counselling reviews your current habits and helps you build practical, healthier ones with ongoing support."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does nutrition counselling cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "A first session, then follow-ups every [2–4] weeks."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a medical condition needing a specific diet; are pregnant; have a history of disordered eating (we’ll refer you)."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body composition analysis, Ayurveda in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "Ayurveda",
+    "href": "s-ayurveda.dc.html",
+    "cat": "Holistic Wellness"
+   },
+   {
+    "name": "Gym & strength",
+    "href": "s-gym.dc.html",
+    "cat": "Movement"
+   }
+  ],
+  "med": false,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a nutrition counselling consultation",
+  "stickyLabel": "Book nutrition counselling",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-pico": {
+  "name": "Pico laser · Er:YAG resurfacing",
+  "short": "laser resurfacing",
+  "tagline": "pigmentation and texture, precisely.",
+  "badge": "Assessment first",
+  "photo": "LASER ROOM",
+  "area": "Skin & Face",
+  "door": "How I look",
+  "quick": [
+   "Pico laser: very short pulses for selected pigmentation concerns.",
+   "Er:YAG: fractional resurfacing for texture and some scars.",
+   "Pigment type and skin tone are assessed before any setting is chosen."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [30–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led skin care",
+    "d": "Led by Dr. Ujala Roy, BDS, with a Diploma in Facial Aesthetics and experience as a clinic head in Delhi."
+   },
+   {
+    "n": "02",
+    "t": "A skin check every time",
+    "d": "The facial analyser shows texture, pores and tone, so your plan is set for your skin."
+   },
+   {
+    "n": "03",
+    "t": "Calm, private rooms",
+    "d": "A lounge built for rest in Dwarka. Pair skin care with recovery in one visit."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Laser passes with eyewear and cooling, settings set for your skin."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "have uneven tone or selected pigmentation",
+   "have textured skin or some acne scars",
+   "want a precise, planned approach"
+  ],
+  "talk": [
+   "have a tan or melasma history",
+   "take light-sensitising medication",
+   "are pregnant or have an active skin condition"
+  ],
+  "faqs": [
+   {
+    "q": "What is Pico laser · Er:YAG resurfacing?",
+    "a": "Picosecond lasers deliver very short light pulses to selected pigment; fractional Er:YAG creates controlled micro-zones to encourage skin renewal."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [30–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does laser resurfacing cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Depends on the concern. Usually a series, with aftercare and sun protection between sessions."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a tan or melasma history; take light-sensitising medication; are pregnant or have an active skin condition."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Facial analyser, HydraFacial in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "HydraFacial",
+    "href": "ServiceDetail.dc.html",
+    "cat": "Skin & Face"
+   },
+   {
+    "name": "MNRF microneedling",
+    "href": "s-mnrf.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": false,
+  "total": "About [30–60] min",
+  "bookLabel": "Book a laser resurfacing consultation",
+  "stickyLabel": "Book laser resurfacing",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-pilates": {
+  "name": "Pilates",
+  "short": "Pilates",
+  "tagline": "strength, posture, control.",
+  "badge": "Small classes",
+  "photo": "PILATES STUDIO",
+  "area": "Movement",
+  "door": "How I move",
+  "quick": [
+   "Controlled movement for posture, core and balance.",
+   "Adapted for beginners and people returning to movement.",
+   "Small, guided classes and private sessions."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [50–55] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Small, supervised sessions",
+    "d": "Coaches who know your name and your history."
+   },
+   {
+    "n": "02",
+    "t": "Paced for you",
+    "d": "For beginners and anyone returning after a break."
+   },
+   {
+    "n": "03",
+    "t": "Recovery built in",
+    "d": "Finish with compression, the Cocoon pod or the plunge."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "A guided class, from warm-up to cool-down."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want better posture and core strength",
+   "are starting again after a break",
+   "prefer guided, low-impact training"
+  ],
+  "talk": [
+   "are pregnant or recently gave birth",
+   "have a recent injury or surgery",
+   "have back or joint pain"
+  ],
+  "faqs": [
+   {
+    "q": "What is Pilates?",
+    "a": "Pilates is a controlled movement practice focused on posture, breathing, core strength and balance."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [50–55] min, plus time to settle in."
+   },
+   {
+    "q": "How much does Pilates cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Most guests come [2–3] times a week. Class packs are available."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant or recently gave birth; have a recent injury or surgery; have back or joint pain."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Yoga, EMS training in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Yoga",
+    "href": "s-yoga.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "EMS training",
+    "href": "s-ems.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   }
+  ],
+  "med": false,
+  "total": "About [50–55] min",
+  "bookLabel": "Book a Pilates consultation",
+  "stickyLabel": "Book Pilates",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-plunge": {
+  "name": "Cold plunge",
+  "short": "cold plunge",
+  "tagline": "short, bracing, guided.",
+  "badge": "Pairs with the Cocoon pod",
+  "photo": "COLD PLUNGE",
+  "area": "Recovery",
+  "door": "How I feel",
+  "quick": [
+   "A short, guided cold-water immersion.",
+   "Timing and temperature set for you.",
+   "Health check first: cold isn’t right for everyone."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [15] min incl. warm-up"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Screening first",
+    "d": "A quick health check before heat, cold, oxygen or IV sessions."
+   },
+   {
+    "n": "02",
+    "t": "Heat, cold and pressure",
+    "d": "Combine the Cocoon pod, plunge and compression in one visit."
+   },
+   {
+    "n": "03",
+    "t": "Time to rest",
+    "d": "A calm lounge to recover before you step back out."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Guided entry, a few minutes in the water, slow exit."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want a refreshing, alertness-focused ritual",
+   "train regularly",
+   "enjoy pairing heat and cold"
+  ],
+  "talk": [
+   "have a heart condition or high blood pressure",
+   "are pregnant",
+   "have Raynaud’s or cold sensitivity"
+  ],
+  "faqs": [
+   {
+    "q": "What is Cold plunge?",
+    "a": "A cold plunge is a short, guided immersion in cold water. Unlike a cryotherapy chamber, it uses water."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [15] min incl. warm-up, plus time to settle in."
+   },
+   {
+    "q": "How much does cold plunge cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Single sessions or regular visits. Start short; our team guides you."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a heart condition or high blood pressure; are pregnant; have Raynaud’s or cold sensitivity."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Cocoon FIR Wellness Pod, F.I.R. sauna in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Cocoon FIR Wellness Pod",
+    "href": "Cocoon.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "F.I.R. sauna",
+    "href": "s-sauna.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   }
+  ],
+  "med": false,
+  "total": "About [15] min incl. warm-up",
+  "bookLabel": "Book a cold plunge consultation",
+  "stickyLabel": "Book cold plunge",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-prenatal": {
+  "name": "Prenatal & postnatal care",
+  "short": "prenatal & postnatal care",
+  "tagline": "care adapted to you and your stage.",
+  "badge": "Screening first",
+  "photo": "QUIET ROOM",
+  "area": "Holistic Wellness",
+  "door": "How I age",
+  "quick": [
+   "Wellness programmes adapted to pregnancy and the months after birth.",
+   "Gentle movement, comfort and recovery sessions.",
+   "Screening first, aligned with your doctor’s advice."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [45–60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "We listen first",
+    "d": "Every plan starts with a conversation about your life, not a menu."
+   },
+   {
+    "n": "02",
+    "t": "Screening where it matters",
+    "d": "Pregnancy, medication and health history are checked first."
+   },
+   {
+    "n": "03",
+    "t": "One team, many disciplines",
+    "d": "Ayurveda, movement, nutrition and recovery under one roof."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "A one-to-one session adapted to your stage."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want supervised, pregnancy-aware movement",
+   "are recovering after birth (once cleared)",
+   "want comfort and rest"
+  ],
+  "talk": [
+   "have a high-risk pregnancy",
+   "have not yet had postnatal clearance",
+   "have pain, bleeding or other symptoms"
+  ],
+  "faqs": [
+   {
+    "q": "What is Prenatal & postnatal care?",
+    "a": "Supervised wellness programmes for pregnancy and the postnatal period, planned with screening and your doctor’s advice."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [45–60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does prenatal & postnatal care cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "A plan built around your stage, usually weekly."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a high-risk pregnancy; have not yet had postnatal clearance; have pain, bleeding or other symptoms."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Yoga, Pilates in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Yoga",
+    "href": "s-yoga.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Pilates",
+    "href": "s-pilates.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Holistic relaxation",
+    "href": "s-relaxation.dc.html",
+    "cat": "Holistic Wellness"
+   }
+  ],
+  "med": false,
+  "total": "About [45–60] min",
+  "bookLabel": "Book a prenatal & postnatal care consultation",
+  "stickyLabel": "Book prenatal & postnatal care",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-prp": {
+  "name": "PRP & growth factor",
+  "short": "PRP",
+  "tagline": "regenerative care, assessed first.",
+  "badge": "Clinician-led",
+  "photo": "CONSULTATION ROOM",
+  "area": "Hair & Scalp",
+  "door": "How I age",
+  "quick": [
+   "Uses platelet-rich plasma prepared from your own blood.",
+   "Used in selected scalp and skin protocols.",
+   "Only after a clinician has assessed the cause of your concern."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60–90] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Clinician-led, assessment first",
+    "d": "This treatment is offered only by a qualified clinician after an individual assessment, and is subject to the required approvals."
+   },
+   {
+    "n": "02",
+    "t": "A ritual, not a rush",
+    "d": "Unhurried sessions in a quiet room."
+   },
+   {
+    "n": "03",
+    "t": "Skin and hair together",
+    "d": "Plan scalp and skin care with the same team."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Blood draw, PRP preparation, then application by the clinician."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "have thinning hair and want a medical assessment",
+   "want a clinician-led scalp or skin plan",
+   "prefer an option using their own plasma"
+  ],
+  "talk": [
+   "have a blood disorder or take blood thinners",
+   "are pregnant or unwell",
+   "have an active infection"
+  ],
+  "faqs": [
+   {
+    "q": "What is PRP & growth factor?",
+    "a": "PRP is prepared from your own blood and used by a clinician in selected scalp and skin protocols."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60–90] min, plus time to settle in."
+   },
+   {
+    "q": "How much does PRP cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Usually a series decided by the clinician. Benefits vary by person."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have a blood disorder or take blood thinners; are pregnant or unwell; have an active infection."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Scalp analysis, KeraLight scalp care in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Scalp analysis",
+    "href": "s-scalp-analysis.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "KeraLight scalp care",
+    "href": "s-keralight.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "Facial analyser",
+    "href": "s-facial-analyser.dc.html",
+    "cat": "Skin & Face"
+   }
+  ],
+  "med": true,
+  "total": "About [60–90] min",
+  "bookLabel": "Book a PRP consultation",
+  "stickyLabel": "Book PRP",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-relaxation": {
+  "name": "Holistic relaxation",
+  "short": "relaxation therapy",
+  "tagline": "therapeutic touch and rest.",
+  "badge": "Relaxing",
+  "photo": "TREATMENT ROOM",
+  "area": "Holistic Wellness",
+  "door": "How I age",
+  "quick": [
+   "Therapeutic touch and relaxation rituals.",
+   "A calm room and an unhurried pace.",
+   "Often paired with recovery sessions."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "We listen first",
+    "d": "Every plan starts with a conversation about your life, not a menu."
+   },
+   {
+    "n": "02",
+    "t": "Screening where it matters",
+    "d": "Pregnancy, medication and health history are checked first."
+   },
+   {
+    "n": "03",
+    "t": "One team, many disciplines",
+    "d": "Ayurveda, movement, nutrition and recovery under one roof."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "A hands-on relaxation therapy in a quiet room."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "need a reset after a stressful period",
+   "want to sleep and rest better",
+   "enjoy hands-on therapies"
+  ],
+  "talk": [
+   "are pregnant",
+   "have an injury or skin condition",
+   "have allergies to oils"
+  ],
+  "faqs": [
+   {
+    "q": "What is Holistic relaxation?",
+    "a": "Hands-on relaxation therapies designed around rest and calm."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does relaxation therapy cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "As often as suits you."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; have an injury or skin condition; have allergies to oils."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Cocoon FIR Wellness Pod, Ayurveda in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Cocoon FIR Wellness Pod",
+    "href": "Cocoon.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Ayurveda",
+    "href": "s-ayurveda.dc.html",
+    "cat": "Holistic Wellness"
+   },
+   {
+    "name": "Yoga",
+    "href": "s-yoga.dc.html",
+    "cat": "Movement"
+   }
+  ],
+  "med": false,
+  "total": "About [60] min",
+  "bookLabel": "Book a relaxation therapy consultation",
+  "stickyLabel": "Book relaxation therapy",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-sauna": {
+  "name": "F.I.R. sauna",
+  "short": "F.I.R. sauna",
+  "tagline": "gentle, steady warmth.",
+  "badge": "Relaxing",
+  "photo": "F.I.R. SAUNA CABIN",
+  "area": "Recovery",
+  "door": "How I feel",
+  "quick": [
+   "Far-infrared warmth in a private cabin.",
+   "Many guests use it to unwind after work or training.",
+   "Short sessions; step out any time."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [30–40] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Screening first",
+    "d": "A quick health check before heat, cold, oxygen or IV sessions."
+   },
+   {
+    "n": "02",
+    "t": "Heat, cold and pressure",
+    "d": "Combine the Cocoon pod, plunge and compression in one visit."
+   },
+   {
+    "n": "03",
+    "t": "Time to rest",
+    "d": "A calm lounge to recover before you step back out."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Settle in the cabin with water and gentle far-infrared heat."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want to switch off after a long day",
+   "enjoy warmth but find steam saunas too much",
+   "pair heat with the plunge"
+  ],
+  "talk": [
+   "are pregnant",
+   "have a heart condition or low blood pressure",
+   "have a fever or are sensitive to heat"
+  ],
+  "faqs": [
+   {
+    "q": "What is F.I.R. sauna?",
+    "a": "A far-infrared sauna cabin that warms the body gently, for relaxation and recovery routines."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [30–40] min, plus time to settle in."
+   },
+   {
+    "q": "How much does F.I.R. sauna cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "As often as suits you, with water and rest between."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; have a heart condition or low blood pressure; have a fever or are sensitive to heat."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Cocoon FIR Wellness Pod, Cold plunge in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Cocoon FIR Wellness Pod",
+    "href": "Cocoon.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Cold plunge",
+    "href": "s-plunge.dc.html",
+    "cat": "Recovery"
+   },
+   {
+    "name": "Compression",
+    "href": "s-compression.dc.html",
+    "cat": "Recovery"
+   }
+  ],
+  "med": false,
+  "total": "About [30–40] min",
+  "bookLabel": "Book a F.I.R. sauna consultation",
+  "stickyLabel": "Book F.I.R. sauna",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-scalp-analysis": {
+  "name": "Scalp analysis",
+  "short": "scalp analysis",
+  "tagline": "see what your scalp needs.",
+  "badge": "Start here",
+  "photo": "SCALP ANALYSER SCREEN",
+  "area": "Hair & Scalp",
+  "door": "How I age",
+  "quick": [
+   "Magnified imaging of your scalp and hair.",
+   "Helps plan scalp care, spa rituals or further assessment.",
+   "Supports consultation; it is not a medical diagnosis."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [15–20] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "A scalp scan first",
+    "d": "Magnified imaging shows what your scalp needs before anything is chosen."
+   },
+   {
+    "n": "02",
+    "t": "A ritual, not a rush",
+    "d": "Unhurried sessions in a quiet room."
+   },
+   {
+    "n": "03",
+    "t": "Skin and hair together",
+    "d": "Plan scalp and skin care with the same team."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "Magnified images of several scalp areas, then a walk-through."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "notice thinning, flaking or an oily scalp",
+   "want to choose the right hair ritual",
+   "want a baseline to track change"
+  ],
+  "talk": [
+   "have sudden or patchy hair loss (we’ll refer you)",
+   "have a scalp condition under treatment",
+   "had a chemical treatment in the last few days"
+  ],
+  "faqs": [
+   {
+    "q": "What is Scalp analysis?",
+    "a": "Magnified scalp imaging that records visible scalp and hair condition to support your consultation."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [15–20] min, plus time to settle in."
+   },
+   {
+    "q": "How much does scalp analysis cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Once to start, then at review points."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you have sudden or patchy hair loss (we’ll refer you); have a scalp condition under treatment; had a chemical treatment in the last few days."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Korean hair spa, KeraLight scalp care in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Korean hair spa",
+    "href": "s-hair-spa.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "KeraLight scalp care",
+    "href": "s-keralight.dc.html",
+    "cat": "Hair & Scalp"
+   },
+   {
+    "name": "PRP & growth factor",
+    "href": "s-prp.dc.html",
+    "cat": "Hair & Scalp"
+   }
+  ],
+  "med": false,
+  "total": "About [15–20] min",
+  "bookLabel": "Book a scalp analysis consultation",
+  "stickyLabel": "Book scalp analysis",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-treadmill": {
+  "name": "BodySpace vacuum infrared treadmill",
+  "short": "BodySpace",
+  "tagline": "walking, with warmth and gentle pressure.",
+  "badge": "Popular",
+  "photo": "BODYSPACE TREADMILL",
+  "area": "Movement",
+  "door": "How I move",
+  "quick": [
+   "Treadmill walking with infrared heat and gentle vacuum around the lower body.",
+   "Low-impact cardio in a guided session.",
+   "Suitability for heat and exercise checked first."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [30–40] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Small, supervised sessions",
+    "d": "Coaches who know your name and your history."
+   },
+   {
+    "n": "02",
+    "t": "Paced for you",
+    "d": "For beginners and anyone returning after a break."
+   },
+   {
+    "n": "03",
+    "t": "Recovery built in",
+    "d": "Finish with compression, the Cocoon pod or the plunge."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "A guided walk inside the BodySpace unit."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want low-impact cardio",
+   "are following a body-shaping routine",
+   "prefer walking to running"
+  ],
+  "talk": [
+   "are pregnant",
+   "have a heart or circulation condition",
+   "are sensitive to heat"
+  ],
+  "faqs": [
+   {
+    "q": "What is BodySpace vacuum infrared treadmill?",
+    "a": "A treadmill session that combines walking with infrared heat, red light and gentle vacuum pressure around the lower body."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [30–40] min, plus time to settle in."
+   },
+   {
+    "q": "How much does BodySpace cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Often [2–3] times a week as part of a plan."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; have a heart or circulation condition; are sensitive to heat."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Body contouring (BodySure), EMS training in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Body contouring (BodySure)",
+    "href": "s-bodysure.dc.html",
+    "cat": "Body Care"
+   },
+   {
+    "name": "EMS training",
+    "href": "s-ems.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Body composition analysis",
+    "href": "s-bca.dc.html",
+    "cat": "Body Care"
+   }
+  ],
+  "med": false,
+  "total": "About [30–40] min",
+  "bookLabel": "Book a BodySpace consultation",
+  "stickyLabel": "Book BodySpace",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ },
+ "s-yoga": {
+  "name": "Yoga",
+  "short": "yoga",
+  "tagline": "move, breathe, settle.",
+  "badge": "All levels",
+  "photo": "YOGA ROOM",
+  "area": "Movement",
+  "door": "How I move",
+  "quick": [
+   "Movement, flexibility and breath in a calm room.",
+   "Classes for beginners and regular practitioners.",
+   "Mind-body practice that pairs well with recovery."
+  ],
+  "facts": [
+   {
+    "k": "Session",
+    "v": "About [60] min"
+   },
+   {
+    "k": "From",
+    "v": "₹[__]"
+   },
+   {
+    "k": "Where",
+    "v": "Dwarka, New Delhi"
+   }
+  ],
+  "why": [
+   {
+    "n": "01",
+    "t": "Small, supervised sessions",
+    "d": "Coaches who know your name and your history."
+   },
+   {
+    "n": "02",
+    "t": "Paced for you",
+    "d": "For beginners and anyone returning after a break."
+   },
+   {
+    "n": "03",
+    "t": "Recovery built in",
+    "d": "Finish with compression, the Cocoon pod or the plunge."
+   }
+  ],
+  "steps": [
+   {
+    "n": "1",
+    "t": "Arrive and settle",
+    "d": "A calm welcome at our Dwarka lounge."
+   },
+   {
+    "n": "2",
+    "t": "Assessment",
+    "d": "Your goals, health history and suitability."
+   },
+   {
+    "n": "3",
+    "t": "Your session",
+    "d": "A guided class with breathwork and relaxation."
+   },
+   {
+    "n": "4",
+    "t": "Aftercare",
+    "d": "Simple advice for the next few days."
+   },
+   {
+    "n": "5",
+    "t": "Rest, then plan",
+    "d": "Time in the lounge and your next step."
+   }
+  ],
+  "chosen": [
+   "want flexibility and calm",
+   "need a gentle routine",
+   "want to pair movement with recovery"
+  ],
+  "talk": [
+   "are pregnant",
+   "have a recent injury",
+   "have high blood pressure"
+  ],
+  "faqs": [
+   {
+    "q": "What is Yoga?",
+    "a": "Yoga classes combining movement, flexibility and breath for body and mind."
+   },
+   {
+    "q": "How long does a session take?",
+    "a": "About [60] min, plus time to settle in."
+   },
+   {
+    "q": "How much does yoga cost at NURION in Dwarka?",
+    "a": "From ₹[__] per session. [Packages / founding-member rate] available. Your plan is confirmed at your consultation."
+   },
+   {
+    "q": "How many sessions will I need?",
+    "a": "Join any class. Packs and memberships are available."
+   },
+   {
+    "q": "Is it suitable for me?",
+    "a": "We check first. Please tell us if you are pregnant; have a recent injury; have high blood pressure."
+   },
+   {
+    "q": "Where are you located?",
+    "a": "Our lounge is at [address], Dwarka, New Delhi, about [__] minutes from [Dwarka Sector __] metro, with [parking]. Easy to reach from Janakpuri, Palam, Uttam Nagar and Gurugram via the Dwarka Expressway. [Confirm]"
+   },
+   {
+    "q": "Can I combine it with other treatments?",
+    "a": "Yes. Guests often pair it with Pilates, Holistic relaxation in the same visit, where suitable."
+   }
+  ],
+  "related": [
+   {
+    "name": "Pilates",
+    "href": "s-pilates.dc.html",
+    "cat": "Movement"
+   },
+   {
+    "name": "Holistic relaxation",
+    "href": "s-relaxation.dc.html",
+    "cat": "Holistic Wellness"
+   },
+   {
+    "name": "Prenatal & postnatal care",
+    "href": "s-prenatal.dc.html",
+    "cat": "Holistic Wellness"
+   }
+  ],
+  "med": false,
+  "total": "About [60] min",
+  "bookLabel": "Book a yoga consultation",
+  "stickyLabel": "Book yoga",
+  "reviews": [
+   1,
+   2,
+   3
+  ]
+ }
+}

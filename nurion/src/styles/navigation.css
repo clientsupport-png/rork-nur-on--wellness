@@ -1,0 +1,138 @@
+/* Disclosures in the paper masthead and the mobile dialog. */
+.nav__chevron { flex: none; transition: transform 140ms ease-out; }
+[aria-expanded="true"] > .nav__chevron { transform: rotate(180deg); }
+
+@media (min-width: 1024px) {
+  .nav:has(.nav__link[aria-expanded="true"]) {
+    --nav-bg: var(--cream-deep);
+    --fg: var(--brown);
+    --mark: var(--brown);
+    --rule: color-mix(in srgb, var(--brown) 24%, transparent);
+  }
+
+  .nav__link {
+    gap: 0.35rem;
+    min-height: 3.5rem;
+  }
+
+  button.nav__link { cursor: pointer; }
+  .nav__link[data-current="true"] { text-decoration-color: currentColor; }
+  .nav__link[aria-expanded="true"] { color: var(--umber); }
+  .nav__link:focus-visible { outline-offset: -2px; }
+
+  .nav__dropdown:not([hidden]) {
+    --dropdown-limit: min(42rem, calc(100dvh - var(--masthead-h)));
+    --dropdown-inline: clamp(2rem, 7.25vw, 9rem);
+    --dropdown-block: clamp(1.5rem, 3.25vw, 3.75rem);
+    --dropdown-rule: color-mix(in srgb, var(--brown) 19%, transparent);
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--cream-deep);
+    color: var(--brown);
+    box-shadow: 0 1px 0 var(--dropdown-rule), 0 6px 12px rgb(59 36 20 / 0.09);
+  }
+
+  .nav__dropdown-index,
+  .nav__feature {
+    max-block-size: var(--dropdown-limit);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+    padding: var(--dropdown-block) var(--dropdown-inline);
+  }
+
+  .nav__feature { border-inline-start: 1px solid var(--dropdown-rule); }
+
+  .nav__dropdown-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1rem + 0.55vw, 1.6rem);
+    font-weight: 400;
+    line-height: 1.14;
+    text-transform: uppercase;
+  }
+
+  .nav__dropdown-index > ul { margin-top: 0.8rem; }
+
+  .nav__dropdown-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: clamp(2.75rem, 3.7vw, 4rem);
+    padding-block: 0.7rem;
+    border-block-end: 1px solid var(--dropdown-rule);
+    font-size: clamp(0.75rem, 0.68rem + 0.24vw, 0.875rem);
+    font-weight: 550;
+    letter-spacing: 0.045em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    text-underline-offset: 0.28em;
+  }
+
+  .nav__dropdown-link svg { flex: none; }
+  .nav__dropdown-link:is(:hover, [aria-current="page"]) > span { text-decoration: underline; }
+  .nav__dropdown-link:focus-visible { outline-offset: -2px; }
+
+  .nav__feature-frame {
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.8rem;
+    background: var(--ivory);
+  }
+
+  .nav__feature-frame img { width: 100%; height: 100%; object-fit: cover; }
+  .nav__feature-copy { margin-top: 0.6rem; color: var(--body-ink); font-size: var(--type-copy); }
+
+  .nav__feature-action {
+    min-height: 2.75rem;
+    margin-top: 0.9rem;
+    padding-inline: 1.35rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .nav__dropdown-index > *, .nav__feature > * { animation: nav-dropdown-in 160ms ease-out both; }
+  @keyframes nav-dropdown-in { from { opacity: 0; } to { opacity: 1; } }
+}
+
+@media (max-width: 1023px) {
+  .menu__nav > ul { width: 100%; }
+
+  .menu__link--group {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: start;
+  }
+
+  .menu__subnav { margin: 0.5rem 0 0.8rem; border-block-start: 1px solid var(--rule); }
+
+  .menu__subnav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.55rem 0 0.55rem 0.65rem;
+    border-block-end: 1px solid var(--rule);
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+
+  .menu__subnav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.28em; }
+  .menu__subnav svg { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav__chevron { transition: none; }
+}
+
+/* The Lounge links land with their headings clear of the two-tier masthead. */
+:is(#hour-title, #plan-title) { scroll-margin-top: calc(var(--masthead-h) + 1rem); }

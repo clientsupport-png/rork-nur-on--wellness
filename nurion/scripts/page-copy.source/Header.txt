@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION header</title>
+<script src="./support.js"></script>
+<header>
+<a href="Contact.dc.html">📍 [Sector __], Dwarka, New Delhi · Open today [10 am–8 pm]</a>
+FOUNDING MEMBERSFirst visit up to [__]% off · Founding pricing for our first [__] guests
+<a href="Book.dc.html">Claim your place →</a>
+<a href="Home.dc.html" aria-label="NURION home">nurion</a>
+<nav aria-label="Main">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}">{{n.label}}</a>
+</sc-for>
+</nav>
+<a href="Contact.dc.html">
+[icon]WhatsApp
+</a>
+<a href="Book.dc.html">Book a consultation</a>
+</header>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","about","services","team","lounge","journal","contact"],"default":"home"},"$preview":{"width":1440,"height":128}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const items = [
+      { id: 'about', label: 'Our Philosophy', href: 'About.dc.html' },
+      { id: 'services', label: 'Services', href: 'Services.dc.html' },
+      { id: 'team', label: 'Our Team', href: 'Team.dc.html' },
+      { id: 'lounge', label: 'The Lounge', href: 'Lounge.dc.html' },
+      { id: 'journal', label: 'Journal', href: 'Journal.dc.html' },
+      { id: 'contact', label: 'Contact', href: 'Contact.dc.html' }
+    ];
+    const nav = items.map((i) => ({
+      ...i,
+      style: 'text-decoration: none; color: #3B2414; padding: 10px 0; border-bottom: 2px solid ' + (i.id === active ? '#3B2414; font-weight: 600' : 'transparent')
+    }));
+    return { nav };
+  }
+}
+</script>

@@ -1,0 +1,79 @@
+/* About follows the paper, photo spreads and quiet section rules of Services and Journal. */
+.about-page {
+  --about-gap: clamp(3rem, 6vw, 7rem);
+  --about-rule: color-mix(in srgb, var(--fg) 24%, transparent);
+}
+
+.about-page__jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.5rem; margin-top: 0.75rem; }
+.about-page__jump .btn { min-height: 2.75rem; }
+.about-page :is(.about-page__chapter, h2[id], h3[id]) { scroll-margin-top: calc(var(--masthead-h) + 1rem); }
+.about-page__chapter { display: grid; gap: var(--about-gap); }
+.about-page__heading { display: grid; gap: 0.65rem; }
+.about-page :is(h2, h3) {
+  font: 400 clamp(1.25rem, 1.95vw, 2.2rem) / 1.06 var(--font-display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.about-page h2 { font-size: clamp(1.625rem, 3.15vw, 3.5rem); }
+.about-page :is(.about-spread__copy, .about-page__center-head, .about-page__roles) p:not(.t-label, .t-note) {
+  max-width: 58ch;
+  font-size: var(--type-copy);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.about-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1fr);
+  grid-template-areas: "image copy";
+  align-items: center;
+  gap: clamp(1.25rem, 6.5vw, 7.5rem);
+}
+@media (min-width: 760px) {
+  .about-page__profiles .about-spread:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.84fr);
+    grid-template-areas: "copy image";
+  }
+}
+.about-spread__image { grid-area: image; aspect-ratio: 4 / 5; overflow: hidden; background: var(--line); }
+.about-spread__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.about-spread__copy { grid-area: copy; display: grid; align-content: center; gap: 1rem; min-width: 0; }
+.about-page__symbol {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--about-rule);
+}
+.about-page__glyphs { display: flex; gap: 0.2rem; align-self: start; color: var(--mark); }
+.about-page__glyphs svg { width: clamp(1.9rem, 3.25vw, 3.5rem); height: auto; }
+
+.about-page__principles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem clamp(2rem, 6.5vw, 7.5rem); }
+.about-page__principles ol { margin-top: 1rem; border-bottom: 1px solid var(--about-rule); }
+.about-page__principles li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.5rem; padding-block: 1rem; border-top: 1px solid var(--about-rule); }
+.about-page__principles li > span { padding-top: 0.23rem; }
+.about-page__principles h4 { font-size: 0.9375rem; font-weight: 600; }
+.about-page__principles p { margin-top: 0.3rem; max-width: 47ch; line-height: 1.5; }
+
+.about-page__chapter + .about-page__chapter { margin-top: var(--about-gap); border-top: 1px solid var(--about-rule); padding-top: clamp(2.25rem, 5vw, 4.75rem); }
+.about-page__center-head { justify-items: center; text-align: center; }
+.about-page__team { gap: clamp(1.5rem, 3vw, 3rem); }
+.about-page__profiles { display: grid; gap: var(--about-gap); }
+.about-page__roles { border-top: 1px solid var(--about-rule); padding-top: clamp(1.5rem, 3vw, 3rem); }
+.about-page__role-list { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1rem; font-weight: 600; }
+.about-page__end { justify-items: center; text-align: center; }
+.about-page__end .pg-actions { justify-content: center; }
+.about-page__end .t-note { max-width: 68ch; }
+.about-page .pg-location {
+  margin-top: var(--about-gap);
+  border-top: 1px solid var(--about-rule);
+  padding-top: clamp(1.5rem, 3vw, 3rem);
+}
+
+@media (max-width: 759px) {
+  .about-spread { grid-template-columns: minmax(0, 1fr); grid-template-areas: "image" "copy"; }
+  .about-spread__image { width: min(100%, 27rem); }
+  .about-page__principles { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Our Philosophy</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="about" hint-size="100%,128px"></dc-import>
+<section>
+<p>OUR PHILOSOPHY</p>
+<h1>Come back to yourself.</h1>
+<p>NURION is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without visiting several different places.</p>
+</section>
+<section>
+PHOTO · RECEPTION AND LOUNGE
+</section>
+<section>
+再<br>生
+<p>THE SYMBOL · SAISEI</p>
+<h2>Sai, again. Sei, life.</h2>
+<p>Saisei means renewal. NURION began with a simple idea: looking after yourself should feel like coming back to yourself. Renewal is at the heart of the lounge, from the care on offer to the space in which it happens.</p>
+</section>
+<section>
+<h2>What we believe</h2>
+<sc-for list="{{beliefs}}" as="b" hint-placeholder-count="3">
+{{b.n}}
+<h3>{{b.t}}</h3>
+<p>{{b.d}}</p>
+</sc-for>
+</section>
+<section>
+<h2>How we care</h2>
+<ol>
+<sc-for list="{{care}}" as="c" hint-placeholder-count="3">
+<li>
+{{c.t}}
+{{c.d}}
+</li>
+</sc-for>
+</ol>
+</section>
+<section>
+<h2>Start with a conversation.</h2>
+<a href="Book.dc.html">Book a consultation</a>
+<a href="Team.dc.html">Meet the founders</a>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { stickyLabel: 'Book a consultation',
+      beliefs: [
+        { n: 'I', t: 'Renewal is the philosophy.', d: 'Care for how you look, feel, move and age, as one practice.' },
+        { n: 'II', t: 'Considered care is the difference.', d: 'We listen first, assess before treating, and explain every option.' },
+        { n: 'III', t: 'Feeling well is the promise.', d: 'A calm space you want to come back to, not a clinic you rush through.' }
+      ],
+      care: [
+        { t: 'Listen', d: 'A visit starts with a conversation about what matters to you and what you’ve already tried.' },
+        { t: 'Assess', d: 'Clinician-led treatments are offered only after an individual assessment.' },
+        { t: 'Plan', d: 'Our team explains what each option involves and helps you decide where to start.' }
+      ]
+    };
+  }
+}
+</script>

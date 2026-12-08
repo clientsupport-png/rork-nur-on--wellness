@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-phase="loading" data-site-edition="edition3">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>NURION — Beauty &amp; Longevity Lounge, Dwarka, New Delhi</title>
+    <meta
+      name="description"
+      content="The Beauty of Feeling Well. NURION is a beauty and longevity lounge in Dwarka, New Delhi — a more considered way to look after yourself."
+    />
+    <meta name="theme-color" content="#FAF8F3" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <meta property="og:site_name" content="NURION" />
+    <meta property="og:title" content="NURION — The Beauty of Feeling Well." />
+    <meta
+      property="og:description"
+      content="A beauty and longevity lounge in Dwarka, New Delhi. A more considered way to look after yourself."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" type="image/png" href="/favicon-v4.png" />
+    <link rel="apple-touch-icon" href="/icon-v4.png" />
+
+    <!-- First paint matches the loader, so there is no flash before the app boots. -->
+    <style>
+      html {
+        background: #faf8f3;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HealthAndBeautyBusiness",
+        "name": "NURION",
+        "alternateName": "NURION Beauty & Longevity Lounge",
+        "slogan": "The Beauty of Feeling Well.",
+        "description": "A beauty and longevity lounge in Dwarka, New Delhi. A more considered way to look after yourself.",
+        "email": "hello@nurionlife.com",
+        "telephone": "+91 89208 69034",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dwarka, New Delhi",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; color: #000">
+        <h1 style="color: #3b2414">NURION — Beauty &amp; Longevity Lounge</h1>
+        <p>The Beauty of Feeling Well. A more considered way to look after yourself.</p>
+        <p>Dwarka, New Delhi. Please enable JavaScript to explore the full experience.</p>
+      </div>
+    </noscript>
+    <script>
+      (() => {
+        const isEntry = (source) => {
+          const url = new URL(source, location.href);
+          return url.origin === location.origin && /^\/assets\/index-[\w-]+\.js$/.test(url.pathname);
+        };
+        // A freshly deployed preview can miss more than one request while its assets become
+        // reachable. Give each attempt a fresh document and module cache, with a hard limit.
+        const retryDelays = [350, 1100, 2400];
+        const retryParam = '__nurion_startup_retry';
+        let retryScheduled = false;
+        const retry = () => {
+          if (retryScheduled) return true;
+          try {
+            const next = new URL(location.href);
+            const attempt = Number(next.searchParams.get(retryParam)?.split('-')[0] ?? '0');
+            if (!Number.isInteger(attempt) || attempt < 0 || attempt >= retryDelays.length) return false;
+            next.searchParams.set(retryParam, `${attempt + 1}-${Date.now()}`);
+            setTimeout(() => location.replace(next.href), retryDelays[attempt]);
+            retryScheduled = true;
+            return true;
+          } catch {
+            return false;
+          }
+        };
+
+        // Preserve the preview loader (including auth), but handle its fetch rejection
+        // on the promise itself, before it reaches the preview's global error overlay.
+        const loadPreviewModule = window.__rorkLoadToolkitModule;
+        if (typeof loadPreviewModule === 'function') {
+          window.__rorkLoadToolkitModule = function (source) {
+            const loading = loadPreviewModule.apply(this, arguments);
+            if (!isEntry(source)) return loading;
+            return loading.catch((error) => {
+              const isFetchFailure = error instanceof TypeError && /(?:failed to fetch|error loading) dynamically imported module|importing a module script failed/i.test(error.message);
+              if (!isFetchFailure || !retry()) throw error;
+            });
+          };
+        }
+
+        // Production uses a regular module script when there is no preview loader.
+        window.addEventListener('error', (event) => {
+          const node = event.target;
+          if (node instanceof HTMLScriptElement && node.type === 'module' && node.src && isEntry(node.src)) retry();
+        }, true);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

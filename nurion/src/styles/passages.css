@@ -1,0 +1,910 @@
+/*
+  Passages: the parts of the page the water does not show through.
+
+  Paper in three colours (ivory, yellow, brown), set like a printed programme: a label, one large line
+  per thought, hairlines between entries. Nothing here is boxed.
+*/
+
+/* ---------- Shared ---------- */
+
+.ideas,
+.exp,
+.care,
+.values,
+.people,
+.env {
+  padding-block: clamp(5.5rem, 12vw, 11rem);
+}
+
+/* A link to these lands them on the screen's top edge; their own padding clears the navigation. */
+.exp {
+  scroll-margin-top: 0;
+}
+
+.ideas__label,
+.exp__label,
+.care__label,
+.people__label {
+  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* ---------- Mist ---------- */
+
+/*
+  Where paper meets water the paper does not end, it thins: a lip of its own colour that clears to
+  nothing along an eased curve, so there is no edge to find in it.
+*/
+.ideas::before,
+.founder::before,
+.exp::after,
+.service-menu::after,
+.contact::after,
+.footer::before {
+  --veil: #000, rgb(0 0 0 / 0.987) 8.1%, rgb(0 0 0 / 0.951) 15.5%, rgb(0 0 0 / 0.896) 22.5%,
+    rgb(0 0 0 / 0.825) 29%, rgb(0 0 0 / 0.741) 35.3%, rgb(0 0 0 / 0.648) 41.2%, rgb(0 0 0 / 0.55) 47.1%,
+    rgb(0 0 0 / 0.45) 52.9%, rgb(0 0 0 / 0.352) 58.8%, rgb(0 0 0 / 0.259) 64.7%, rgb(0 0 0 / 0.175) 71%,
+    rgb(0 0 0 / 0.104) 77.5%, rgb(0 0 0 / 0.049) 84.5%, rgb(0 0 0 / 0.013) 91.9%, transparent;
+  content: "";
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: clamp(3rem, 12vh, 7rem);
+  background: var(--bg);
+  pointer-events: none;
+}
+
+/* Each lip overlaps its paper by a pixel, so no line of water can show between the two. */
+.ideas::before,
+.founder::before,
+.footer::before {
+  bottom: calc(100% - 1px);
+  -webkit-mask-image: linear-gradient(to top, var(--veil));
+  mask-image: linear-gradient(to top, var(--veil));
+}
+
+.exp::after,
+.service-menu::after,
+.contact::after {
+  top: calc(100% - 1px);
+  -webkit-mask-image: linear-gradient(to bottom, var(--veil));
+  mask-image: linear-gradient(to bottom, var(--veil));
+}
+
+.ideas::before {
+  height: clamp(4rem, 18vh, 10rem);
+}
+
+/* Short: the closing lines of the page stand just above it. */
+.footer::before {
+  height: 2.5rem;
+}
+
+/* ---------- Three ideas ---------- */
+
+.ideas__cols {
+  align-items: baseline;
+  padding-block: clamp(1.25rem, 2.4vw, 2.25rem);
+}
+
+.ideas__index {
+  grid-column: 1;
+}
+
+.ideas__name {
+  grid-column: 2 / 8;
+}
+
+.ideas__line {
+  grid-column: 9 / -1;
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+}
+
+.cats {
+  margin-top: clamp(4rem, 9vw, 8rem);
+}
+
+.cats__label {
+  margin-bottom: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.cats__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem var(--gap);
+}
+
+.cats__item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.cats__line {
+  margin-top: 0.25rem;
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+}
+
+@media (max-width: 899px) {
+  .ideas__cols {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  .ideas__name,
+  .ideas__line {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 900px) {
+  .cats__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ---------- The menu ---------- */
+
+/* The sheets run off the side of the screen; nothing else may follow them there. */
+.exp {
+  overflow-x: clip;
+}
+
+.exp__controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding-inline: var(--gutter);
+}
+
+/* Pulled left so the first letter, not its touch area, stands on the margin. */
+.exp__jumps {
+  display: flex;
+  margin-left: -1rem;
+}
+
+.exp__jump {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--fg-3);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  transition: color 0.3s linear;
+}
+
+.exp__jump[data-on="true"],
+.exp__jump:focus-visible {
+  color: var(--fg);
+}
+
+.exp__jump:focus-visible {
+  outline-offset: -0.375rem;
+}
+
+/* How far along the table the sheets have been drawn. */
+.exp__progress {
+  position: relative;
+  height: 1px;
+  background: var(--rule);
+}
+
+.exp__bar {
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: scaleX(calc(0.16 + 0.84 * var(--progress, 0)));
+  transform-origin: 0 50%;
+}
+
+.exp__arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.exp__arrow {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--fg-3);
+  border-color: color-mix(in srgb, var(--fg) 30%, transparent);
+  border-radius: 50%;
+  transition:
+    border-color 0.3s var(--ease-out),
+    opacity 0.2s linear,
+    transform 0.16s var(--ease-out);
+}
+
+.exp__arrow[aria-disabled="true"] {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.exp__arrow:not([aria-disabled="true"]):active {
+  transform: scale(0.96);
+}
+
+.exp__carousel {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Not clipped: the sheets are one long table, and the screen is only as much of it as shows. */
+.exp__viewport {
+  margin-inline: var(--gutter);
+  cursor: grab;
+}
+
+.exp__viewport:active {
+  cursor: grabbing;
+}
+
+.exp__track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.exp__sheet {
+  --pad: clamp(1.25rem, 2.6vw, 2.5rem);
+  flex: 0 0 min(34rem, 86%);
+  min-width: 0;
+  padding-inline: var(--pad);
+  border-left: 1px solid var(--rule);
+}
+
+/* The first and last sheets give up their outer margin, and the width that went with it. */
+.exp__sheet:first-child {
+  flex-basis: calc(min(34rem, 86%) - var(--pad));
+  padding-left: 0;
+  border-left: 0;
+}
+
+.exp__sheet:last-child {
+  flex-basis: calc(min(34rem, 86%) - var(--pad));
+  padding-right: 0;
+}
+
+.exp__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Dusty Rose: the letter is the sheet's ornament; the jump above it and the name below say the same. */
+.exp__letter {
+  color: var(--rose);
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 5.8vw, 5.45rem);
+  line-height: 0.8;
+}
+
+/* Small enough that the longest division keeps to one line on a full sheet. */
+.exp__name {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+  text-wrap: balance;
+}
+
+.exp__rows {
+  margin-top: clamp(1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.exp__row {
+  display: grid;
+  gap: 0.125rem;
+  padding-block: 0.875rem;
+  border-top: 1px solid var(--rule);
+}
+
+.exp__service {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.exp__star {
+  margin-left: 0.1em;
+}
+
+.exp__descriptor {
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+  line-height: 1.4;
+}
+
+/* A line the lounge has said more about opens in place. */
+.exp__row--more {
+  display: block;
+  padding-block: 0;
+}
+
+.exp__row--more summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.125rem 1rem;
+  min-height: 2.75rem;
+  padding-block: 0.875rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.exp__row--more summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp__row--more summary > :not(.exp__more) {
+  grid-column: 1;
+}
+
+/* A plus that closes to a minus. */
+.exp__more {
+  position: relative;
+  grid-area: 1 / 2 / span 2 / auto;
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.exp__more::before,
+.exp__more::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+}
+
+.exp__more::after {
+  transform: rotate(90deg);
+  transition: transform 0.5s var(--ease-expo);
+}
+
+details[open] .exp__more::after {
+  transform: none;
+}
+
+.exp__detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem var(--gap);
+  padding-bottom: 1.25rem;
+}
+
+.exp__detail dt {
+  margin-bottom: 0.25rem;
+}
+
+.exp__detail dd {
+  font-size: var(--type-copy);
+  line-height: 1.45;
+}
+
+.exp__foot {
+  display: grid;
+  justify-items: start;
+  gap: 1.75rem var(--gap);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.exp__notes {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 34rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .exp__jump:hover {
+    color: var(--fg);
+  }
+
+  .exp__arrow:not([aria-disabled="true"]):hover {
+    border-color: var(--fg);
+  }
+}
+
+/* Narrow sheets: the longest division takes two lines, so every sheet keeps room for two. */
+@media (max-width: 519px) {
+  .exp__name {
+    display: flex;
+    align-items: flex-end;
+    min-height: calc(2 * 1.04em);
+  }
+}
+
+@media (max-width: 599px) {
+  .exp__controls {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+
+  /* The sheets are drawn by hand here; the letters still jump to each one. */
+  .exp__arrows {
+    display: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .exp__foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+/* ---------- Considered Care ---------- */
+
+.care__head {
+  align-items: end;
+  row-gap: clamp(1.25rem, 4vw, 2rem);
+}
+
+.care__title,
+.care__lead {
+  grid-column: 1 / -1;
+}
+
+.care__lead {
+  max-width: 27em;
+  font-size: var(--type-lead);
+}
+
+/* Five steps on one line, each under its own stroke. */
+.care__steps {
+  display: grid;
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.care__step-body {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: 1rem 1.25rem;
+}
+
+.care__step-index {
+  grid-column: 1;
+}
+
+.care__step-name,
+.care__step-line {
+  grid-column: 2;
+}
+
+.care__step-line {
+  margin-top: 0.25rem;
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+  line-height: 1.45;
+}
+
+.care__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 0.4em;
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+  font-size: clamp(1.25rem, 2.7vw, 2.55rem);
+  line-height: 1.16;
+}
+
+/* The stroke stays with the phrase before it, and is not read out. */
+.care__highlights li:not(:last-child)::after {
+  content: "/";
+  content: "/" / "";
+  margin-left: 0.4em;
+  color: var(--fg-3);
+  font-style: normal;
+}
+
+.care__promises {
+  margin-top: clamp(3.5rem, 8vw, 7rem);
+}
+
+.care__promise-cols {
+  align-items: baseline;
+  row-gap: 0.375rem;
+  padding-block: clamp(1rem, 2vw, 1.5rem);
+}
+
+.care__promise-name,
+.care__promise-line {
+  grid-column: 1 / -1;
+}
+
+.care__promise-line {
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+  line-height: 1.5;
+}
+
+/* A dagger on a heading stands small, at the head of the letters. */
+.title .dagger {
+  font-size: 0.4em;
+  vertical-align: 1.1em;
+}
+
+.care__footnote {
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .care__title {
+    grid-column: 1 / 8;
+  }
+
+  .care__lead {
+    grid-column: 8 / -1;
+    padding-bottom: 0.3em;
+  }
+
+  .care__steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: var(--gap);
+  }
+
+  .care__step-body {
+    display: block;
+    padding-block: 1rem 0;
+  }
+
+  .care__step-index {
+    display: block;
+    margin-bottom: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .care__step-line {
+    margin-top: 0.5rem;
+  }
+
+  .care__promise-name {
+    grid-column: 1 / 7;
+  }
+
+  .care__promise-line {
+    grid-column: 8 / -1;
+  }
+}
+
+/* ---------- Values ---------- */
+
+.values {
+  padding-top: 0;
+}
+
+.values__head {
+  row-gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.values__label,
+.values__title {
+  grid-column: 1 / -1;
+}
+
+.values__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--gap);
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.values__item {
+  padding-block: 1rem clamp(1.5rem, 3vw, 2.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+/* Two to a row on a phone: sized so the longest value still holds its line. */
+.values__name {
+  font-size: min(4.5vw, 1.3rem);
+}
+
+.values__line {
+  margin-top: 0.25rem;
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+}
+
+@media (min-width: 900px) {
+  .values__label {
+    grid-column: 1 / 5;
+    padding-top: 0.75rem;
+  }
+
+  .values__title {
+    grid-column: 5 / -1;
+  }
+
+  .values__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .values__name {
+    font-size: clamp(1.3rem, 2vw, 1.8rem);
+  }
+}
+
+/* From here the list hangs under the heading, on its fifth column. */
+@media (min-width: 1200px) {
+  .values__list {
+    margin-left: calc((100% + var(--gap)) / 12 * 4);
+  }
+}
+
+/* ---------- People ---------- */
+
+.people__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+
+.people__grid > * {
+  grid-column: 1 / -1;
+}
+
+/* Its second line is the longest on the page; the size is set so that line is never broken. */
+.people__title {
+  font-size: clamp(1.9rem, 4.5vw, 4.65rem);
+}
+
+.people__arch {
+  grid-column: 5 / -1;
+  margin-top: clamp(2.5rem, 8vw, 4rem);
+}
+
+.people__voice,
+.people__consult,
+.people__team {
+  margin-top: clamp(2.5rem, 8vw, 4rem);
+}
+
+.people__voice figcaption {
+  margin-bottom: 0.875rem;
+}
+
+.people__quote {
+  font-size: clamp(1.2rem, 2.2vw, 2.1rem);
+  line-height: 1.14;
+}
+
+/* What a profile will carry, once there are people to introduce. */
+.people__pending {
+  margin-bottom: 0.75rem;
+}
+
+.people__profile {
+  border-bottom: 1px solid var(--rule);
+}
+
+.people__profile li {
+  padding-block: 0.625rem;
+  border-top: 1px solid var(--rule);
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.people__team .t-note {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 899px) and (max-aspect-ratio: 6/5) {
+  .people__title {
+    font-size: min(6.85vw, 4.25rem);
+  }
+}
+
+/* The arch stands down the left, two rows tall; the words and the second picture step right of it. */
+@media (min-width: 900px) {
+  .people__grid {
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .people__arch {
+    grid-area: 2 / 1 / 4 / 5;
+    margin-top: 0;
+  }
+
+  .people__title {
+    grid-area: 2 / 5 / 3 / -1;
+  }
+
+  /* Foot to foot with the arch, above its caption. */
+  .people__voice {
+    grid-area: 3 / 6 / 4 / 12;
+    align-self: end;
+    padding-bottom: 1.75rem;
+  }
+
+  .people__consult {
+    grid-area: 4 / 7 / 5 / -1;
+    margin-top: clamp(3rem, 7vw, 6.5rem);
+  }
+
+  .people__team {
+    grid-area: 4 / 1 / 5 / 5;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+/* ---------- Environment ---------- */
+
+.env__head {
+  display: grid;
+  gap: 1rem var(--gap);
+}
+
+.env__notice {
+  max-width: 22rem;
+}
+
+/* Six pictures hung on one wall, none level with its neighbour. */
+.env__hang {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 2.5rem) var(--gap);
+  margin-top: clamp(2.5rem, 6vw, 5rem);
+}
+
+.env__pic--arrival,
+.env__pic--studio {
+  grid-column: 1 / -1;
+}
+
+.env__pic--corridor {
+  grid-column: 5 / -1;
+}
+
+.env__pic--recovery {
+  grid-column: 1 / 8;
+}
+
+.env__pic--treatment {
+  grid-column: 3 / -1;
+}
+
+.env__pic--detail {
+  grid-column: 1 / 7;
+}
+
+@media (min-width: 900px) {
+  .env__head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .env__title {
+    grid-column: 1 / 8;
+  }
+
+  .env__notice {
+    grid-column: 9 / -1;
+    padding-bottom: 0.75rem;
+  }
+
+  .env__hang {
+    row-gap: clamp(3rem, 7vw, 7rem);
+  }
+
+  .env__pic--arrival {
+    grid-column: 1 / 8;
+  }
+
+  .env__pic--corridor {
+    grid-column: 9 / -1;
+    margin-top: clamp(3rem, 9vw, 9rem);
+  }
+
+  .env__pic--recovery {
+    grid-column: 2 / 5;
+  }
+
+  .env__pic--studio {
+    grid-column: 6 / -1;
+    margin-top: clamp(2rem, 6vw, 6rem);
+  }
+
+  .env__pic--treatment {
+    grid-column: 1 / 7;
+  }
+
+  .env__pic--detail {
+    grid-column: 8 / 11;
+    margin-top: clamp(2rem, 6vw, 6rem);
+  }
+}
+
+/* ---------- Journal ---------- */
+
+.journal__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(2.5rem, 8vw, 4rem) var(--gap);
+}
+
+.journal__side,
+.journal__index {
+  grid-column: 1 / -1;
+}
+
+.journal__pending {
+  margin-top: 0.875rem;
+}
+
+.journal__pic {
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.journal__footnote {
+  margin-top: 0.5rem;
+}
+
+.journal__entry {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: baseline;
+  padding-block: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.journal__num {
+  grid-column: 1;
+}
+
+.journal__name,
+.journal__line {
+  grid-column: 2;
+}
+
+.journal__name {
+  text-wrap: balance;
+}
+
+.journal__line {
+  margin-top: 0.25rem;
+  color: var(--fg-2);
+  font-size: var(--type-copy);
+}
+
+@media (min-width: 900px) {
+  .journal__side {
+    grid-column: 1 / 6;
+  }
+
+  .journal__index {
+    grid-column: 7 / -1;
+  }
+}
+
+/* With room to spare, the heading and its picture keep their place while the index is read. */
+@media (min-width: 900px) and (min-height: 640px) {
+  .journal__side {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    align-self: start;
+  }
+
+  .journal__pic {
+    max-width: calc((100vh - var(--nav-h) - 19rem) * 4 / 3);
+  }
+}
+
+.interest--large .interest__row {
+  max-width: 27rem;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .exp__arrow,
+  .exp__more::after {
+    transition: none;
+  }
+}

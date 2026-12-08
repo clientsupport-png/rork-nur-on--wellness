@@ -1,0 +1,224 @@
+/* NURION Edition 2 — Full-Screen Live Google Map + Floating Editorial Destination Card */
+.e2-atlas {
+  --e2-canvas: #f2e9d4;
+  --e2-canvas-soft: #f6f3ee;
+  --e2-ink: #000000;
+  --e2-ink-muted: #3b3b3b;
+  --e2-coral: #ff6f4d;
+  --e2-navy: #081031;
+  --e2-rule-soft: rgba(0, 0, 0, 0.15);
+  --e2-serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --e2-sans: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --e2-pad-x: clamp(1.25rem, -0.08rem + 6.73vw, 6rem);
+  --e2-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  width: 100%;
+  border-top: 1px solid var(--e2-rule-soft);
+  background: var(--e2-canvas-soft);
+}
+
+.e2-atlas .e2-container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--e2-pad-x);
+}
+
+.e2-atlas .e2-atlas__header {
+  padding-block: clamp(3.25rem, 5.5vw, 5.25rem) clamp(2.25rem, 3.8vw, 3.25rem);
+  text-align: center;
+}
+
+.e2-atlas .e2-atlas__head-inner {
+  max-width: 44rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.e2-atlas .e2-atlas__heading {
+  font-family: var(--e2-serif);
+  font-size: clamp(2.45rem, 1.4rem + 3.4vw, 4.35rem);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--e2-navy);
+  margin: 0;
+}
+
+.e2-atlas .e2-atlas__sub {
+  font-family: var(--e2-serif);
+  font-size: clamp(1.02rem, 0.94rem + 0.35vw, 1.24rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: #3f4654;
+  margin: 0;
+  max-width: 34rem;
+}
+
+.e2-atlas .e2-atlas__stage {
+  position: relative;
+  width: 100%;
+  background: var(--e2-canvas-soft);
+}
+
+.e2-atlas .e2-atlas__viewport {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background: #e9e4d9;
+}
+
+.e2-atlas .e2-atlas__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Floating White Editorial Destination Card */
+.e2-atlas .e2-atlas__card {
+  position: relative;
+  z-index: 25;
+  width: calc(100% - 2 * var(--e2-pad-x));
+  max-width: 380px;
+  margin: -2.25rem auto 0;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 22px 54px rgba(8, 16, 49, 0.16), 0 4px 12px rgba(8, 16, 49, 0.06);
+  border: 1px solid rgba(8, 16, 49, 0.06);
+}
+
+@media (max-width: 959px) {
+  .e2-atlas .e2-atlas__stage {
+    padding-bottom: 2.75rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .e2-atlas .e2-atlas__card {
+    position: absolute;
+    top: 50%;
+    right: clamp(2.5rem, 6vw, 6.5rem);
+    transform: translateY(-50%);
+    width: clamp(296px, 23vw, 336px);
+    max-width: none;
+    margin: 0;
+  }
+}
+
+.e2-atlas .e2-atlas__card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #ebe3d5;
+  margin-bottom: 0.9rem;
+}
+
+.e2-atlas .e2-atlas__card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 600ms var(--e2-ease);
+}
+
+.e2-atlas .e2-atlas__card:hover .e2-atlas__card-img {
+  transform: scale(1.03);
+}
+
+.e2-atlas .e2-atlas__card-body {
+  padding-inline: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.e2-atlas .e2-atlas__card-kicker {
+  font-family: var(--e2-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin: 0;
+}
+
+.e2-atlas .e2-atlas__card-title {
+  font-family: var(--e2-serif);
+  font-size: 1.52rem;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--e2-navy);
+  margin: 0;
+}
+
+.e2-atlas .e2-atlas__card-desc {
+  font-family: var(--e2-sans);
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #4b5563;
+  margin: 0.08rem 0 0;
+}
+
+.e2-atlas .e2-atlas__card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.15rem;
+  margin-top: 0.65rem;
+}
+
+.e2-atlas .e2-atlas__card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: 6px;
+  background: #e97254;
+  color: #ffffff;
+  font-family: var(--e2-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition: background-color 220ms ease, transform 160ms ease;
+}
+
+.e2-atlas .e2-atlas__card-cta:hover {
+  background: var(--e2-navy);
+  color: #ffffff;
+}
+
+.e2-atlas .e2-atlas__card-cta:active {
+  transform: scale(0.98);
+}
+
+.e2-atlas .e2-atlas__card-secondary {
+  font-family: var(--e2-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--e2-navy);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(8, 16, 49, 0.35);
+  padding-bottom: 2px;
+  transition: opacity 200ms ease;
+}
+
+.e2-atlas .e2-atlas__card-secondary:hover {
+  opacity: 0.62;
+}

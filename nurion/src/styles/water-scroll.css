@@ -1,0 +1,65 @@
+/* One moving backdrop, with the page's paper and photos scrolling over it. */
+.water-scroll {
+  /* Keep the warm tint over the water independent of the solid page backgrounds. */
+  --water-paper: #f5e9d8;
+  --water-wash: color-mix(in srgb, var(--water-paper) 74%, transparent);
+  --water-open: color-mix(in srgb, var(--water-paper) 34%, transparent);
+  position: relative;
+  isolation: isolate;
+}
+
+/* The negative margin cancels the stage's space in flow. The viewport stays the only scroller. */
+.water-stage {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100vh;
+  margin-block-end: -100vh;
+  /* A retreating browser bar must not uncover the bottom of the canvas. */
+  block-size: 100lvh;
+  margin-block-end: -100lvh;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  background: var(--ivory) url('/images/editorial-caustics-v1.webp') center / cover no-repeat;
+}
+
+.water-stage .gl-root { position: absolute; inset: 0; }
+.water-stage canvas { display: block; opacity: 0; }
+.water-stage .gl-root[data-ready="true"] canvas { opacity: 1; }
+/* A failing canvas stays mounted until the GPU is done with it, without obscuring the still. */
+html.no-webgl .water-stage .gl-root { visibility: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .water-stage .gl-root[data-ready="true"] canvas { transition: opacity 0.6s linear; }
+}
+
+/* Each passage carries one background across its full width. The films and finale keep their own surfaces. */
+.water-scroll--home .landscape { background-color: var(--bg); }
+.water-scroll .home-main > section[data-scene="daylight"] { background: var(--bg); }
+.water-scroll .home-main > .pg-head[data-scene="daylight"],
+.water-scroll .service-editorial--directory { background: var(--water-wash); }
+
+/* Let the water run edge to edge in the quieter passages, not just around a sheet of paper. */
+.water-scroll .home-main > section:is(.renewal, .lounge-gallery, .journal, .pg-head[data-scene="daylight"][aria-labelledby="lounge-title"]) {
+  background: var(--water-open);
+}
+.water-scroll--home .home-main > section:is(.renewal, .lounge-gallery, .journal) {
+  padding-block: clamp(2.5rem, 5vw, 4.75rem);
+}
+
+.water-scroll--home .home-main > section.contact {
+  background: color-mix(in srgb, var(--water-paper) 88%, transparent);
+}
+
+/* These standalone pages can be shorter than the large viewport while the browser's bars are visible. */
+:is(.water-scroll--book, .water-scroll--lost) > .water-stage {
+  block-size: 100dvh;
+  margin-block-end: -100dvh;
+}
+
+.water-scroll--book .pg-book__bar { background: var(--cream-deep); }
+
+.water-scroll--lost .lost {
+  min-height: 100dvh;
+  background: color-mix(in srgb, var(--brown) 80%, transparent);
+}

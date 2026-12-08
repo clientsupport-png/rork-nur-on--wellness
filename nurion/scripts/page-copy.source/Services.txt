@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Services</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="services" hint-size="100%,128px"></dc-import>
+<!-- HERO + HELP ME CHOOSE -->
+<section>
+<p>SERVICES</p>
+<h1>Everything <br>under one roof.</h1>
+<p>Skin, body, hair, recovery, movement and holistic care in one lounge in Dwarka. Explore freely, or let us help you choose.</p>
+6areas of care
+31treatments and sessions
+1consultation to plan it all
+HELP ME CHOOSE
+10 seconds
+<h2>What would you like to work on?</h2>
+<div role="group" aria-label="Your goal">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+<button type="button" onClick="{{g.pick}}" aria-pressed="{{g.pressed}}">{{g.label}}{{g.sub}}</button>
+</sc-for>
+GOOD PLACES TO START
+<sc-for list="{{picks}}" as="p" hint-placeholder-count="3">
+<a href="ServiceDetail.dc.html">
+{{p.name}}{{p.area}}
+</a>
+</sc-for>
+<a href="Book.dc.html">{{bookLabel}}</a>
+</section>
+<!-- AREA BAR -->
+<section>
+<div role="group" aria-label="Filter by area">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="7">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}">{{f.label}} {{f.count}}</button>
+</sc-for>
+Clinician-led after an individual assessment
+</section>
+<!-- AREAS -->
+<section>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6">
+<article>
+{{c.letter}}
+PHOTO · {{c.photo}}
+{{c.door}}
+<h2>{{c.name}}</h2>
+<p>{{c.d}}</p>
+{{c.count}} options
+<sc-for list="{{c.items}}" as="s" hint-placeholder-count="6">
+<a href="{{s.href}}">
+{{s.name}}
+<sc-if value="{{s.isNew}}" hint-placeholder-val="{{ false }}">New in India</sc-if>
+<sc-if value="{{s.pop}}" hint-placeholder-val="{{ false }}">Popular</sc-if>
+<sc-if value="{{s.med}}" hint-placeholder-val="{{ false }}">Clinician-led</sc-if>
+{{s.d}}
+</a>
+</sc-for>
+<a href="Book.dc.html">Book a {{c.short}} consultation</a>
+<a href="Door.dc.html">Explore {{c.short}} →</a>
+</article>
+</sc-for>
+<p>Pre-launch list; availability to confirm. Clinician-led treatments are offered only after an individual assessment, and are subject to the required approvals.</p>
+</section>
+<!-- NOT SURE WHERE TO START -->
+<section>
+<p>NOT SURE WHERE TO START?</p>
+<h2>Start with a conversation.</h2>
+<ol>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li>
+{{s.n}}
+{{s.t}}{{s.d}}
+</li>
+</sc-for>
+</ol>
+About [20] minutes
+[Free / ₹__]
+No obligation
+Consultations led by<br>Dr. Ujala Roy's team
+What brings you in?
+<a href="Book.dc.html">Beauty</a>
+<a href="Book.dc.html">Recovery</a>
+<a href="Book.dc.html">Movement</a>
+<a href="Book.dc.html">Longevity</a>
+<a href="Book.dc.html">Book a consultation</a>
+<a href="Contact.dc.html">or ask us on WhatsApp</a>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6200}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all', goal: 'look' }; }
+  renderVals() {
+    const LINKS = {"HydraFacial": "ServiceDetail.dc.html", "Diode laser hair reduction": "s-laser-hair.dc.html", "HIFU face": "s-hifu-face.dc.html", "MNRF microneedling": "s-mnrf.dc.html", "Microneedling": "s-microneedling.dc.html", "Pico laser · Er:YAG": "s-pico.dc.html", "Fillers": "s-fillers.dc.html", "Botox, threads, boosters": "s-boosters.dc.html", "Facial analyser": "s-facial-analyser.dc.html", "Body contouring": "s-bodysure.dc.html", "Body HIFU": "s-body-hifu.dc.html", "Haguihara® Method": "Haguihara.dc.html", "Ballancer": "s-ballancer.dc.html", "Body composition analysis": "s-bca.dc.html", "Scalp analysis": "s-scalp-analysis.dc.html", "Korean hair spa": "s-hair-spa.dc.html", "Keralight": "s-keralight.dc.html", "Hair mist therapy": "s-hair-mist.dc.html", "PRP and growth factor": "s-prp.dc.html", "Cocoon FIR Wellness Pod": "Cocoon.dc.html", "Cold plunge": "s-plunge.dc.html", "F.I.R. sauna": "s-sauna.dc.html", "Compression": "s-compression.dc.html", "IV drips": "s-iv.dc.html", "HBOT single-seater": "s-hbot.dc.html", "Pilates": "s-pilates.dc.html", "Yoga": "s-yoga.dc.html", "EMS training": "s-ems.dc.html", "BodySpace treadmill": "s-treadmill.dc.html", "Gym and strength": "s-gym.dc.html", "Prenatal & postnatal care": "s-prenatal.dc.html", "Ayurveda": "s-ayurveda.dc.html", "Nutrition counselling": "s-nutrition.dc.html", "Holistic relaxation": "s-relaxation.dc.html"};
+    const tints = { skin: '#B8A595', body: '#9C8573', hair: '#A99383', recovery: '#6F5A4A', movement: '#8C7A6B', holistic: '#7D6A5B' };
+    const all = [
+      { id: 'skin', letter: 'A', door: '01 · HOW I LOOK', name: 'Skin & Face', short: 'skin', photo: 'TREATMENT ROOM', d: 'Facials, lasers, resurfacing and clinician-led aesthetics.', items: [
+        { name: 'HydraFacial', d: 'Cleanse, exfoliate, clear pores, hydrate', pop: true, href: 'ServiceDetail.dc.html' },
+        { name: 'Diode laser hair reduction', d: 'Long-term hair reduction, as a series' },
+        { name: 'HIFU face', d: 'Non-invasive skin tightening' },
+        { name: 'MNRF microneedling', d: 'Texture and scarring concerns' },
+        { name: 'Microneedling', d: 'Smoother-looking texture', pop: true },
+        { name: 'Pico laser · Er:YAG', d: 'Pigmentation and resurfacing' },
+        { name: 'Fillers', d: 'Volume and definition', pop: true, med: true },
+        { name: 'Botox, threads, boosters', d: 'Assessed individually', med: true },
+        { name: 'Facial analyser', d: 'Magnified skin assessment' } ] },
+      { id: 'body', letter: 'B', door: '01 · HOW I LOOK', name: 'Body Care', short: 'body', photo: 'BODY ROOM', d: 'Non-surgical contouring and body assessment. Not a weight-loss treatment.', items: [
+        { name: 'Body contouring', d: 'BodySure: RF, vacuum, rollers, infrared', pop: true },
+        { name: 'Body HIFU', d: 'Selected body protocols' },
+        { name: 'Haguihara® Method', d: 'Therapeutic touch + UltraTouch, from Brazil', isNew: true, href: 'Haguihara.dc.html' },
+        { name: 'Ballancer', d: 'Compression-based lymphatic session' },
+        { name: 'Body composition analysis', d: 'A baseline to track progress' } ] },
+      { id: 'hair', letter: 'C', door: '04 · HOW I AGE', name: 'Hair & Scalp', short: 'hair', photo: 'HAIR SPA', d: 'Scalp diagnostics and restorative hair rituals.', items: [
+        { name: 'Scalp analysis', d: 'Magnified scalp assessment' },
+        { name: 'Korean hair spa', d: 'Cleanse, massage and care ritual' },
+        { name: 'Keralight', d: 'Technology-assisted scalp care' },
+        { name: 'Hair mist therapy', d: 'Warm micro-mist conditioning' },
+        { name: 'PRP and growth factor', d: 'Assessment first', med: true } ] },
+      { id: 'recovery', letter: 'D', door: '02 · HOW I FEEL', name: 'Recovery', short: 'recovery', photo: 'COCOON POD AND PLUNGE', d: 'Heat, cold and pressure to rest and reset.', items: [
+        { name: 'Cocoon FIR Wellness Pod', d: 'Radiant warmth, red light, vibration', pop: true, href: 'Cocoon.dc.html' },
+        { name: 'Cold plunge', d: 'Guided cold-water immersion' },
+        { name: 'F.I.R. sauna', d: 'Far-infrared heat sessions' },
+        { name: 'Compression', d: 'Sequential pressure for the legs' },
+        { name: 'IV drips', d: 'Medically supervised infusions', pop: true, med: true },
+        { name: 'HBOT single-seater', d: 'Subject to medical assessment', med: true } ] },
+      { id: 'movement', letter: 'E', door: '03 · HOW I MOVE', name: 'Movement', short: 'movement', photo: 'STUDIO', d: 'Guided ways to move, at your pace.', items: [
+        { name: 'Pilates', d: 'Studio-based programmes' },
+        { name: 'Yoga', d: 'Movement, flexibility, mind-body' },
+        { name: 'EMS training', d: 'Short, supervised sessions' },
+        { name: 'BodySpace treadmill', d: 'Infrared heat and gentle vacuum', pop: true },
+        { name: 'Gym and strength', d: 'General and supervised training' } ] },
+      { id: 'holistic', letter: 'F', door: '04 · HOW I AGE', name: 'Holistic Wellness', short: 'wellness', photo: 'QUIET ROOM', d: 'Ayurveda, women’s wellness and personal programmes.', items: [
+        { name: 'Prenatal & postnatal care', d: 'With screening before you begin', pop: true },
+        { name: 'Ayurveda', d: 'Consultations and therapies' },
+        { name: 'Nutrition counselling', d: 'Food habits, gently reviewed' },
+        { name: 'Holistic relaxation', d: 'Therapeutic touch and rest' } ] }
+    ];
+    const total = all.reduce((n, c) => n + c.items.length, 0);
+    const chip = (on) => 'font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid ' + (on ? '#3B2414; background: #3B2414; color: #F8F5F1' : '#CDBFB2; background: #FFFFFF; color: #3B2414');
+    const fl = [['all', 'All', total]].concat(all.map((c) => [c.id, c.name, c.items.length]));
+    const filters = fl.map(([id, label, count]) => ({ label, count, pressed: this.state.f === id ? 'true' : 'false', pick: () => this.setState({ f: id }), style: chip(this.state.f === id) }));
+    const shown = this.state.f === 'all' ? all : all.filter((c) => c.id === this.state.f);
+    const cats = shown.map((c) => ({ ...c, count: c.items.length,
+      items: c.items.map((s) => ({ ...s, pop: !!s.pop, med: !!s.med, isNew: !!s.isNew, href: s.href || LINKS[s.name] || 'ServiceDetail.dc.html' })),
+      mediaStyle: 'flex: 1 1 320px; min-height: 360px; background: ' + tints[c.id] + '; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between' }));
+    const goalDefs = [
+      { id: 'look', label: 'How I look', sub: 'Skin, face, body', area: 'Beauty', picks: [['Facial analyser', 'Skin & Face'], ['HydraFacial', 'Skin & Face'], ['Body composition analysis', 'Body Care']] },
+      { id: 'feel', label: 'How I feel', sub: 'Rest and recovery', area: 'Recovery', picks: [['Cocoon & Plunge', 'Recovery'], ['Compression', 'Recovery'], ['Holistic relaxation', 'Holistic']] },
+      { id: 'move', label: 'How I move', sub: 'Strength and mobility', area: 'Movement', picks: [['Pilates', 'Movement'], ['EMS training', 'Movement'], ['BodySpace treadmill', 'Movement']] },
+      { id: 'age', label: 'How I age', sub: 'Long-term wellbeing', area: 'Longevity', picks: [['Scalp analysis', 'Hair & Scalp'], ['Nutrition counselling', 'Holistic'], ['Ayurveda', 'Holistic']] }
+    ];
+    const cur = goalDefs.find((g) => g.id === this.state.goal) || goalDefs[0];
+    const goals = goalDefs.map((g) => {
+      const on = g.id === this.state.goal;
+      return { label: g.label, sub: g.sub, pressed: on ? 'true' : 'false', pick: () => this.setState({ goal: g.id }),
+        style: 'font: inherit; text-align: left; padding: 14px 16px; border-radius: 16px; cursor: pointer; min-height: 64px; border: 1px solid ' + (on ? '#3B2414; background: #3B2414; color: #F8F5F1' : '#E3DBD1; background: #F8F5F1; color: #3B2414') };
+    });
+    return { stickyLabel: 'Book a consultation',
+      filters, cats, goals,
+      picks: cur.picks.map(([name, area]) => ({ name, area })),
+      bookLabel: 'Book a ' + cur.area + ' consultation',
+      steps: [
+        { n: '1', t: 'Tell us your goal', d: 'Pick what brings you in and a time that suits you.' },
+        { n: '2', t: 'Meet your expert', d: 'A one-to-one chat, with a skin, scalp or body scan where useful.' },
+        { n: '3', t: 'Get a plan with prices', d: 'Clear options. You decide where to start.' }
+      ]
+    };
+  }
+}
+</script>

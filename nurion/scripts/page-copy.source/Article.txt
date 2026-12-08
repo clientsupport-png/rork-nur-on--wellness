@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Cold plunge or sauna</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="journal" hint-size="100%,128px"></dc-import>
+<article>
+<header>
+<nav aria-label="Breadcrumb"><a href="Journal.dc.html">Journal</a>/Recovery</nav>
+<h1>Cold plunge or sauna: what each one is</h1>
+<p>Heat and cold, in plain words, and how to choose your first session.</p>
+NURION team · Reviewed by [clinician] · [date] · [4] min read
+</header>
+PHOTO · PLUNGE AND COCOON POD
+<p>[Draft for clinician review.] Heat and cold are two of the oldest ways people have used to rest and reset. At NURION we offer both: far-infrared warmth in the Cocoon pod and sauna, and cold-water immersion in the plunge.</p>
+<h2>The sauna: gentle, steady warmth</h2>
+<p>A far-infrared session warms the body gradually. Many guests use it to unwind at the end of a long day. Sessions are short, and you can step out at any time.</p>
+<h2>The plunge: short and bracing</h2>
+<p>Cold-water immersion lasts only minutes and is always guided. Our team checks your health history first, because cold exposure isn't right for everyone.</p>
+<aside>
+TRY BOTH IN ONE VISIT
+Not sure which suits you? Ask at a Recovery consultation.
+<a href="Book.dc.html">Book a Recovery consultation</a>
+</aside>
+<h2>Which should you start with?</h2>
+<p>If you're new to both, most people start with heat. Your consultation is the place to talk it through: we'll ask about your routine and any health conditions, then suggest a first session.</p>
+<p>This article describes experiences, not medical outcomes. Speak to your doctor if you have a heart condition, are pregnant, or have any concerns.</p>
+</article>
+<section>
+<h2>Keep reading</h2>
+<sc-for list="{{more}}" as="m" hint-placeholder-count="3">
+<a href="Article.dc.html">
+{{m.cat}}
+<h3>{{m.t}}</h3>
+</a>
+</sc-for>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { stickyLabel: 'Book a Recovery consultation',
+      more: [
+        { cat: 'Recovery', t: 'Far-infrared sauna: 5 things to know' },
+        { cat: 'First visit', t: 'Your first consultation: what to expect' },
+        { cat: 'Movement', t: 'Pilates or EMS: which one suits you?' }
+      ]
+    };
+  }
+}
+</script>

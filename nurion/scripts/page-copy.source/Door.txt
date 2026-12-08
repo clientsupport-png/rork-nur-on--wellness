@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Recovery</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="services" hint-size="100%,128px"></dc-import>
+<section>
+<p>02 · RECOVERY</p>
+<h1>How I feel.</h1>
+<p>Take a moment to slow down and explore ways to rest and recover.</p>
+<a href="Book.dc.html">Book a Recovery consultation</a>
+<a href="Contact.dc.html">Chat on WhatsApp</a>
+PHOTO · COCOON POD AND PLUNGE
+</section>
+<section>
+<h2>Ways to recover</h2>
+<p>Try one, or combine them in a single visit. We'll check suitability first.</p>
+<sc-for list="{{items}}" as="s" hint-placeholder-count="6">
+<a href="ServiceDetail.dc.html">
+<h3>{{s.name}}</h3>
+<p>{{s.d}}</p>
+Details →
+</a>
+</sc-for>
+</section>
+<section>
+<h2>A recovery visit</h2>
+<ol>
+<sc-for list="{{visit}}" as="v" hint-placeholder-count="4">
+<li>
+{{v.n}}
+<h3>{{v.t}}</h3>
+<p>{{v.d}}</p>
+</li>
+</sc-for>
+</ol>
+</section>
+<section>
+<h2>Other ways in</h2>
+<sc-for list="{{others}}" as="o" hint-placeholder-count="3">
+<a href="Door.dc.html">
+{{o.n}}
+{{o.name}}
+{{o.tag}}
+</a>
+</sc-for>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { stickyLabel: 'Book a Recovery consultation',
+      items: [
+        { name: 'Cocoon pod', d: 'Far-infrared warmth in an enclosed pod, for deep rest.' },
+        { name: 'Cold plunge', d: 'A short, guided cold-water immersion.' },
+        { name: 'F.I.R. sauna', d: 'Gentle far-infrared heat sessions.' },
+        { name: 'Compression', d: 'Sequential pressure around the legs.' },
+        { name: 'IV drips*', d: 'Medically supervised. A clinician assesses suitability first.' },
+        { name: 'HBOT single-seater*', d: 'Offered only after medical assessment.' }
+      ],
+      visit: [
+        { n: 'ARRIVE', t: 'Leave the outside world behind', d: 'Change, settle in, a warm drink.' },
+        { n: 'TALK', t: 'A short check-in', d: 'We confirm what suits you today.' },
+        { n: 'RECOVER', t: 'Your session', d: 'Heat, cold or pressure, guided by our team.' },
+        { n: 'REST', t: 'Step back out', d: 'Time in the lounge before you leave.' }
+      ],
+      others: [
+        { n: '01', name: 'Beauty', tag: 'How I look' },
+        { n: '03', name: 'Movement', tag: 'How I move' },
+        { n: '04', name: 'Longevity', tag: 'How I age' }
+      ]
+    };
+  }
+}
+</script>

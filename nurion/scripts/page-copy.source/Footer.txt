@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION footer</title>
+<script src="./support.js"></script>
+<footer>
+<h2>Come back<br>to yourself.</h2>
+<a href="Book.dc.html">Book a consultation</a>
+<a href="Contact.dc.html">Chat on WhatsApp</a>
+nurion
+Beauty &amp; Longevity Lounge
+Renewal is the philosophy. Considered care is the difference.
+<nav aria-label="Footer">
+EXPLORE
+<a href="About.dc.html">Our Philosophy</a>
+<a href="Services.dc.html">Services</a>
+<a href="Team.dc.html">Our Team</a>
+<a href="Lounge.dc.html">The Lounge</a>
+<a href="Journal.dc.html">Journal</a>
+</nav>
+VISIT
+[Address], Dwarka, New Delhi
+[Days] · [Hours]
+<a href="Contact.dc.html">Get directions</a>
+CONTACT
+[Phone] · WhatsApp
+[Email]
+Instagram
+Some treatments are clinician-led. They are offered only after an individual assessment, and are subject to the required approvals and availability.
+© 2026 NURION · Privacy · Terms
+</footer>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>

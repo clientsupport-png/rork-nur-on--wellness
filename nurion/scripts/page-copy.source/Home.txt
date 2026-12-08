@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Home</title>
+<script src="./support.js"></script>
+<sc-if value="{{showOffer}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-modal="true" aria-label="First visit offer">
+PHOTO · THE LOUNGE
+<button type="button" onClick="{{closeOffer}}" aria-label="Close">✕</button>
+YOUR FIRST VISIT
+<h2>Up to [__]% off your first visit.</h2>
+<p>Leave your WhatsApp number and we'll send your code, plus our full price menu.</p>
+<label>WhatsApp number
+<input type="tel" name="phone" placeholder="+91"></label>
+<button type="button" onClick="{{closeOffer}}">Yes, send my code</button>
+<button type="button" onClick="{{closeOffer}}">No thanks, I'll pay full price</button>
+*Offer terms to confirm. Shows once, after [10] seconds or on exit intent.
+</sc-if>
+<dc-import name="Header" active="home" hint-size="100%,128px"></dc-import>
+<!-- HERO -->
+<section>
+<p>BEAUTY &amp; LONGEVITY LOUNGE · DWARKA, NEW DELHI</p>
+<h1>The Beauty of Feeling Well.</h1>
+<p>Care for how you {{word}}</p>
+<p>Make time for yourself. Skin, recovery, movement and longevity care under one roof in Dwarka, and every visit starts with a conversation.</p>
+<a href="Book.dc.html">Book a consultation</a>
+<a href="Contact.dc.html">Chat on WhatsApp</a>
+<p>[20]-minute consultation · skin &amp; scalp scan · [free / ₹__] · no obligation</p>
+HERO VIDEO · THE LOUNGE, SLOW PAN
+<form>
+FREE CONSULTATION · DWARKA
+Get prices and the next free slot on WhatsApp.
+<label>Your WhatsApp number
++91<input type="tel" name="phone" inputmode="numeric" placeholder="98xxx xxxxx"></label>
+<button type="button">Send me the details</button>
+Reply in [10] min · 📍 [Sector __], Dwarka · No spam
+</form>
+</section>
+<!-- TRUST STRIP -->
+<section>
+TECHNOLOGY &amp; CARE
+<sc-for list="{{tech}}" as="t" hint-placeholder-count="6">
+{{t.a}}{{t.b}}
+</sc-for>
+</section>
+<!-- VISIT US IN DWARKA -->
+<section id="visit">
+NURION · Dwarka
+[icon]
+GOOGLE MAPS EMBED · PIN ON NURION
+<p>📍 VISIT US</p>
+<h2>Find us in Dwarka, New Delhi.</h2>
+ADDRESS[Building, Sector __], Dwarka, New Delhi [1100__]
+HOURS[Mon–Sat · 10 am–8 pm]<br>[Sun · by appointment]
+BY METRO[__] min walk from [Dwarka Sector __] metro (Blue Line)
+BY CAR[Free parking on site] · via Dwarka Expressway
+<p>Easy to reach from all Dwarka sectors, Janakpuri, Palam, Uttam Nagar, Najafgarh, Delhi Airport and Gurugram. [Confirm travel times]</p>
+<a href="Contact.dc.html">Get directions</a>
+<a href="Contact.dc.html">WhatsApp your location question</a>
+</section>
+<!-- FOUR DOORS -->
+<section>
+<p>EXPLORE NURION</p>
+<h2>Four ways in.</h2>
+<p>Choose what brings you in. We'll suggest where to start at your consultation.</p>
+<sc-for list="{{doors}}" as="d" hint-placeholder-count="4">
+<a href="Door.dc.html">PHOTO · {{d.photo}}</a>
+{{d.n}} · {{d.tag}}
+<h3>{{d.name}}</h3>
+<a href="Door.dc.html">Explore</a>
+<a href="Book.dc.html">Book this</a>
+</sc-for>
+</section>
+<!-- HOW IT WORKS -->
+<section>
+<p>YOUR FIRST VISIT</p>
+<h2>Begin with a conversation.</h2>
+<p>[20] minutes · [free / ₹__, adjusted against your first treatment] · no obligation to book.</p>
+<a href="Book.dc.html">Book a consultation</a>
+<ol>
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li>
+{{s.n}}
+<h3>{{s.t}}</h3><p>{{s.d}}</p>
+</li>
+</sc-for>
+</ol>
+</section>
+<!-- POPULAR SERVICES -->
+<section>
+<h2>Popular services</h2>
+<a href="Services.dc.html">See all services</a>
+<sc-for list="{{popular}}" as="p" hint-placeholder-count="8">
+<article>
+{{p.n}} · {{p.cat}}
+<h3>{{p.name}}</h3>
+<p>{{p.d}}</p>
+<a href="ServiceDetail.dc.html">Read more</a>
+<a href="Book.dc.html">Book</a>
+</article>
+</sc-for>
+</section>
+<!-- FOUNDERS -->
+<section>
+<h2>Our founders</h2>
+<a href="Team.dc.html">Meet the team</a>
+<sc-for list="{{founders}}" as="f" hint-placeholder-count="3">
+<a href="Team.dc.html">
+{{f.role}}
+<h3>{{f.name}}</h3>
+<p>{{f.line}}</p>
+</a>
+</sc-for>
+</section>
+<!-- NURION HOUR -->
+<section>
+PHOTO · RECOVERY SUITE
+<p>THE NURION HOUR</p>
+<h2>An hour that belongs to you.</h2>
+<p>Arrive, talk it through, receive your care, rest, then step back out renewed.</p>
+<a href="Book.dc.html">Book a consultation</a>
+<a href="Lounge.dc.html">See the lounge</a>
+</section>
+<!-- FOUNDING OFFER -->
+<section>
+<p>FOUNDING MEMBERS</p>
+<h2>Early pricing for our first [__] guests.</h2>
+<p>Book your consultation before [date] to hold a founding place. [Offer details to confirm.]</p>
+<a href="Book.dc.html">Claim a founding place</a>
+</section>
+<!-- REVIEWS -->
+<section>
+<h2>Hear from our guests</h2>
+Google · [4.9] ★ · [__] reviews
+<sc-for list="{{reviews}}" as="r" hint-placeholder-count="3">
+★★★★★
+<p>[Real Google review: what they came in for, how the team made them feel, a staff name.]</p>
+[Guest name] · {{r}}
+</sc-for>
+Live Google reviews only. Hidden until real reviews exist; never invented.
+</section>
+<!-- LEAD MAGNET -->
+<section>
+<p>NOT READY TO BOOK?</p>
+<h2>Get our full price menu on WhatsApp.</h2>
+<p>Every treatment, with prices and founding-member rates. No spam.</p>
+<form>
+<label>WhatsApp number
+<input type="tel" name="phone" placeholder="+91"></label>
+<button type="button">Send me the menu</button>
+</form>
+</section>
+<!-- FAQ + JOURNAL -->
+<section>
+<h2>Before your first visit</h2>
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="4">
+<details>
+<summary>{{q.q}}+</summary>
+<p>{{q.a}}</p>
+</details>
+</sc-for>
+<h2>Journal</h2><a href="Journal.dc.html">All notes</a>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+<a href="Article.dc.html">
+{{n.cat}}<h3>{{n.t}}</h3>
+</a>
+</sc-for>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":8000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0, showOffer: true }; }
+  componentDidMount() { this.t = setInterval(() => this.setState({ i: (this.state.i + 1) % 4 }), 2200); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    return { word: ['look.', 'feel.', 'move.', 'age.'][this.state.i], showOffer: this.state.showOffer, closeOffer: () => this.setState({ showOffer: false }),
+      tech: [
+        { a: 'Dr. Ujala Roy', b: 'BDS · Diploma in Facial Aesthetics' },
+        { a: 'HydraFacial', b: 'Genuine system' },
+        { a: 'BodySure', b: 'Body contouring' },
+        { a: 'KeraLight', b: 'Scalp care' },
+        { a: 'Single-seater HBOT', b: 'After medical assessment' }
+      ],
+      reviews: ['[date]', '[date]', '[date]'], stickyLabel: 'Book a consultation',
+      doors: [
+        { n: '01', tag: 'How I look', name: 'Beauty', photo: 'skin consultation' },
+        { n: '02', tag: 'How I feel', name: 'Recovery', photo: 'recovery suite' },
+        { n: '03', tag: 'How I move', name: 'Movement', photo: 'Pilates studio' },
+        { n: '04', tag: 'How I age', name: 'Longevity', photo: 'quiet room' }
+      ],
+      steps: [
+        { n: '1', t: 'Book in a minute', d: 'Pick what brings you in and a time that suits you. We confirm on WhatsApp.' },
+        { n: '2', t: 'Meet your expert', d: 'A one-to-one conversation, with a skin, scalp or body scan where it helps.' },
+        { n: '3', t: 'Get your plan', d: 'Clear options with prices. You decide where to start, with no pressure.' }
+      ],
+      popular: [
+        { n: '01', cat: 'Recovery', name: 'IV Drips', d: 'A medically supervised infusion. A clinician assesses suitability first.' },
+        { n: '02', cat: 'Body Care', name: 'Body Contouring', d: 'Non-surgical treatments for targeted areas. Not a weight-loss treatment.' },
+        { n: '03', cat: 'Skin & Face', name: 'Fillers', d: 'A clinician adds volume or definition to selected areas of the face.' },
+        { n: '04', cat: 'Recovery', name: 'Cocoon & Plunge', d: 'Far-infrared warmth in the Cocoon pod and cold-water immersion.' },
+        { n: '05', cat: 'Holistic', name: 'Prenatal & Postnatal Care', d: 'Programmes adapted to pregnancy and after birth, with screening first.' },
+        { n: '06', cat: 'Skin & Face', name: 'Microneedling', d: 'Can help improve uneven texture and the appearance of some scars.' },
+        { n: '07', cat: 'Movement', name: 'BodySpace Treadmill', d: 'Walking with infrared heat and gentle vacuum pressure.' },
+        { n: '08', cat: 'Skin & Face', name: 'HydraFacial', d: 'Cleanse, exfoliate, clear pores and hydrate in one session.' }
+      ],
+      founders: [
+        { role: 'FOUNDER', name: 'Dr. Ujala Roy', line: 'BDS, Diploma in Facial Aesthetics. Former Clinic Head at Rejové Clinique, Delhi.' },
+        { role: 'CO-FOUNDER', name: 'Rajeev Roushan', line: 'Engineer and law graduate who runs his own café brand.' },
+        { role: 'CO-FOUNDER', name: 'Rahul Ratn', line: 'Represented Bihar in U19 cricket; brings an athlete’s view of recovery.' }
+      ],
+      faqs: [
+        { q: 'Is the consultation free?', a: '[Free / ₹__, adjusted against your first treatment.] There is no obligation to book.' },
+        { q: 'How long does it take?', a: 'About [20] minutes, including a skin, scalp or body scan where useful.' },
+        { q: 'Are treatments safe for me?', a: 'Clinician-led treatments are offered only after an individual assessment.' },
+        { q: 'Can I come in for more than one thing?', a: 'Yes. Many guests combine skin, recovery and movement in one visit.' }
+      ],
+      notes: [
+        { cat: 'Recovery', t: 'Cold plunge or sauna: what each one is' },
+        { cat: 'First visit', t: 'Your first consultation: what to expect' },
+        { cat: 'Movement', t: 'Pilates or EMS: which one suits you?' }
+      ]
+    };
+  }
+}
+</script>

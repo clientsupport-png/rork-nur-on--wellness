@@ -1,0 +1,38 @@
+name: NURION Supabase read check
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  published-content-read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Read one published content key
+        shell: bash
+        run: |
+          if [[ "$SUPABASE_URL" != https://* || -z "$SUPABASE_PUBLISHABLE_KEY" ]]; then
+            printf '::error::Set the repository secrets SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY.\n'
+            exit 1
+          fi
+          if status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+              --proto '=https' --connect-timeout 10 --max-time 20 --retry 2 --retry-max-time 45 \
+              --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+              "${SUPABASE_URL%/}/rest/v1/cms_published?select=key&limit=1"); then
+            if [[ "$status" == '200' ]]; then
+              printf 'Published content endpoint is readable.\n'
+            else
+              printf '::error::Published content read returned HTTP %s. Check the project, public key, and CMS migrations.\n' "$status"
+              exit 1
+            fi
+          else
+            printf '::error::Could not reach the Supabase content endpoint. Check project availability and the configured URL.\n'
+            exit 1
+          fi

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Book a consultation</title>
+<script src="./support.js"></script>
+<a href="Home.dc.html">nurion</a>
+<a href="Home.dc.html">Close</a>
+<!-- SUMMARY -->
+<aside>
+<p>YOUR CONSULTATION</p>
+<h2>Begin with a conversation.</h2>
+Interest{{interestLabel}}
+When{{whenLabel}}
+LengthAbout [20] minutes
+Cost[Free / ₹__]
+What happens
+1. A one-to-one chat about your goals
+2. A skin, scalp or body scan where it helps
+3. A personal plan with prices, no obligation
+</aside>
+<!-- STEPS -->
+<main>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+Step {{step}} of 3{{stepName}}
+</sc-if>
+<sc-if value="{{s1}}" hint-placeholder-val="{{ true }}">
+<h1>What brings you in?</h1>
+<div role="group" aria-label="Area of interest">
+<sc-for list="{{interests}}" as="i" hint-placeholder-count="5">
+<button type="button" onClick="{{i.pick}}" aria-pressed="{{i.pressed}}">
+{{i.n}}
+{{i.label}}
+{{i.tag}}
+</button>
+</sc-for>
+</sc-if>
+<sc-if value="{{s2}}" hint-placeholder-val="{{ false }}">
+<h1>When suits you?</h1>
+DAY
+<div role="group" aria-label="Day">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<button type="button" onClick="{{d.pick}}" aria-pressed="{{d.pressed}}">{{d.label}}</button>
+</sc-for>
+TIME
+<div role="group" aria-label="Time">
+<sc-for list="{{times}}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}">{{t.label}}</button>
+</sc-for>
+Live slots from the booking system. If it can't show them, use Morning / Afternoon / Evening.
+</sc-if>
+<sc-if value="{{s3}}" hint-placeholder-val="{{ false }}">
+<h1>Your details</h1>
+<label>Name
+<input type="text" name="name" autocomplete="name"></label>
+<label>WhatsApp number
+<input type="tel" name="phone" autocomplete="tel" placeholder="+91"></label>
+<label>Email (optional)
+<input type="email" name="email" autocomplete="email"></label>
+<label><input type="checkbox" checked> Send my confirmation and reminders on WhatsApp</label>
+<p>Some treatments are clinician-led. They are offered only after an individual assessment, and are subject to the required approvals and availability.</p>
+</sc-if>
+<sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+REQUEST SENT
+<h1>You're booked in. See you soon.</h1>
+<p>{{interestLabel}} consultation · {{whenLabel}} · [Address], Dwarka. We'll confirm on WhatsApp within 2 working hours.</p>
+<a href="Book.dc.html">Add to calendar</a>
+<a href="Contact.dc.html">Get directions</a>
+<a href="Contact.dc.html">Chat on WhatsApp</a>
+Hold a founding-member place for early pricing?
+<button type="button">Yes, add me</button>
+<a href="Home.dc.html">Back to home</a>
+</sc-if>
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{back}}">← Back</button>
+</sc-if>
+<sc-if value="{{noBack}}" hint-placeholder-val="{{ true }}"></sc-if>
+<button type="button" onClick="{{next}}">{{nextLabel}}</button>
+</sc-if>
+</main>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { step: 1, interest: 'recovery', day: 'Sat 28 Nov', time: '11:00 am' }; }
+  renderVals() {
+    const st = this.state;
+    const chip = (on) => 'font: inherit; font-size: 15px; font-weight: 600; min-height: 46px; padding: 10px 20px; border-radius: 999px; cursor: pointer; border: 1px solid ' + (on ? '#3B2414; background: #3B2414; color: #F8F5F1' : '#CDBFB2; background: #FFFFFF; color: #3B2414');
+    const ints = [
+      { id: 'beauty', n: '01', label: 'Beauty', tag: 'How I look' },
+      { id: 'recovery', n: '02', label: 'Recovery', tag: 'How I feel' },
+      { id: 'movement', n: '03', label: 'Movement', tag: 'How I move' },
+      { id: 'longevity', n: '04', label: 'Longevity', tag: 'How I age' },
+      { id: 'unsure', n: '05', label: 'Not sure yet', tag: 'Help me choose' }
+    ];
+    const interests = ints.map((i) => {
+      const on = st.interest === i.id;
+      return { ...i, pressed: on ? 'true' : 'false', pick: () => this.setState({ interest: i.id }),
+        style: 'font: inherit; text-align: left; flex: 1 1 180px; min-height: 120px; display: flex; flex-direction: column; gap: 4px; justify-content: flex-end; padding: 20px; border-radius: 90px 90px 18px 18px; cursor: pointer; color: #3B2414; border: ' + (on ? '2px solid #3B2414; background: #F4E1A7' : '1px solid #CDBFB2; background: #F8F5F1') };
+    });
+    const days = ['Wed 25 Nov', 'Thu 26 Nov', 'Fri 27 Nov', 'Sat 28 Nov', 'Sun 29 Nov', 'Mon 30 Nov'].map((d) => ({ label: d, pressed: st.day === d ? 'true' : 'false', pick: () => this.setState({ day: d }), style: chip(st.day === d) }));
+    const times = ['10:00 am', '11:00 am', '12:30 pm', '3:00 pm', '5:00 pm', '6:30 pm'].map((t) => ({ label: t, pressed: st.time === t ? 'true' : 'false', pick: () => this.setState({ time: t }), style: chip(st.time === t) }));
+    const label = (ints.find((i) => i.id === st.interest) || ints[0]).label;
+    const names = { 1: 'Interest', 2: 'Day and time', 3: 'Your details' };
+    return {
+      step: st.step,
+      stepName: names[st.step] || '',
+      barStyle: 'height: 6px; border-radius: 6px; background: #3B2414; width: ' + Math.round(Math.min(st.step, 3) / 3 * 100) + '%',
+      s1: st.step === 1, s2: st.step === 2, s3: st.step === 3, s4: st.step === 4,
+      notDone: st.step < 4, canBack: st.step > 1 && st.step < 4, noBack: st.step === 1,
+      interests, days, times,
+      interestLabel: label,
+      whenLabel: st.day + ', ' + st.time,
+      nextLabel: st.step === 3 ? 'Confirm my consultation' : 'Continue',
+      next: () => this.setState({ step: Math.min(st.step + 1, 4) }),
+      back: () => this.setState({ step: Math.max(st.step - 1, 1) })
+    };
+  }
+}
+</script>

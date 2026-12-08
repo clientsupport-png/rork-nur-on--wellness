@@ -1,0 +1,10 @@
+{
+  "apps": [
+    {
+      "name": "NURÍON",
+      "path": "nurion",
+      "framework": "web"
+    }
+  ],
+  "$schema": "https://rork.com/schema/rork.json"
+}

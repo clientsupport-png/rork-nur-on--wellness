@@ -1,0 +1,86 @@
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
+
+import { Loader } from "@/components/Loader";
+import { WaterScroll } from "@/components/Water";
+import { CONTACT_FORM_HASH } from "@/lib/contactLink";
+import { page } from "@/scroll/page";
+import { goToHash } from "@/scroll/scroller";
+import { Finale } from "@/sections/Finale";
+import { Hour } from "@/sections/Hour";
+import { Philosophy } from "@/sections/Philosophy";
+import { ServiceIntro, ServiceMarquee } from "@/sections/ServiceMarquee";
+import { experience, useExperience } from "@/state/experience";
+
+import { useE3Booking } from "../components/E3BookingContext";
+import { E3Footer } from "../components/E3Footer";
+import { E3Header } from "../components/E3Header";
+import { E3ContactSection } from "../sections/E3ContactSection";
+import { E3Hero } from "../sections/E3Hero";
+import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
+import { E3JournalSection } from "../sections/E3JournalSection";
+import { E3MenuSection } from "../sections/E3MenuSection";
+import { E3PopularServices } from "../sections/E3PopularServices";
+import { E3StoriesSection } from "../sections/E3StoriesSection";
+
+/**
+ * Edition 3's homepage pairs Edition 3's editorial header and dark-brown footer
+ * with the WebGL water scroll and all 12 homepage sections.
+ */
+export function E3Home() {
+  const phase = useExperience((state) => state.phase);
+  const glFailed = useExperience((state) => state.glFailed);
+  const { openBooking } = useE3Booking();
+  const [loaderDone, setLoaderDone] = useState(() => experience.get().phase === "ready");
+  const handleLoaderDone = useCallback(() => setLoaderDone(true), []);
+
+  useLayoutEffect(() => {
+    experience.set({ menuOpen: false, roomOpen: false, night: false, yellow: false });
+  }, []);
+
+  useEffect(() => {
+    if (phase !== "ready") return;
+    page.invalidate();
+    if (window.location.hash.length > 1) {
+      const hash = window.location.hash;
+      goToHash(hash, { immediate: true, focus: hash === CONTACT_FORM_HASH });
+    }
+  }, [phase]);
+
+  useEffect(() => {
+    document.title = "NURÍON — Beauty & Longevity Lounge · Dwarka, New Delhi";
+  }, []);
+
+  useEffect(() => {
+    page.invalidate();
+  }, [glFailed]);
+
+  return (
+    <>
+      <a className="skip-link" href="#main" inert={phase !== "ready"}>
+        Skip to content
+      </a>
+
+      <E3Header onOpenBooking={() => openBooking()} />
+
+      <WaterScroll variant="home" inert={phase !== "ready"}>
+        <main id="main" className="home-main">
+          <E3Hero onOpenBooking={() => openBooking()} />
+          <Philosophy />
+          <ServiceIntro />
+          <ServiceMarquee />
+          <E3PopularServices />
+          <E3MenuSection />
+          <Hour />
+          <E3EnvironmentSection />
+          <E3StoriesSection />
+          <E3JournalSection />
+          <E3ContactSection />
+          <Finale />
+        </main>
+        <E3Footer onOpenBooking={() => openBooking()} />
+      </WaterScroll>
+
+      {loaderDone ? null : <Loader onDone={handleLoaderDone} />}
+    </>
+  );
+}

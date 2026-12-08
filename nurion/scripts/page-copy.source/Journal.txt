@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Journal</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="journal" hint-size="100%,128px"></dc-import>
+<section>
+<p>NOTES ON RENEWAL</p>
+<h1>Journal</h1>
+<p>A closer look at the rituals, research and small moments that shape how we feel.</p>
+<div role="group" aria-label="Topics">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}">{{t.label}}</button>
+</sc-for>
+</section>
+<section>
+<a href="Article.dc.html">
+FEATURED · RECOVERY
+<h2>Cold plunge or sauna: what each one is</h2>
+<p>Heat and cold, in plain words: what happens in each, and how to choose your first session.</p>
+[4] min read
+</a>
+</section>
+<section>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="6">
+<a href="Article.dc.html">
+{{p.cat}} · [{{p.min}}] min read
+<h3>{{p.t}}</h3>
+<p>{{p.d}}</p>
+</a>
+</sc-for>
+</section>
+<section>
+<h2>New notes on WhatsApp</h2>
+<p>One short note a month, plus founding-member news.</p>
+<form>
+<label>WhatsApp number
+<input type="tel" name="phone"></label>
+<button type="button">Subscribe</button>
+</form>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 'All' }; }
+  renderVals() {
+    const all = [
+      { cat: 'First visit', min: 3, t: 'Your first consultation: what to expect', d: 'What we ask, what we check and how your plan is made.' },
+      { cat: 'Recovery', min: 5, t: 'Far-infrared sauna: 5 things to know', d: 'A gentle guide before your first session.' },
+      { cat: 'Movement', min: 4, t: 'Pilates or EMS: which one suits you?', d: 'Two ways to train, compared simply.' },
+      { cat: 'Skin', min: 6, t: 'A 90-day skin and hair timeline for brides', d: 'What to start when, from 90 days to the week before.' },
+      { cat: 'Skin', min: 4, t: 'What the facial analyser actually shows', d: 'Texture, pores and tone, made visible.' },
+      { cat: 'Longevity', min: 5, t: 'Small habits that make care easier to keep', d: 'Routines that fit a busy week.' }
+    ];
+    const names = ['All', 'First visit', 'Skin', 'Recovery', 'Movement', 'Longevity'];
+    const topics = names.map((n) => {
+      const on = this.state.t === n;
+      return { label: n, pressed: on ? 'true' : 'false', pick: () => this.setState({ t: n }),
+        style: 'font: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 10px 20px; border-radius: 999px; cursor: pointer; border: 1px solid ' + (on ? '#3B2414; background: #3B2414; color: #F8F5F1' : '#CDBFB2; background: #FFFFFF; color: #3B2414') };
+    });
+    const posts = this.state.t === 'All' ? all : all.filter((p) => p.cat === this.state.t);
+    return { stickyLabel: 'Book a consultation', topics, posts };
+  }
+}
+</script>

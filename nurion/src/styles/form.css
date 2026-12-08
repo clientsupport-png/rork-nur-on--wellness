@@ -1,0 +1,417 @@
+/*
+  The consultation request: its fields, and the four doors that ask its first question.
+  Text follows `--body-ink`; brand-colored controls and their inverse states follow `--fg` / `--bg`.
+*/
+
+/* ---------- Fields ---------- */
+
+.cf__form {
+  display: grid;
+  gap: clamp(1.5rem, 3.4vh, 2rem);
+}
+
+.cf[data-sent="true"] .cf__form {
+  display: none;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field__label {
+  display: block;
+}
+
+.field__label, .interest__legend, .cf__interest-label {
+  color: var(--body-ink);
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0.5rem 0 0.75rem;
+  border: 0;
+  border-bottom: 1px solid var(--fg-2);
+  border-bottom-color: color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 0;
+  background: transparent;
+  /* A second hairline, drawn in when the field is in use or needs attention. */
+  box-shadow: 0 1px 0 0 transparent;
+  color: var(--body-ink);
+  caret-color: var(--body-ink);
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+  /* A field brought into view by focus keeps its label clear of the bar above and its message of the foot. */
+  scroll-margin: 7.5rem 0 4rem;
+  transition:
+    border-color 0.2s linear,
+    box-shadow 0.2s linear;
+}
+
+textarea.field__input {
+  min-height: 6.25rem;
+  resize: vertical;
+}
+
+@supports (field-sizing: content) {
+  textarea.field__input {
+    field-sizing: content;
+    resize: none;
+  }
+}
+
+/* Focus: the line under the field doubles and takes full ink. */
+.field__input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--fg);
+  box-shadow: 0 1px 0 0 var(--fg);
+}
+
+.field[data-invalid="true"] .field__input {
+  border-bottom-color: var(--fg);
+  box-shadow: 0 1px 0 0 var(--fg);
+}
+
+.field[data-invalid="true"] .field__input:focus-visible {
+  box-shadow: 0 2px 0 0 var(--fg);
+}
+
+/* Browsers paint autofilled fields in their own colours; hold that change off for good. */
+.field__input:-webkit-autofill,
+.field__input:-webkit-autofill:hover,
+.field__input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--body-ink);
+  transition:
+    background-color 600000s linear 0s,
+    color 600000s linear 0s,
+    border-color 0.2s linear,
+    box-shadow 0.2s linear;
+}
+
+.field__error {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.cf__time > legend {
+  margin-bottom: 0.875rem;
+}
+
+.cf__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cf__hint {
+  margin-top: 0.875rem;
+  color: var(--body-ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.cf__submit {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.cf__submit .btn {
+  min-width: min(100%, 19rem);
+}
+
+.cf__status {
+  scroll-margin-block: 6rem 1.75rem;
+}
+
+.cf__status:empty {
+  display: none;
+}
+
+.cf__status p {
+  max-width: 30rem;
+  padding: 0.125rem 0 0.125rem 1rem;
+  border-left: 1px solid var(--fg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.cf__notice {
+  max-width: 34rem;
+  color: var(--body-ink);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* The confirmation takes the form's place. */
+.cf__sent[hidden] {
+  display: none;
+}
+
+.cf__sent-inner {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+}
+
+.cf__sent-title {
+  max-width: 20ch;
+}
+
+/* The chosen door, where the doors themselves stand elsewhere on the page. */
+.cf__interest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cf__interest-label {
+  grid-column: 1 / -1;
+}
+
+.cf__interest-value {
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+}
+
+.cf__change {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-bottom: -0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .field__input:hover {
+    border-bottom-color: var(--fg);
+  }
+}
+
+/* Native category and service pickers take one row when the form is wide enough. */
+.cf__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.cf__topics > .field {
+  flex: 1 1 13rem;
+  min-width: 0;
+  align-content: start;
+}
+
+.cf__select { position: relative; }
+.cf__select .field__input {
+  min-height: 2.75rem;
+  padding: 0.25rem 1.75rem 0.25rem 0;
+  font-size: 1rem;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.cf__select > svg {
+  position: absolute;
+  inset: 50% 0.25rem auto auto;
+  transform: translateY(-50%);
+  color: var(--fg);
+  pointer-events: none;
+}
+
+/* The page consultation is compact; the shared drawer keeps its own rhythm. */
+.contact__form .cf__form { gap: 0.75rem 1rem; }
+.contact__form .field { gap: 0.05rem; }
+.contact__form .field__input { min-height: 2.75rem; padding-block: 0.25rem; font-size: 1rem; }
+.contact__form textarea.field__input { min-height: 3.4rem; }
+.contact__form .cf__time > legend { margin-bottom: 0.4rem; }
+.contact__form .cf__hint { margin-top: 0.4rem; }
+.contact__form .cf__submit { gap: 0.65rem; margin-top: 0; }
+.contact__form .cf__chips { gap: 0.375rem; }
+.contact__form .chip__face { padding-inline: 0.75rem; font-size: 0.875rem; }
+
+@media (max-width: 36rem) {
+  :is(.contact__form, .pg-question) .cf__topics { display: grid; grid-template-columns: minmax(0, 1fr); }
+  :is(.contact__form, .pg-question) .cf__submit .btn { width: 100%; }
+}
+
+@media (min-width: 900px) {
+  .contact__form .cf__form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact__form .cf__form > * { grid-column: 1 / -1; }
+  .contact__form .field:has(> input:is([autocomplete="tel"], [autocomplete="email"])) { grid-column: auto; }
+}
+
+/* ---------- Chips ---------- */
+
+/* Holds the hidden radio in place, so focusing it never scrolls the page. */
+.chip {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.chip__face {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--fg-2);
+  border-color: color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  -webkit-user-select: none;
+  user-select: none;
+  transition:
+    background-color 0.2s linear,
+    color 0.2s linear,
+    border-color 0.2s linear,
+    transform 0.16s var(--ease-out);
+}
+
+.chip__input:checked + .chip__face {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.chip__input:focus-visible + .chip__face {
+  outline: 1.5px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.chip:active .chip__face {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover .chip__face {
+    border-color: var(--fg);
+  }
+}
+
+/* ---------- The four doors, as the form's first question ---------- */
+
+.interest__legend {
+  margin-bottom: 1rem;
+}
+
+.interest__row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  column-gap: clamp(0.625rem, 1.6vw, 1.25rem);
+}
+
+.interest__door {
+  position: relative;
+  display: grid;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+/* An arch in outline. Choosing it lets the water in. */
+.interest__arch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--fg-2);
+  border-color: color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 999rem 999rem 0 0;
+  transition: border-color 0.3s linear;
+}
+
+.interest__arch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  transform: translate3d(0, 101%, 0);
+  transition: transform 0.8s var(--ease-expo);
+}
+
+.interest__index {
+  position: relative;
+  color: var(--fg-2);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  /* Tracking adds a space after the last figure; this takes it back so the number is centred. */
+  margin-right: -0.2em;
+  transition: color 0.3s linear;
+}
+
+.interest__name {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.1;
+  transition: color 0.3s linear;
+}
+
+.interest__input:checked + .interest__arch {
+  border-color: var(--fg);
+}
+
+.interest__input:checked + .interest__arch::before {
+  transform: none;
+}
+
+.interest__input:checked + .interest__arch .interest__index {
+  color: var(--bg);
+}
+
+.interest__input:focus-visible + .interest__arch {
+  outline: 1.5px solid var(--fg);
+  outline-offset: 4px;
+}
+
+/* Once a door is chosen the others stand back. */
+.interest__row:has(.interest__input:checked) .interest__input:not(:checked) ~ .interest__name {
+  color: var(--fg-2);
+}
+
+.interest__unsure {
+  margin-top: 1.25rem;
+}
+
+.interest--small .interest__arch {
+  aspect-ratio: 1 / 1.15;
+}
+
+.interest--small .interest__name {
+  font-size: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interest__door:hover .interest__arch {
+    border-color: var(--fg);
+  }
+
+  /* The water shows at the foot of the door. */
+  .interest__door:hover .interest__input:not(:checked) + .interest__arch::before {
+    transform: translate3d(0, calc(100% - 5px), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip__face,
+  .interest__arch::before {
+    transition: none;
+  }
+}

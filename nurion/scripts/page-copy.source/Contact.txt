@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>NURION – Contact</title>
+<script src="./support.js"></script>
+<dc-import name="Header" active="contact" hint-size="100%,128px"></dc-import>
+<section>
+<p>CONTACT</p>
+<h1>Begin with a conversation.</h1>
+<p>Book online, message us, or call. Whichever suits you, we reply within [2] working hours.</p>
+</section>
+<section>
+<a href="Book.dc.html">
+FASTEST
+Book a consultation
+Pick a time in under a minute.
+Book now →
+</a>
+<a href="Contact.dc.html">
+WHATSAPP
+[+91 _____ _____]
+Questions, prices, rescheduling.
+Open chat →
+</a>
+<a href="Contact.dc.html">
+CALL
+[+91 _____ _____]
+[Days] · [Hours]
+Call us →
+</a>
+</section>
+<section>
+MAP · GOOGLE MAPS EMBED
+<h2>Visit the lounge</h2>
+ADDRESS[Building, street], Dwarka, New Delhi [PIN]
+HOURS[Mon–Sat · 10 am – 8 pm] · [Sun · by appointment]
+GETTING HERE[Nearest metro station] · [Parking details]
+<a href="Contact.dc.html">Get directions</a>
+</section>
+<section>
+<h2>Common questions</h2>
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="5">
+<details>
+<summary>{{q.q}}+</summary>
+<p>{{q.a}}</p>
+</details>
+</sc-for>
+<form>
+<h2>A general question?</h2>
+<p>For bookings, use <a href="Book.dc.html">Book a consultation</a>. This form is for everything else.</p>
+<label>Name
+<input type="text" name="name"></label>
+<label>WhatsApp number
+<input type="tel" name="phone"></label>
+<label>Your question
+<textarea name="message" rows="4"></textarea></label>
+<button type="button">Send</button>
+</form>
+</section>
+[Free] first consultation · [20] min · skin &amp; scalp scan · no obligation
+<a href="Contact.dc.html">WhatsApp</a>
+<a href="Book.dc.html">{{stickyLabel}}</a>
+<dc-import name="Footer" hint-size="100%,560px"></dc-import>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { stickyLabel: 'Book a consultation',
+      faqs: [
+        { q: 'Is the consultation free?', a: '[Free / ₹__, adjusted against your first treatment.]' },
+        { q: 'How do I reschedule?', a: 'Use the link in your WhatsApp confirmation, or message us.' },
+        { q: 'Do I need a consultation before a treatment?', a: 'For clinician-led treatments, yes. For others we still recommend a short chat first.' },
+        { q: 'How do I pay?', a: 'UPI or card, online or at the lounge. [Deposit policy to confirm.]' },
+        { q: 'Is there parking?', a: '[Parking details to confirm.]' }
+      ]
+    };
+  }
+}
+</script>
