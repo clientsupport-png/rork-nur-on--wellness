@@ -1,9 +1,7 @@
 import "@fontsource/poppins/300.css";
-import "@fontsource/poppins/300-italic.css";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
 import "@fontsource/dm-serif-display/400-italic.css";
-import "@fontsource/dm-serif-display/400.css";
 import "lenis/dist/lenis.css";
 
 import "./index.css";
@@ -20,6 +18,8 @@ import "./styles/about.css";
 import "./styles/navigation.css";
 import "./styles/water-scroll.css";
 import "./edition3/edition3.css";
+// Last on purpose: the one type scale for the public site.
+import "./edition3/styles/typography.css";
 
 import { createRoot } from "react-dom/client";
 

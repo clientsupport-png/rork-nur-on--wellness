@@ -249,7 +249,7 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
       className={`e3-hero e3-hero--showcase is-opaque${dragging ? " is-dragging" : ""}`}
       data-ready={ready}
       aria-roledescription="carousel"
-      aria-label="NURION signature experiences"
+      aria-label="Nurion signature experiences"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onPointerDown={handlePointerDown}

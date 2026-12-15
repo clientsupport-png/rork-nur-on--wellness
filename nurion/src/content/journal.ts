@@ -21,7 +21,7 @@ interface JournalPost {
 const paragraphs = (...texts: string[]): JournalBlock[] => texts.map((text) => ({ kind: "p", text }));
 
 export const journalPage = {
-  title: "The NURION Journal",
+  title: "The Nurion Journal",
   breadcrumb: "Blogs",
   draft: "Draft for clinician review.",
   editorial: "AI-assisted editorial. For general information, not personal medical advice.",

@@ -26,7 +26,7 @@ const GUEST_STORIES: readonly GuestStoryItem[] = [
   {
     id: "story-onsen-cocoon",
     poster: "/images/hero-slide-cocoon.jpg",
-    posterAlt: "Warm glowing Onsen Cocoon recovery suite at NURION",
+    posterAlt: "Warm glowing Onsen Cocoon recovery suite at Nurion",
     posterPosition: "62% 48%",
     quote: "Guest quote to come: one or two short lines, in their own words.",
     guestName: "Guest name",
@@ -37,7 +37,7 @@ const GUEST_STORIES: readonly GuestStoryItem[] = [
   {
     id: "story-hada-facial",
     poster: "/images/nurion-menu-skin.jpg",
-    posterAlt: "Clinical glowing Mul-gwang facial ritual at NURION",
+    posterAlt: "Clinical glowing Mul-gwang facial ritual at Nurion",
     posterPosition: "48% 42%",
     quote: "Guest quote to come: one or two short lines, in their own words.",
     guestName: "Guest name",
@@ -48,7 +48,7 @@ const GUEST_STORIES: readonly GuestStoryItem[] = [
   {
     id: "story-private-reformer",
     poster: "/images/hero-slide-pilates.jpg",
-    posterAlt: "Quiet private Reformer Pilates studio at NURION",
+    posterAlt: "Quiet private Reformer Pilates studio at Nurion",
     posterPosition: "42% 46%",
     quote: "Guest quote to come: one or two short lines, in their own words.",
     guestName: "Guest name",
@@ -59,7 +59,7 @@ const GUEST_STORIES: readonly GuestStoryItem[] = [
   {
     id: "story-shirodhara",
     poster: "/images/nurion-menu-rest.jpg",
-    posterAlt: "Warm herbal oil Shirodhara restoration ritual at NURION",
+    posterAlt: "Warm herbal oil Shirodhara restoration ritual at Nurion",
     posterPosition: "52% 44%",
     quote: "Guest quote to come: one or two short lines, in their own words.",
     guestName: "Guest name",
@@ -77,7 +77,7 @@ function formatSeconds(sec: number): string {
 
 /**
  * Edition 3 "GUEST STORIES" 4-card vertical film testimonial showcase placed
- * between The NURION Hour and Inside NURION. Supports real video clips when
+ * between The Nurion Hour and Inside Nurion. Supports real video clips when
  * added and provides live interactive preview playback + mute toggles today.
  */
 export function E3GuestStoriesSection() {

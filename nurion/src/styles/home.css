@@ -116,7 +116,7 @@
 
 .service-marquee__track {
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -363,7 +363,7 @@
   align-items: center;
   gap: 0.3rem;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
 }
 .door__panel-body { display: none; }
@@ -452,7 +452,7 @@
 
 .service-panel__short-title {
   color: var(--fg);
-  font: 600 clamp(0.9375rem, 1.15vw, 1.0625rem) / 1.16 var(--font-sans);
+  font: 500 clamp(0.9375rem, 1.15vw, 1.0625rem) / 1.16 var(--font-sans);
 }
 
 .service-panel__arch {
@@ -483,7 +483,7 @@
 .service-panel__name {
   color: var(--fg);
   font-size: clamp(1.0625rem, 1.55vw, 1.45rem);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.08;
   text-wrap: balance;
 }
@@ -718,7 +718,7 @@
   padding: 0.35rem 0.12rem 0.6rem;
   line-height: 1.16;
 }
-.stories__strip h3 { font-size: clamp(0.875rem, 1vw, 1rem); font-weight: 600; }
+.stories__strip h3 { font-size: clamp(0.875rem, 1vw, 1rem); font-weight: 500; }
 .stories__strip p { font-size: 0.75rem; }
 .stories__media {
   position: relative;

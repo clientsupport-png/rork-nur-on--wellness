@@ -383,7 +383,7 @@ html.no-webgl .fallback-only {
 /* A compact headline scale in the same face as the body. */
 .title {
   font-family: var(--font-sans);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.12;
   letter-spacing: -0.025em;
   color: var(--fg);

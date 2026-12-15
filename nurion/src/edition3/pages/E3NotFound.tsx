@@ -19,7 +19,7 @@ function E3NotFoundContent() {
           <ArrowRight size={15} />
         </Link>
         <Link to="/services" className="e3-btn e3-btn--outline e3-btn--lg">
-          <span>{notFound.secondaryCta || "Explore Services"}</span>
+          <span>{notFound.secondaryCta || "Explore services"}</span>
         </Link>
       </div>
     </E3PageHeader>
@@ -28,7 +28,7 @@ function E3NotFoundContent() {
 
 export function E3NotFound() {
   return (
-    <E3Layout title="Page Not Found — NURÍON">
+    <E3Layout title="Page Not Found — Nurion">
       <E3NotFoundContent />
     </E3Layout>
   );

@@ -136,7 +136,7 @@ export function Loader({ onDone }: { onDone: () => void }) {
   }, [onDone]);
 
   return (
-    <div ref={rootRef} className="opening" aria-label="NURION introduction">
+    <div ref={rootRef} className="opening" aria-label="Nurion introduction">
       <div className="opening__paper" aria-hidden="true" />
       <svg className="opening__drawing" fill="currentColor" aria-hidden="true" focusable="false">
         <defs>

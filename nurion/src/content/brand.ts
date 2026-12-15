@@ -1,20 +1,20 @@
 /**
- * NURION brand content.
+ * Nurion brand content.
  *
  * Every line here comes from the client brief or the brand deck, word for word. Nothing is invented:
  * where neither gives copy, the field is left out and the interface does not render it. Details the
  * lounge has not confirmed are listed in `pending` and shown with a dagger.
  *
- * The name is spelt as the brand deck spells it and as the logo draws it: NURION, without an accent.
+ * The name is spelt as the brand deck spells it and as the logo draws it: Nurion, without an accent.
  */
 
 export const brand = {
-  name: "NURION",
+  name: "Nurion",
   descriptor: "Beauty & Longevity Lounge",
   location: "Dwarka, New Delhi",
   tagline: "The Beauty of Feeling Well.",
   positioning: "A more considered way to look after yourself.",
-  campaign: "Come Back to Yourself.",
+  campaign: "Come back to yourself.",
   essence: "Considered Care.",
   values: ["Individuality", "Integrity", "Expertise", "Respect", "Continuity", "Thoughtfulness"],
 } as const;
@@ -23,7 +23,7 @@ const phoneNumber = "+918920869034";
 const instagramUrl = "https://www.instagram.com/nurionlife?hvrq=MWsxZG1zdzI0cXFxbQ%3D%3D&utm_source=qr";
 
 export const loungeDetails = {
-  address: "NO.58, SECOND FLOOR\nSECTOR-12-B, DWARKA, NEW DELHI",
+  address: "No. 58, Second Floor\nSector 12-B, Dwarka, New Delhi",
   phoneDisplay: "+91 89208 69034",
   phoneHref: `tel:${phoneNumber}`,
   whatsAppHref: `https://wa.me/${phoneNumber.slice(1)}`,
@@ -37,7 +37,7 @@ export const loungeDetails = {
 
 export const navigation = [
   { label: "Explore", href: "#explore" },
-  { label: "Our Philosophy", href: "#philosophy" },
+  { label: "Our philosophy", href: "#philosophy" },
   { label: "Experiences", href: "#experiences" },
   { label: "Contact", href: "#contact" },
 ] as const;
@@ -54,7 +54,7 @@ export const hero = {
     "Redefining Modern Wellness.",
   ],
   primaryCta: "Explore the Experience",
-  secondaryCta: "Book a Consultation",
+  secondaryCta: "Book a consultation",
 } as const;
 
 /** The symbol: Saisei, written with the characters for "again" and "life". */
@@ -69,7 +69,7 @@ export const symbol = {
 } as const;
 
 export const philosophy = {
-  label: "Our Philosophy",
+  label: "Our philosophy",
   title: ["Beauty and wellbeing", "belong together."],
   manifesto: [
     "We spend our lives doing, achieving, caring. Looking after ourselves becomes one more thing on the list.",
@@ -108,7 +108,7 @@ export interface Door {
   note?: string;
 }
 
-/** The three doors into NURION. */
+/** The three doors into Nurion. */
 export const doors: readonly Door[] = [
   {
     id: "move",
@@ -160,12 +160,12 @@ export const doors: readonly Door[] = [
 
 export const doorsIntro = {
   label: "Explore",
-  title: ["Three doors", "into NURION."],
+  title: ["Three doors", "into Nurion."],
 } as const;
 
-/** The NURION Hour. */
+/** The Nurion Hour. */
 export const hour = {
-  label: "The NURION Hour",
+  label: "The Nurion Hour",
   title: ["An hour that", "belongs to you."],
   stages: [
     { id: "arrive", index: "01", name: "Arrive", line: "Leave the outside world behind." },
@@ -178,7 +178,7 @@ export const hour = {
 export const care = {
   label: "Considered Care",
   title: ["Care that", "understands you."],
-  lead: "NURION makes premium self-care easier to choose, easier to experience and easier to keep.",
+  lead: "Nurion makes premium self-care easier to choose, easier to experience and easier to keep.",
   steps: [
     { index: "01", name: "Understand", line: "Goals and suitability." },
     { index: "02", name: "Guide", line: "Options, price and risks." },
@@ -240,8 +240,8 @@ export const conversation = {
 } as const;
 
 export const finale = {
-  title: ["Come Back", "to Yourself."],
-  cta: "Begin Your NURION Experience",
+  title: ["Come back", "to yourself."],
+  cta: "Begin Your Nurion Experience",
   closing: [
     "Renewal is the philosophy.",
     "Considered care is the difference.",

@@ -17,7 +17,7 @@ const ROWS: readonly { id: "top" | "bottom"; images: readonly ImageId[] }[] = [
 ];
 
 /**
- * Inside NURION: two rows of the lounge photographs drifting slowly in opposite directions
+ * Inside Nurion: two rows of the lounge photographs drifting slowly in opposite directions
  * (top row left, bottom row right), one loop a minute. Each row holds its photographs twice so the
  * loop has no seam. The drift rests on hover, when paused, and while the section is off screen.
  */
@@ -101,7 +101,7 @@ export function E3EnvironmentSection() {
         ) : null}
       </div>
       <div className="wrap section-book">
-        <Button variant="outline" href="/lounge">{exploreCta || "Explore The Lounge"}</Button>
+        <Button variant="outline" href="/lounge">{exploreCta || "Explore the lounge"}</Button>
       </div>
     </section>
   );

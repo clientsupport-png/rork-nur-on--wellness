@@ -32,7 +32,7 @@ const TECH_SLIDES: readonly TechSlide[] = [
     whatItIs: "One pod, three kinds of warmth: far-infrared heat, PEMF and red light.",
     feelsLike: "You lie back. The pod does the rest.",
     image: "/images/hero-slide-cocoon.jpg",
-    imageAlt: "Guest resting inside the glowing Onsen Cocoon pod at NURION",
+    imageAlt: "Guest resting inside the glowing Onsen Cocoon pod at Nurion",
     imagePosition: "52% 48%",
   },
   {
@@ -52,7 +52,7 @@ const TECH_SLIDES: readonly TechSlide[] = [
     whatItIs: "Radiofrequency, vacuum, rollers, infrared and cavitation in one system.",
     feelsLike: "Feels like: warmth and a firm, rolling massage.",
     image: "/images/hero-slide-bodysure.jpg",
-    imageAlt: "Non-surgical BodySure Sculpt body treatment suite at NURION",
+    imageAlt: "Non-surgical BodySure Sculpt body treatment suite at Nurion",
     imagePosition: "50% 44%",
   },
   {
@@ -72,7 +72,7 @@ const TECH_SLIDES: readonly TechSlide[] = [
     whatItIs: "A pico laser, used by our doctor.",
     feelsLike: "Feels like: quick snaps of warmth.",
     image: "/images/nurion-menu-skin.jpg",
-    imageAlt: "Doctor-led precision laser and luminous skin treatment at NURION",
+    imageAlt: "Doctor-led precision laser and luminous skin treatment at Nurion",
     imagePosition: "50% 38%",
   },
 ];
@@ -235,7 +235,7 @@ export function E3TechnologySection() {
         className={`e3-tech__stage${expanding ? " is-expanding" : ""}`}
         role="region"
         aria-roledescription="carousel"
-        aria-label="NURION wellness and clinical technology"
+        aria-label="Nurion wellness and clinical technology"
         tabIndex={0}
         onKeyDown={handleKeyDown}
       >

@@ -95,17 +95,17 @@ export const defaults = {
     title: ['Beauty &', 'Longevity'] as const,
     filmCopy: [
       'Redefining Modern Wellness.',
-      'NURÍON Beauty & Longevity Lounge · Dwarka, New Delhi',
+      'Nurion Beauty & Longevity Lounge · Dwarka, New Delhi',
     ] as const,
-    primaryCta: 'Explore Services',
-    secondaryCta: 'Book a Consultation',
+    primaryCta: 'Explore services',
+    secondaryCta: 'Book a consultation',
     descriptor: b.brand.descriptor,
     positioning: b.brand.positioning,
     location: b.brand.location,
     scroll: 'Scroll',
     exploreHref: '#explore',
     videoUrl: '',
-    poster: rawPhoto('NURÍON Beauty & Longevity Lounge opening scene', '50% 50%', false),
+    poster: rawPhoto('Nurion Beauty & Longevity Lounge opening scene', '50% 50%', false),
   },
   meaning: b.symbol,
   philosophy: b.philosophy,
@@ -113,7 +113,7 @@ export const defaults = {
     ...h.renewal,
     label: 'Beauty & Longevity',
     copy: [
-      'Step into NURÍON, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age.',
+      'Step into Nurion, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age.',
       'We spend our lives doing, achieving, caring. Looking after ourselves becomes one more thing on the list. We believe it should feel different — natural, considered, like you.',
       'From advanced aesthetics and hair care to body sculpting, Pilates, recovery and Ayurveda, every element is thoughtfully guided under one roof in Dwarka, New Delhi.',
     ].join('\n\n'),
@@ -124,7 +124,7 @@ export const defaults = {
   },
   about: {
     title: 'About Us',
-    copy: 'NURION is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without having to visit several different places. You might come in to ask about a skin concern, find a way to move that fits your routine, or simply make time to rest. A visit can start with a conversation about what matters to you and what you’ve already tried. From there, our team can talk you through the options, explain what each one involves and help you decide where to start.',
+    copy: 'Nurion is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without having to visit several different places. You might come in to ask about a skin concern, find a way to move that fits your routine, or simply make time to rest. A visit can start with a conversation about what matters to you and what you’ve already tried. From there, our team can talk you through the options, explain what each one involves and help you decide where to start.',
     image: photo(i.aboutImage),
   },
   founder: {
@@ -150,7 +150,7 @@ export const defaults = {
   menu: { divisions: divisions.map(d => ({ ...d, services: d.services.map(s => ({ ...serviceTemplate, ...s })) })), notes: menuNotes, label: 'Experiences', title: ['The menu', 'in six divisions.'] as const },
   'service-panels': {
     title: 'Experiences',
-    cta: 'Explore Services',
+    cta: 'Explore services',
     exploreAllCta: 'Explore Full Service Menu',
     panels: {
       A: {
@@ -193,17 +193,17 @@ export const defaults = {
   },
   hour: {
     ...b.hour,
-    label: 'The NURÍON Hour',
+    label: 'The Nurion Hour',
     title: ['An hour that', 'belongs to you.'] as const,
     videoUrl: '',
-    poster: rawPhoto('The NURÍON Hour lounge film', '50% 50%', false),
+    poster: rawPhoto('The Nurion Hour lounge film', '50% 50%', false),
     images: photos(i.hourImages),
   },
   care: { care: b.care, values: b.values },
   people: { ...b.people, notice: b.pending.team, voiceLabel: 'Tone of voice', images: photos(i.peopleImages) },
   environment: {
     ...b.environment,
-    label: 'Inside NURÍON',
+    label: 'Inside Nurion',
     exploreCta: 'Explore the Lounge',
     images: photos(i.environmentImages),
   },
@@ -214,10 +214,10 @@ export const defaults = {
   },
   journal: {
     ...b.journal,
-    label: 'The NURÍON Journal',
-    eyebrow: 'The NURÍON Journal',
+    label: 'The Nurion Journal',
+    eyebrow: 'The Nurion Journal',
     lead: 'Plain-spoken guides on skin, movement, recovery and what to ask before your first visit.',
-    cta: 'Read The NURÍON Journal',
+    cta: 'Read The Nurion Journal',
     notice: b.pending.journal,
     images: photos({ water: e3JournalHeroImage }),
   },
@@ -226,20 +226,20 @@ export const defaults = {
     eyebrow: 'Begin with a Conversation',
     title: ['Begin with a', 'conversation.'] as const,
     line: 'Pick your interest and preferred time in under a minute.',
-    cta: 'Book a Consultation',
+    cta: 'Book a consultation',
     image: photo(i.contactImage),
   },
   finale: {
     ...b.finale,
-    title: ['Come Back', 'to Yourself.'] as const,
-    cta: 'Book a Consultation',
+    title: ['Come back', 'to yourself.'] as const,
+    cta: 'Book a consultation',
   },
   'not-found': {
     eyebrow: '404',
     title: 'Page Not Found',
     emphasis: '',
     button: 'Back to Home',
-    secondaryCta: 'Explore Services',
+    secondaryCta: 'Explore services',
   },
   navigation: {
     links: b.navigation.map(link => ({ ...link })),
@@ -247,19 +247,19 @@ export const defaults = {
       { label: 'About Us', href: '/about' },
       { label: 'Services', href: '/services' },
       { label: 'The Lounge', href: '/lounge' },
-      { label: 'The NURÍON Journal', href: '/blogs' },
+      { label: 'The Nurion Journal', href: '/blogs' },
       { label: 'Contact', href: '/contact' },
     ],
-    bookLabel: 'Book a Consultation',
+    bookLabel: 'Book a consultation',
     enquireLabel: 'Enquire',
-    appointmentLabel: 'Book Appointment',
+    appointmentLabel: 'Book appointment',
   },
   footer: {
     tagline: b.brand.tagline,
     blurb: 'A calm space in Dwarka, New Delhi where beauty, movement, recovery and longevity come together.',
     location: b.brand.location,
     navigateLabel: 'Navigate',
-    linksHeading: 'Quick Links',
+    linksHeading: 'Quick links',
     loungeHeading: 'The Lounge',
     visitLabel: 'Visit',
     contactLabel: 'Contact',
@@ -280,17 +280,17 @@ export const defaults = {
   },
   notices: { imageryNotice: b.imageryNotice, pending: b.pending.footnote },
   seo: {
-    title: 'NURÍON — Beauty & Longevity Lounge · Dwarka, New Delhi',
-    description: 'Step into NURÍON, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age.',
-    socialTitle: 'NURÍON — The Beauty of Feeling Well.',
-    socialDescription: 'Step into NURÍON, a space where beauty, wellness and longevity come together in Dwarka, New Delhi.',
+    title: 'Nurion — Beauty & Longevity Lounge · Dwarka, New Delhi',
+    description: 'Step into Nurion, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age.',
+    socialTitle: 'Nurion — The Beauty of Feeling Well.',
+    socialDescription: 'Step into Nurion, a space where beauty, wellness and longevity come together in Dwarka, New Delhi.',
     socialImage: '',
     canonical: '',
   },
 
   // Inner pages (full editorial + image control across all Edition 3 subpages)
   'about-page': {
-    heroLabel: 'About NURÍON',
+    heroLabel: 'About Nurion',
     heroTitle: philosophyPage.title,
     heroLead: philosophyPage.lead,
     heroImage: photo(i.aboutImage),
@@ -301,7 +301,7 @@ export const defaults = {
     ethosLabel: 'Philosophy',
     ethosHeading: 'The Ethos',
     ethosCopy:
-      'We spend our lives doing, achieving, caring. Looking after ourselves becomes one more thing on the list. At NURÍON, aesthetic care, movement, recovery and Ayurveda live together under one roof — so a visit feels like coming back to yourself.',
+      'We spend our lives doing, achieving, caring. Looking after ourselves becomes one more thing on the list. At Nurion, aesthetic care, movement, recovery and Ayurveda live together under one roof — so a visit feels like coming back to yourself.',
     beliefsTitle: philosophyPage.beliefs.title,
     beliefs: philosophyPage.beliefs.items.map(item => ({ mark: item.mark, title: item.title, detail: item.detail ?? '' })),
     careTitle: philosophyPage.care.title,
@@ -321,7 +321,7 @@ export const defaults = {
     closeEyebrow: 'Begin Your Visit',
     closeTitle: philosophyPage.close.title,
     closeCta: philosophyPage.close.book,
-    closeSecondaryCta: 'Explore Services',
+    closeSecondaryCta: 'Explore services',
   },
 
   'services-page': {
@@ -334,7 +334,7 @@ export const defaults = {
     bannerTitle: 'Not sure where to begin?',
     bannerBody:
       'Start with a short consultation. Our team listens to what matters to you, assesses suitability and walks you through what each experience involves.',
-    bannerCta: 'Book a Consultation',
+    bannerCta: 'Book a consultation',
     categories: defaultServiceCategories,
   },
 
@@ -347,7 +347,7 @@ export const defaults = {
     groups: defaultConcernGroups,
     footerEyebrow: 'Not sure where to start?',
     footerTitle: 'Begin with a conversation.',
-    footerCta: 'Book a Consultation',
+    footerCta: 'Book a consultation',
   },
 
   'lounge-page': {
@@ -365,7 +365,7 @@ export const defaults = {
     steps: loungePage.hour.steps.map(step => ({ mark: step.mark, title: step.title, detail: step.detail ?? '' })),
     filmLocation: 'Dwarka · New Delhi',
     galleryEyebrow: 'Spaces & Atmosphere',
-    galleryTitle: 'Inside NURÍON',
+    galleryTitle: 'Inside Nurion',
     gallery: [
       { key: 'arrival', title: 'Arrival', image: photo(i.environmentImages.arrival) },
       { key: 'treatment', title: 'Treatment Suite', image: photo(i.environmentImages.treatment) },
@@ -378,8 +378,8 @@ export const defaults = {
     visitTitle: loungePage.plan.title,
     bringTerm: loungePage.plan.bring.term,
     bringValue: loungePage.plan.bring.value ?? 'Nothing. Robes and towels provided.',
-    visitPrimaryCta: 'Book a Consultation',
-    visitSecondaryCta: 'Explore Services',
+    visitPrimaryCta: 'Book a consultation',
+    visitSecondaryCta: 'Explore services',
   },
 
   'journal-page': {
@@ -391,7 +391,7 @@ export const defaults = {
     editorialNote: journalPage.editorial,
     draftNote: journalPage.draft,
     moreEyebrow: 'Continue Reading',
-    moreTitle: 'More from The NURÍON Journal',
+    moreTitle: 'More from The Nurion Journal',
     posts: defaultJournalPosts,
   },
 
@@ -400,12 +400,12 @@ export const defaults = {
     title: contactPage.title,
     heroImage: photo(i.peopleImages.consult),
     cards: [
-      { eyebrow: 'Fastest', title: 'Book a Consultation', body: 'Pick your interest and preferred time in under a minute.', cta: 'Book Now' },
-      { eyebrow: 'Telephone', title: 'Speak with the Lounge', body: 'Call our Dwarka lounge directly during opening hours.', cta: b.loungeDetails.phoneDisplay },
-      { eyebrow: 'WhatsApp', title: 'Message Us', body: 'Questions, service options or rescheduling on WhatsApp.', cta: 'Open WhatsApp' },
-      { eyebrow: 'Email', title: 'Write to Us', body: 'Send inquiries, partnerships or concierge notes by email.', cta: b.loungeDetails.email },
+      { eyebrow: 'Fastest', title: 'Book a consultation', body: 'Pick your interest and preferred time in under a minute.', cta: 'Book now' },
+      { eyebrow: 'Telephone', title: 'Speak with the lounge', body: 'Call our Dwarka lounge directly during opening hours.', cta: b.loungeDetails.phoneDisplay },
+      { eyebrow: 'WhatsApp', title: 'Message us', body: 'Questions, service options or rescheduling on WhatsApp.', cta: 'Open WhatsApp' },
+      { eyebrow: 'Email', title: 'Write to us', body: 'Send inquiries, partnerships or concierge notes by email.', cta: b.loungeDetails.email },
     ],
-    formEyebrow: 'Write to Us',
+    formEyebrow: 'Write to us',
     formTitle: contactPage.question.title,
     formLeadPrefix: contactPage.question.lead[0],
     formLeadLink: contactPage.question.lead[1],
@@ -492,11 +492,11 @@ export const catalog: Record<ContentKey, Descriptor> = {
     title: 'Our philosophy & marquee',
     group: 'pages',
     anchor: '#philosophy',
-    description: 'Edit the introduction to NURÍON, Considered Care copy and scrolling service marquee items.',
+    description: 'Edit the introduction to Nurion, Considered Care copy and scrolling service marquee items.',
     lists: { marqueeItems: list('', 'Marquee item', 30) },
   },
   about: {
-    title: 'About NURÍON façade image',
+    title: 'About Nurion façade image',
     group: 'pages',
     description: 'Edit the façade image and short summary used on the About Us page and navigation preview.',
   },
@@ -558,9 +558,9 @@ export const catalog: Record<ContentKey, Descriptor> = {
     description: 'Edit the heading, descriptions, button labels and arched images for the six homepage experience panels.',
   },
   hour: {
-    title: 'The NURÍON Hour film',
+    title: 'The Nurion Hour film',
     group: 'pages',
-    description: 'Edit The NURÍON Hour film video, poster image, heading and four stages shown on the homepage and Lounge page.',
+    description: 'Edit The Nurion Hour film video, poster image, heading and four stages shown on the homepage and Lounge page.',
   },
   care: {
     title: 'Care & values (archived)',
@@ -576,7 +576,7 @@ export const catalog: Record<ContentKey, Descriptor> = {
     description: 'Previous People section, replaced by profiles in Considered Care.',
   },
   environment: {
-    title: 'Inside NURÍON gallery',
+    title: 'Inside Nurion gallery',
     group: 'pages',
     anchor: '#gallery',
     description: 'Edit the heading, button label and six photos in the horizontal homepage gallery.',
@@ -591,7 +591,7 @@ export const catalog: Record<ContentKey, Descriptor> = {
     title: 'Homepage journal teaser',
     group: 'pages',
     anchor: '#journal',
-    description: 'Edit the heading, intro copy, button label and photo introducing The NURÍON Journal on the homepage.',
+    description: 'Edit the heading, intro copy, button label and photo introducing The Nurion Journal on the homepage.',
     hidden: ['categories', 'notice'],
     lists: { categories: list({ name: '', line: '' }, 'Topic', 16) },
   },
@@ -687,7 +687,7 @@ export const catalog: Record<ContentKey, Descriptor> = {
     },
   },
   'contact-page': {
-    title: 'Contact & FAQs page',
+    title: 'Contact and FAQs page',
     group: 'inner',
     description: 'Edit the 4 contact cards, inquiry form headings, backdrop image and FAQ accordion on /contact.',
     lists: { faqs: list({ q: '', a: '' }, 'FAQ', 20) },
@@ -730,7 +730,7 @@ export function validField(key: ContentKey, path: string, value: string): boolea
 export const defaultDoc = (key: ContentKey): Doc => structuredClone(defaults[key]) as unknown as Doc;
 
 // Update stored defaults without replacing custom Studio copy.
-const oldRenewalCopy = 'NURION is a beauty and longevity lounge built around the idea of renewal. A place to care for how you look, how you feel, how you move and how you age, and to come back to yourself.';
+const oldRenewalCopy = 'Nurion is a beauty and longevity lounge built around the idea of renewal. A place to care for how you look, how you feel, how you move and how you age, and to come back to yourself.';
 
 // Update stored defaults from the previous carousel without replacing custom card names.
 const oldPopularNames: Readonly<Partial<Record<string, string>>> = {

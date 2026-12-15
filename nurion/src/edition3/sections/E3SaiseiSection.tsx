@@ -28,7 +28,7 @@ const MARQUEE_ITEMS: readonly string[] = [
 
 /**
  * Edition 3 Saisei Editorial Statement + Marquee Band directly below the Hero.
- * Uses the site's original live WebGL2 moving water backdrop (identical to The NURÍON
+ * Uses the site's original live WebGL2 moving water backdrop (identical to The Nurion
  * Journal via `var(--water-open)`), paired with the centered Saisei (再生) emblem
  * watermark, frosted label pill, editorial headline, outlined consult CTA, and marquee.
  */
@@ -93,14 +93,14 @@ export function E3SaiseiSection({ onOpenBooking }: E3SaiseiSectionProps) {
             className="e3-saisei__btn"
             onClick={onOpenBooking}
           >
-            <span>Book a Saisei Consult</span>
+            <span>Book a Saisei consult</span>
             <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
           </button>
         </div>
       </div>
 
       {/* Bottom Translucent Marquee Strip */}
-      <div className="e3-saisei__marquee" aria-label="Featured NURION treatments">
+      <div className="e3-saisei__marquee" aria-label="Featured Nurion treatments">
         <div className="e3-saisei__marquee-track">
           {[0, 1].map((dup) => (
             <ul

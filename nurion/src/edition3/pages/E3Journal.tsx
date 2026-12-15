@@ -115,7 +115,7 @@ function E3JournalContent() {
 
 export function E3Journal() {
   return (
-    <E3Layout title="The NURÍON Journal — Guides on Skin, Recovery & Movement">
+    <E3Layout title="The Nurion Journal — Guides on Skin, Recovery & Movement">
       <E3JournalContent />
     </E3Layout>
   );

@@ -112,7 +112,7 @@ export function E3PopularServices() {
                 : match
                   ? e3ServiceHref(match.area.id, match.item.slug)
                   : serviceHref(id) ?? "/services";
-              const action = inquiry ? "Book a Consultation" : "Read more";
+              const action = inquiry ? "Book a consultation" : "Read more";
               return (
                 <li className="popular__slide" key={id}>
                   <a
@@ -125,7 +125,7 @@ export function E3PopularServices() {
                             openBooking({
                               interest: "pause",
                               service: id,
-                              heading: "Book a Consultation",
+                              heading: "Book a consultation",
                             });
                           }
                         : undefined

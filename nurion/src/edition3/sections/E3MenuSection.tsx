@@ -85,7 +85,7 @@ export function E3MenuSection() {
         </div>
       </div>
       <div className="wrap section-book">
-        <Button variant="outline" href="/services">{exploreAllCta || "Explore Services"}</Button>
+        <Button variant="outline" href="/services">{exploreAllCta || "Explore services"}</Button>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 /**
  * Concept imagery.
  *
- * The `deck-*` images come from the supplied NURION brand deck (scripts/extract-deck-images.py).
+ * The `deck-*` images come from the supplied Nurion brand deck (scripts/extract-deck-images.py).
  * The remaining `_warm` images are original illustrative placeholders (scripts/regrade-images.py).
  * Neither set is presented as verified photography of the finished lounge, its team or its clients.
  */
@@ -77,7 +77,7 @@ export const aboutImage: ConceptImage = {
   width: 1024,
   height: 1280,
   smallWidth: 512,
-  shows: "AI-assisted portrait rendering of the NURION Beauty & Longevity Lounge facade, with illuminated signage above the entrance.",
+  shows: "AI-assisted portrait rendering of the Nurion Beauty & Longevity Lounge facade, with illuminated signage above the entrance.",
 };
 
 const arrival: ConceptImage = {
@@ -85,7 +85,7 @@ const arrival: ConceptImage = {
   width: 1600,
   height: 820,
   smallWidth: 900,
-  shows: "the brand deck’s exterior reference, with illuminated NURION signage above a balcony.",
+  shows: "the brand deck’s exterior reference, with illuminated Nurion signage above a balcony.",
   focus: "55% 20%",
 };
 const corridor: ConceptImage = {
@@ -101,7 +101,7 @@ const studio: ConceptImage = {
   width: 1121,
   height: 1403,
   smallWidth: 676,
-  shows: "a brand mockup of a dark green exercise mat with the NURION wordmark beside a person stretching.",
+  shows: "a brand mockup of a dark green exercise mat with the Nurion wordmark beside a person stretching.",
   focus: "50% 56%",
 };
 const recovery: ConceptImage = {
@@ -124,7 +124,7 @@ const detail: ConceptImage = {
   width: 1122,
   height: 1402,
   smallWidth: 540,
-  shows: "a brand mockup of a ribbed bottle with a pink cap and the circular NURION monogram.",
+  shows: "a brand mockup of a ribbed bottle with a pink cap and the circular Nurion monogram.",
 };
 
 /**

@@ -25,15 +25,15 @@ export function E3FloatingActions() {
         target="_blank"
         rel="noreferrer"
         className="e3-fab e3-fab--wa"
-        aria-label="Message NURÍON on WhatsApp"
-        title="WhatsApp NURÍON"
+        aria-label="Message Nurion on WhatsApp"
+        title="WhatsApp Nurion"
       >
         <WhatsAppGlyph size={28} />
       </a>
       <a
         href={loungeDetails.phoneHref}
         className="e3-fab e3-fab--call"
-        aria-label={`Call NURÍON at ${loungeDetails.phoneDisplay}`}
+        aria-label={`Call Nurion at ${loungeDetails.phoneDisplay}`}
         title={`Call ${loungeDetails.phoneDisplay}`}
       >
         <Phone size={19} />

@@ -137,9 +137,9 @@ function E3ConcernsContent() {
             <button
               type="button"
               className="e3-btn e3-btn--primary e3-btn--lg"
-              onClick={() => openBooking({ heading: concernsDoc.footerCta || "Book a Consultation" })}
+              onClick={() => openBooking({ heading: concernsDoc.footerCta || "Book a consultation" })}
             >
-              <span>{concernsDoc.footerCta || "Book a Consultation"}</span>
+              <span>{concernsDoc.footerCta || "Book a consultation"}</span>
               <ArrowRight size={15} />
             </button>
           </div>
@@ -151,7 +151,7 @@ function E3ConcernsContent() {
 
 export function E3Concerns() {
   return (
-    <E3Layout title="Services — NURÍON Beauty & Longevity Lounge">
+    <E3Layout title="Services — Nurion Beauty & Longevity Lounge">
       <E3ConcernsContent />
     </E3Layout>
   );

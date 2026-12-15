@@ -41,7 +41,7 @@ export function Hero() {
   }, [entered, reduced, failed, filmSrc]);
 
   return (
-    <section className="landscape is-opaque" id="top" aria-label="NURION opening landscape">
+    <section className="landscape is-opaque" id="top" aria-label="Nurion opening landscape">
       <div className="landscape__frame">
         <img
           className="landscape__poster"

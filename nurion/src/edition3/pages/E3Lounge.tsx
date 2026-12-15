@@ -260,7 +260,7 @@ function E3LoungeContent() {
         </div>
       </E3PageHeader>
 
-      {/* The NURÍON Hour + Floating Signature Card */}
+      {/* The Nurion Hour + Floating Signature Card */}
       <section id="hour" className="e3-section e3-grid-bg">
         <div className="e3-container">
           <div className="e3-lounge-split">
@@ -285,7 +285,7 @@ function E3LoungeContent() {
                       <div key={step.mark} className="e3-step">
                         <span className="e3-step__num">0{step.mark}</span>
                         <div>
-                          <div style={{ fontWeight: 600, fontSize: 15.5, color: "var(--e3-fg)" }}>
+                          <div style={{ fontWeight: 500, fontSize: 15.5, color: "var(--e3-fg)" }}>
                             {step.title}
                           </div>
                           <div style={{ fontSize: 14, color: "var(--e3-muted)" }}>{step.detail}</div>
@@ -311,7 +311,7 @@ function E3LoungeContent() {
             <div className="e3-section-head">
               <div>
                 <div className="e3-eyebrow">{loungeDoc.galleryEyebrow || "Spaces & Atmosphere"}</div>
-                <h2 className="e3-h2">{loungeDoc.galleryTitle || "Inside NURÍON"}</h2>
+                <h2 className="e3-h2">{loungeDoc.galleryTitle || "Inside Nurion"}</h2>
               </div>
             </div>
           </E3Reveal>
@@ -362,7 +362,7 @@ function E3LoungeContent() {
               <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                 <MapPin size={18} style={{ color: "var(--e3-clay)", marginTop: 3, flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--e3-subtle)" }}>
+                  <div style={{ fontSize: 12, fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--e3-subtle)" }}>
                     Address
                   </div>
                   <div style={{ whiteSpace: "pre-line", fontSize: 15, color: "var(--e3-fg)", marginTop: 4 }}>
@@ -374,13 +374,13 @@ function E3LoungeContent() {
               <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                 <Phone size={18} style={{ color: "var(--e3-clay)", marginTop: 3, flexShrink: 0 }} />
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--e3-subtle)" }}>
+                  <div style={{ fontSize: 12, fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--e3-subtle)" }}>
                     Concierge
                   </div>
                   <div style={{ fontSize: 15, color: "var(--e3-fg)", marginTop: 4 }}>
                     <a
                       href={phoneHref}
-                      style={{ fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 4 }}
+                      style={{ fontWeight: 500, textDecoration: "underline", textUnderlineOffset: 4 }}
                     >
                       {phoneDisplay}
                     </a>{" "}
@@ -402,7 +402,7 @@ function E3LoungeContent() {
                       {email}
                     </a>
                   </div>
-                  <div style={{ fontSize: 12, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--e3-subtle)", marginTop: 14 }}>
+                  <div style={{ fontSize: 12, fontWeight: 500, textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--e3-subtle)", marginTop: 14 }}>
                     {loungeDoc.bringTerm || loungePage.plan.bring.term}
                   </div>
                   <div style={{ fontSize: 13.5, color: "var(--e3-muted)", marginTop: 4 }}>
@@ -416,13 +416,13 @@ function E3LoungeContent() {
               <button
                 type="button"
                 className="e3-btn e3-btn--primary"
-                onClick={() => openBooking({ heading: loungeDoc.visitPrimaryCta || "Book a Consultation" })}
+                onClick={() => openBooking({ heading: loungeDoc.visitPrimaryCta || "Book a consultation" })}
               >
-                <span>{loungeDoc.visitPrimaryCta || "Book a Consultation"}</span>
+                <span>{loungeDoc.visitPrimaryCta || "Book a consultation"}</span>
                 <ArrowRight size={15} />
               </button>
               <Link to="/services" className="e3-btn e3-btn--outline">
-                <span>{loungeDoc.visitSecondaryCta || "Explore Services"}</span>
+                <span>{loungeDoc.visitSecondaryCta || "Explore services"}</span>
               </Link>
             </div>
           </div>
@@ -434,7 +434,7 @@ function E3LoungeContent() {
 
 export function E3Lounge() {
   return (
-    <E3Layout title="The Lounge — NURÍON Beauty & Longevity Lounge">
+    <E3Layout title="The Lounge — Nurion Beauty & Longevity Lounge">
       <E3LoungeContent />
     </E3Layout>
   );

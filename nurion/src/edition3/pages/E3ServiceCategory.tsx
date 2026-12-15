@@ -23,7 +23,7 @@ function E3ServiceCategoryContent() {
   return (
     <>
       <E3PageHeader
-        eyebrow={servicesDoc.eyebrow || "NURÍON · Services"}
+        eyebrow={servicesDoc.eyebrow || "Nurion · Services"}
         title={areaName}
         image={categoryCoverImage(area)}
         slot={cmsArea?.cover}
@@ -56,7 +56,7 @@ export function E3ServiceCategory() {
   const area = e3Catalogue.find((c) => c.id === category);
   return (
     <E3Layout
-      title={area ? `${area.name} — NURÍON Beauty & Longevity Lounge` : "Page Not Found — NURÍON"}
+      title={area ? `${area.name} — Nurion Beauty & Longevity Lounge` : "Page Not Found — Nurion"}
     >
       <E3ServiceCategoryContent />
     </E3Layout>

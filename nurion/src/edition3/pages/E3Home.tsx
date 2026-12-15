@@ -49,7 +49,7 @@ export function E3Home() {
   }, [phase]);
 
   useEffect(() => {
-    document.title = "NURÍON — Beauty & Longevity Lounge · Dwarka, New Delhi";
+    document.title = "Nurion — Beauty & Longevity Lounge · Dwarka, New Delhi";
   }, []);
 
   useEffect(() => {

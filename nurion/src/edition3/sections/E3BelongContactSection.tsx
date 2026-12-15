@@ -22,8 +22,8 @@ const MAPS_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS
 const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("No. 58, Second Floor, Sector 12B, Dwarka, New Delhi")}`;
 
 /**
- * Edition 3 closing editorial section directly after Inside NURION:
- * 1) Dual promo cards ("BELONG TO NURION" membership + "THE NURION JOURNAL")
+ * Edition 3 closing editorial section directly after Inside Nurion:
+ * 1) Dual promo cards ("BELONG TO Nurion" membership + "THE Nurion JOURNAL")
  * 2) "BEGIN WITH A CONVERSATION — Contact us." form + custom Sector 12B Dwarka map
  * 3) Three-column concierge strip (Call/WhatsApp, Opening hours, Write to us)
  */
@@ -80,7 +80,7 @@ export function E3BelongContactSection(_props: E3BelongContactSectionProps) {
       aria-labelledby="bcontact-title"
     >
       <div className="e3-bcontact__wrap">
-        {/* Top Row: Belong to NURION + The NURION Journal */}
+        {/* Top Row: Belong to Nurion + The Nurion Journal */}
         <div className="e3-bcontact__promos">
           <article className="e3-bcontact__promo e3-bcontact__promo--dark">
             <div className="e3-bcontact__promo-body">
@@ -332,11 +332,11 @@ export function E3BelongContactSection(_props: E3BelongContactSectionProps) {
             </div>
 
             {/* Right Card: Interactive Google Map of Sector 12B, Dwarka */}
-            <div className="e3-bcontact__map-card" aria-label="NURION location map — Sector 12B, Dwarka">
+            <div className="e3-bcontact__map-card" aria-label="Nurion location map — Sector 12B, Dwarka">
               <iframe
                 className="e3-bcontact__map-iframe"
                 src={MAPS_EMBED_URL}
-                title="NURION — No. 58, Second Floor, Sector 12B, Dwarka, New Delhi"
+                title="Nurion — No. 58, Second Floor, Sector 12B, Dwarka, New Delhi"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen

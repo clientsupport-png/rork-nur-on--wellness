@@ -94,7 +94,7 @@ function E3AboutContent() {
             <div className="about-hero-card__media" data-about-backdrop="hero">
               <img
                 src="/images/about-hero-recline.jpg"
-                alt="A woman resting serenely in warm soft studio light at NURION"
+                alt="A woman resting serenely in warm soft studio light at Nurion"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
@@ -200,7 +200,7 @@ function E3AboutContent() {
 
               <div className="about-ethos__card">
                 <p className="about-ethos__meta t-label">
-                  <span>{aboutPage.heroLabel || "About NURÍON"}</span>
+                  <span>{aboutPage.heroLabel || "About Nurion"}</span>
                   <span>{footer.location || "Dwarka, New Delhi"}</span>
                 </p>
                 <h2 id="philosophy-title" className="about-ethos__title">
@@ -208,11 +208,11 @@ function E3AboutContent() {
                 </h2>
                 <p className="about-ethos__copy">
                   {aboutPage.heroLead ||
-                    "NURION is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without visiting several different places."}
+                    "Nurion is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without visiting several different places."}
                 </p>
                 <div className="about-ethos__action">
                   <Button variant="outline" arrow="down" href="#founders">
-                    Our Founders
+                    Our founders
                   </Button>
                 </div>
               </div>
@@ -263,7 +263,7 @@ function E3AboutContent() {
                   <>
                     <p className="about-copy">Saisei is the Japanese word for renewal and regeneration.</p>
                     <p className="about-copy">
-                      At NURÍON, we believe that taking care of yourself should feel like coming back to yourself.
+                      At Nurion, we believe that taking care of yourself should feel like coming back to yourself.
                     </p>
                     <p className="about-copy">
                       Through personalised care, advanced treatments and thoughtful wellness experiences, we help you look
@@ -274,7 +274,7 @@ function E3AboutContent() {
                 )}
               </div>
               <Button tone="yellow" href={SHOW_LOUNGE_PAGE ? "/lounge" : "/services"}>
-                {SHOW_LOUNGE_PAGE ? "Explore The Lounge" : "Explore Services"}
+                {SHOW_LOUNGE_PAGE ? "Explore the lounge" : "Explore services"}
               </Button>
             </div>
           </section>
@@ -459,7 +459,7 @@ function E3AboutContent() {
                 {aboutPage.closeCta || team.close.cta}
               </Button>
               <Button variant="outline" tone="auto" href="/services">
-                {aboutPage.closeSecondaryCta || "Explore Services"}
+                {aboutPage.closeSecondaryCta || "Explore services"}
               </Button>
             </div>
           </div>
@@ -475,7 +475,7 @@ function E3AboutContent() {
 
 export function E3About() {
   return (
-    <E3Layout fullBleed title="About NURÍON — Philosophy, Founders & Location">
+    <E3Layout fullBleed title="About Nurion — Philosophy, Founders & Location">
       <E3AboutContent />
     </E3Layout>
   );

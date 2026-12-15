@@ -1,4 +1,5 @@
 import { ArrowRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { toReadableAddress } from "./E2LocationMap";
 import { Link } from "react-router-dom";
 import { useContent } from "@/cms/public";
 import { brand, careNotice, loungeDetails } from "@/content/brand";
@@ -11,27 +12,31 @@ interface E3FooterProps {
 
 const QUICK_LINKS: readonly ({ label: string; to: string } | { label: string; action: "booking" })[] = [
   { label: "Home", to: "/" },
-  { label: "Our Philosophy", to: "/about#philosophy" },
-  { label: "Our Founders", to: "/about#founders" },
-  { label: "All Services", to: "/services" },
+  { label: "Our philosophy", to: "/about#philosophy" },
+  { label: "Our founders", to: "/about#founders" },
+  { label: "All services", to: "/services" },
   ...(SHOW_LOUNGE_PAGE ? [{ label: "The Lounge", to: "/lounge" }] : []),
-  ...(SHOW_JOURNAL_PAGE ? [{ label: "The NURÍON Journal", to: "/blogs" }] : []),
-  { label: "Book a Consultation", action: "booking" as const },
-  { label: "Ask a Question", to: "/contact#question" },
+  ...(SHOW_JOURNAL_PAGE ? [{ label: "The Nurion Journal", to: "/blogs" }] : []),
+  { label: "Book a consultation", action: "booking" as const },
+  { label: "Ask a question", to: "/contact#question" },
 ];
 
 export function E3Footer({ onOpenBooking }: E3FooterProps) {
   const footer = useContent("footer");
   const navigation = useContent("navigation");
 
-  const address = footer.visit[0]?.value || loungeDetails.address;
+  // Sentence case even when the saved address was typed in capitals.
+  const address = (footer.visit[0]?.value || loungeDetails.address)
+    .split("\n")
+    .map((line) => toReadableAddress(line))
+    .join("\n");
   const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
   const email = footer.email || loungeDetails.email;
   const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
   const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
   const emailHref = footer.contact[2]?.href || (email ? `mailto:${email}` : loungeDetails.emailHref);
   const instagramHref = footer.follow[0]?.href || loungeDetails.social[0].href;
-  const bookLabel = navigation.bookLabel || "Book a Consultation";
+  const bookLabel = navigation.bookLabel || "Book a consultation";
 
   return (
     <footer className="e3-footer" data-masthead-tone="finale">
@@ -50,7 +55,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
               }}
             >
               {footer.blurb ||
-                "Step into NURÍON, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age."}
+                "Step into Nurion, a space where beauty, wellness and longevity come together. Discover a more considered approach to caring for how you look, how you feel, how you move and how you age."}
             </p>
 
             <div style={{ marginTop: 24 }}>
@@ -66,7 +71,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 target="_blank"
                 rel="noreferrer"
                 className="e3-social-btn"
-                aria-label="Follow NURION on Instagram"
+                aria-label="Follow Nurion on Instagram"
               >
                 <Instagram size={17} />
               </a>
@@ -96,9 +101,9 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
             </div>
           </div>
 
-          {/* Column 2: Quick Links (2-column dashed list) */}
+          {/* Column 2: Quick links (2-column dashed list) */}
           <div>
-            <h3 className="e3-footer__heading">{footer.linksHeading || "About NURÍON"}</h3>
+            <h3 className="e3-footer__heading">{footer.linksHeading || "About Nurion"}</h3>
             <div className="e3-footer__links">
               {QUICK_LINKS.map((item) =>
                 "action" in item ? (
@@ -229,7 +234,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
               <Link to="/about">About Us</Link>
               <Link to="/services">Services</Link>
               {SHOW_LOUNGE_PAGE ? <Link to="/lounge">The Lounge</Link> : null}
-              {SHOW_JOURNAL_PAGE ? <Link to="/blogs">The NURÍON Journal</Link> : null}
+              {SHOW_JOURNAL_PAGE ? <Link to="/blogs">The Nurion Journal</Link> : null}
               <Link to="/contact">Contact &amp; Directions</Link>
               <button
                 type="button"

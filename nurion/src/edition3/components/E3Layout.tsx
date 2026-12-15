@@ -21,7 +21,7 @@ export function E3Layout({ children, fullBleed = false, title }: E3LayoutProps) 
   const { openBooking } = useE3Booking();
 
   useEffect(() => {
-    document.title = title ?? "NURÍON — Beauty & Longevity Lounge · Dwarka, New Delhi";
+    document.title = title ?? "Nurion — Beauty & Longevity Lounge · Dwarka, New Delhi";
   }, [title]);
 
   useEffect(() => {

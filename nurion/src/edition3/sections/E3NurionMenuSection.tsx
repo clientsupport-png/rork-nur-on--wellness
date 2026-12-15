@@ -20,7 +20,7 @@ const MENU_CATEGORIES: readonly MenuCategory[] = [
     num: "01",
     name: "Skin",
     image: "/images/nurion-menu-skin.jpg",
-    imageAlt: "Clinical glowing HydraFacial care at NURION",
+    imageAlt: "Clinical glowing HydraFacial care at Nurion",
     description:
       "Facials, lasers and regenerative care, chosen after we read your skin with Hada Mapping.",
     href: "/services/category/facials-peels",
@@ -86,7 +86,7 @@ interface FlyingCardState {
 }
 
 /**
- * Edition 3 "THE NURION MENU" 3-card interactive editorial section placed directly
+ * Edition 3 "THE Nurion MENU" 3-card interactive editorial section placed directly
  * below the Saisei statement & marquee band.
  * Hovering any side photo in the fanned stack physically flies that photo across
  * into the main center card while the previous main card returns into the vacated slot.
@@ -280,7 +280,7 @@ export function E3NurionMenuSection() {
               <Link
                 to="/services"
                 className="e3-nmenu__cta-circle"
-                aria-label="Explore the full NURION menu"
+                aria-label="Explore the full Nurion menu"
               >
                 <ArrowUpRight size={18} strokeWidth={1.85} aria-hidden="true" />
               </Link>

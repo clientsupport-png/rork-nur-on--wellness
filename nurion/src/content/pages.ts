@@ -39,11 +39,11 @@ export interface CardItem {
 export const philosophyPage = {
   label: "Our philosophy",
   title: "Come back to yourself.",
-  lead: "NURION is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without visiting several different places.",
+  lead: "Nurion is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without visiting several different places.",
   symbol: {
     label: "The symbol · Saisei",
     title: "Sai, again. Sei, life.",
-    copy: "Saisei means renewal. NURION began with a simple idea: looking after yourself should feel like coming back to yourself. Renewal is at the heart of the lounge, from the care on offer to the space in which it happens.",
+    copy: "Saisei means renewal. Nurion began with a simple idea: looking after yourself should feel like coming back to yourself. Renewal is at the heart of the lounge, from the care on offer to the space in which it happens.",
   },
   beliefs: {
     title: "What we believe",
@@ -81,7 +81,7 @@ export const teamPage = {
       role: "Co-founder", name: "Rajeev Roushan", focus: "Space, hospitality and operations",
       copy: [
         "An engineer and law graduate by education and an entrepreneur by passion, Rajeev has built and runs his own café brand.",
-        "At NURION he brings design, legal structure and hospitality together to create a warm, well-run space where people feel welcome.",
+        "At Nurion he brings design, legal structure and hospitality together to create a warm, well-run space where people feel welcome.",
       ],
     },
     {
@@ -105,7 +105,7 @@ export const loungePage = {
   title: "A space made for calm.",
   cta: "Book a visit",
   hour: {
-    label: "The NURION hour",
+    label: "The Nurion hour",
     title: "An hour that belongs to you.",
     steps: [
       { mark: "1", title: "Arrive", detail: "Leave the outside world behind." },
@@ -143,6 +143,6 @@ export const doorPage = { others: "Other ways in" };
 
 export const servicesPage = {
   title: "Services",
-  lead: "Explore the services at the NURÍON lounge in Dwarka.",
+  lead: "Explore the services at the Nurion lounge in Dwarka.",
   footnote: "Pre-launch list; availability to confirm. Clinician-led treatments are offered only after an individual assessment, and are subject to the required approvals."
 };

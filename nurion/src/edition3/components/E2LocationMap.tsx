@@ -63,7 +63,7 @@ export function E2LocationMap() {
         <div className="e2-atlas__viewport">
           <iframe
             className="e2-atlas__iframe"
-            title="Google Maps of NURION Beauty and Longevity Lounge in Sector 12B, Dwarka, New Delhi"
+            title="Google Maps of Nurion Beauty and Longevity Lounge in Sector 12B, Dwarka, New Delhi"
             src={GOOGLE_MAP_EMBED}
             loading="lazy"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -72,7 +72,7 @@ export function E2LocationMap() {
         </div>
 
         {/* Floating White Editorial Destination Card (Right Side on Desktop, Overlapping Below on Mobile) */}
-        <aside className="e2-atlas__card" aria-label="NURION Lounge location details">
+        <aside className="e2-atlas__card" aria-label="Nurion Lounge location details">
           <div className="e2-atlas__card-media">
             <SiteImage
               image={aboutImage}
@@ -99,14 +99,14 @@ export function E2LocationMap() {
                 rel="noopener noreferrer"
                 className="e2-atlas__card-cta"
               >
-                <span>{footer.mapCta || "Get Directions"}</span>
+                <span>{footer.mapCta || "Get directions"}</span>
                 <ArrowUpRight size={17} strokeWidth={1.5} aria-hidden="true" />
               </a>
 
               <button
                 type="button"
                 className="e2-atlas__card-secondary"
-                onClick={() => openBooking({ heading: "Book a Consultation" })}
+                onClick={() => openBooking({ heading: "Book a consultation" })}
                 style={{
                   background: "none",
                   borderTop: 0,

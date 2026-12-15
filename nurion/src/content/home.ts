@@ -4,20 +4,20 @@ import { additionalServiceMedia, servicePhoto } from "./serviceCategoryMedia";
 export const renewal = {
   label: "Our philosophy",
   copy: [
-    "Step into NURÍON, a space where beauty, wellness and longevity come together.",
+    "Step into Nurion, a space where beauty, wellness and longevity come together.",
     "Discover a more considered approach to caring for",
     "How You Look | How You Feel",
     "How You Move | How You Age",
     "All designed to bring you back to yourself.",
   ].join("\n"),
   startHeading: "Choose the right point to start",
-  startCopy: "From advanced aesthetics and hair care to body sculpting, Pilates, recovery and Ayurveda, explore NURÍON's experiences and discover the care that feels right for you.",
+  startCopy: "From advanced aesthetics and hair care to body sculpting, Pilates, recovery and Ayurveda, explore Nurion's experiences and discover the care that feels right for you.",
 };
 
 const portrait = (alt: string) => ({ url: "", alt, focus: "50% 50%", concept: false });
 
 export const founder = {
-  heading: "Our Founders",
+  heading: "Our founders",
   profiles: [
     {
       name: "Dr. Ujala Roy",
@@ -40,7 +40,7 @@ export const founder = {
   ],
 };
 
-export const teamProfile = { name: "", role: "", experience: "", image: portrait("NURION team portrait") };
+export const teamProfile = { name: "", role: "", experience: "", image: portrait("Nurion team portrait") };
 export const team = {
   label: "The team",
   title: "Considered Care",
@@ -57,8 +57,8 @@ export const gateways = [
 
 export const gatewayImages = { ...doorImages, longevity: hourImages.reset };
 export const revealImage = hourImages.arrive;
-export const gatewayIntro = { label: "Explore NURION", title: "Four ways in.", hint: "Choose a door" };
-export const sharedReveal = { name: "NURÍON", lines: ["One reason to", "choose, trust and", "return"], menuLabel: "Explore services" };
+export const gatewayIntro = { label: "Explore Nurion", title: "Four ways in.", hint: "Choose a door" };
+export const sharedReveal = { name: "Nurion", lines: ["One reason to", "choose, trust and", "return"], menuLabel: "Explore services" };
 
 // Used to recognise unedited image slots in older Studio editions.
 export const previousServicePanelImages = {

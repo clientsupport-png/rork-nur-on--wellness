@@ -172,7 +172,7 @@ export function E3AmbientPlayer() {
           }}
         >
           Looking after yourself should never feel hurried. Press play for a quiet minute of
-          harmonic stillness — the same unhurried pace we hold inside the NURÍON lounge.
+          harmonic stillness — the same unhurried pace we hold inside the Nurion lounge.
         </p>
 
         <div className="e3-ambient__card">
@@ -192,7 +192,7 @@ export function E3AmbientPlayer() {
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
                   color: "var(--e3-gold)",
-                  fontWeight: 600,
+                  fontWeight: 500,
                 }}
               >
                 {playing ? "Now Playing · Harmonic Stillness" : "Soundbath Pause · D-Kurd Drone"}
@@ -201,7 +201,7 @@ export function E3AmbientPlayer() {
                 className="e3-serif"
                 style={{ fontSize: 25, color: "#faf8f3", lineHeight: 1.2, marginTop: 3 }}
               >
-                The NURÍON Moment
+                The Nurion Moment
               </div>
               <div
                 style={{

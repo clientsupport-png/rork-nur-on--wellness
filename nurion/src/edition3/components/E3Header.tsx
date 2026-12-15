@@ -135,7 +135,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                       </button>
                     ))}
                     <Link to="/services" className="e3-mega__all">
-                      <span>All Services</span>
+                      <span>All services</span>
                       <ArrowRight size={13} />
                     </Link>
                   </div>
@@ -145,7 +145,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                       <div className="e3-mega__head">
                         <div className="e3-mega__heading">{activeCategory.name}</div>
                         <Link to={categoryHref(activeCategory.id)} className="e3-mega__view">
-                          <span>View All</span>
+                          <span>View all</span>
                           <ArrowRight size={12} />
                         </Link>
                       </div>
@@ -181,12 +181,12 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                           padding: 0,
                           font: "inherit",
                           color: "var(--e3-clay)",
-                          fontWeight: 600,
+                          fontWeight: 500,
                           whiteSpace: "nowrap",
                           cursor: "pointer",
                         }}
                       >
-                        {activeCategory.consultation || "Book a Consultation"} →
+                        {activeCategory.consultation || "Book a consultation"} →
                       </button>
                     </div>
                   </div>
@@ -250,7 +250,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                       onOpenBooking();
                     }}
                   >
-                    <span className="e3-dropdown__title">Schedule a Consultation</span>
+                    <span className="e3-dropdown__title">Schedule a consultation</span>
                     <span className="e3-dropdown__desc">Begin with an unhurried conversation</span>
                   </button>
                   <Link
@@ -259,7 +259,7 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                     role="menuitem"
                   >
                     <span className="e3-dropdown__title">Dwarka Sector 12-B Lounge</span>
-                    <span className="e3-dropdown__desc">NO.58, Second Floor, New Delhi</span>
+                    <span className="e3-dropdown__desc">No. 58, Second Floor, New Delhi</span>
                   </Link>
                 </div>
               ) : null}
@@ -344,8 +344,8 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                 </button>
                 {mobileAccordion === "services" ? (
                   <div className="e3-drawer__sub">
-                    <Link to="/services" className="e3-drawer__sublink" style={{ fontWeight: 600 }}>
-                      <span>All Services</span>
+                    <Link to="/services" className="e3-drawer__sublink" style={{ fontWeight: 500 }}>
+                      <span>All services</span>
                       <ArrowRight size={14} />
                     </Link>
                     {categories.map((cat) => (

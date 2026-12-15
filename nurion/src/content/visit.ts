@@ -46,7 +46,7 @@ export const servicePage = {
 };
 
 export const bookPage = {
-  title: "NURION – Book a consultation",
+  title: "Nurion – Book a consultation",
   close: "Close",
   aside: {
     label: "Your consultation",

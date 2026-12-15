@@ -50,7 +50,7 @@ export const e3ServiceCopyOverrides: Readonly<Record<string, E3ServiceCopyOverri
         ],
       },
       {
-        heading: "Your NURÍON Visit",
+        heading: "Your Nurion Visit",
         paragraphs: [
           {
             text: "Each session is personalised based on your skin type, sensitivities and comfort with botanical oils and herbs. Performed in a calm, unhurried setting, the experience allows you to slow down while giving your skin thoughtful, nurturing care.",
@@ -74,7 +74,7 @@ export const e3ServiceCopyOverrides: Readonly<Record<string, E3ServiceCopyOverri
         ],
       },
       {
-        heading: "Your NURÍON Experience",
+        heading: "Your Nurion Experience",
         paragraphs: [
           {
             text: "During the session, light panels are carefully positioned over the skin while you rest comfortably with protective eyewear.",
@@ -111,7 +111,7 @@ export const e3ServiceCopyOverrides: Readonly<Record<string, E3ServiceCopyOverri
         ],
       },
       {
-        heading: "Your NURÍON Experience",
+        heading: "Your Nurion Experience",
         paragraphs: [
           {
             text: "Every session begins with a personalised skin evaluation to tailor exfoliation depth and care to your skin's exact needs. The treatment is comfortable, quick and followed by soothing hydration and sun protection — leaving your skin instantly fresher, softer and visibly renewed with minimal to no downtime.",
@@ -121,7 +121,7 @@ export const e3ServiceCopyOverrides: Readonly<Record<string, E3ServiceCopyOverri
             italic: true,
           },
           {
-            text: "Book your personalised consultation at NURÍON today.",
+            text: "Book your personalised consultation at Nurion today.",
           },
         ],
       },

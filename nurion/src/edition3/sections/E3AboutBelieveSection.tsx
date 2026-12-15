@@ -150,7 +150,7 @@ export function E3AboutBelieveSection({ onOpenBooking }: E3AboutBelieveSectionPr
               <div className="about-believe__portrait-drift">
                 <img
                   src="/images/e3-pin-glass-skin-editorial-v1.webp"
-                  alt="Luminous glowing skin portrait mapped with NURION care focal zones"
+                  alt="Luminous glowing skin portrait mapped with Nurion care focal zones"
                   className="about-believe__portrait-img"
                   loading="lazy"
                   decoding="async"

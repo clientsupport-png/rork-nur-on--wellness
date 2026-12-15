@@ -28,7 +28,7 @@ function E3ServicesContent() {
   return (
     <>
       <E3PageHeader
-        eyebrow={servicesDoc.eyebrow || "NURÍON · Services"}
+        eyebrow={servicesDoc.eyebrow || "Nurion · Services"}
         title={activeCmsArea?.name || bundledActive.name}
         image={activeCover}
         slot={activeCmsArea?.cover}
@@ -61,7 +61,7 @@ function E3ServicesContent() {
 
 export function E3Services() {
   return (
-    <E3Layout title="Services — NURÍON Beauty & Longevity Lounge">
+    <E3Layout title="Services — Nurion Beauty & Longevity Lounge">
       <E3ServicesContent />
     </E3Layout>
   );

@@ -257,14 +257,14 @@ export function E3ConsultationForm({
             href={loungeDetails.whatsAppHref}
             target="_blank"
             rel="noreferrer"
-            style={{ color: "var(--e3-fg)", fontWeight: 600, textDecoration: "underline" }}
+            style={{ color: "var(--e3-fg)", fontWeight: 500, textDecoration: "underline" }}
           >
             WhatsApp ({loungeDetails.phoneDisplay})
           </a>
           , call {loungeDetails.phoneDisplay}, or email{" "}
           <a
             href={loungeDetails.emailHref}
-            style={{ color: "var(--e3-fg)", fontWeight: 600, textDecoration: "underline" }}
+            style={{ color: "var(--e3-fg)", fontWeight: 500, textDecoration: "underline" }}
           >
             {loungeDetails.email}
           </a>

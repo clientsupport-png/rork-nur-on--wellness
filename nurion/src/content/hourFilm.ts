@@ -1,6 +1,6 @@
 import hourPlayback from "@/assets/nurion-hour-avc-v1.mp4";
 
-// Self-contained bundled video asset for both The NURION Hour and Stories previews.
+// Self-contained bundled video asset for both The Nurion Hour and Stories previews.
 export const HOUR_PLAYBACK = hourPlayback;
 export const HOUR_FILM = hourPlayback;
 export const HOUR_RATE = 0.75;

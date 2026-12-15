@@ -88,7 +88,7 @@ export function E3ContactSection() {
               <div className="e3-glass-emblem-wrap" aria-hidden="true">
                 <Emblem className="e3-glass-emblem" />
               </div>
-              <p className="e3-glass-eyebrow">{conversation.eyebrow || "Contact · NURÍON Lounge"}</p>
+              <p className="e3-glass-eyebrow">{conversation.eyebrow || "Contact · Nurion Lounge"}</p>
               <h2 id="contact-title" className="e3-glass-title">
                 {conversation.title.join(" ")}
               </h2>
@@ -267,14 +267,14 @@ export function E3ContactSection() {
                       href={whatsAppHref}
                       target="_blank"
                       rel="noreferrer"
-                      style={{ textDecoration: "underline", fontWeight: 600 }}
+                      style={{ textDecoration: "underline", fontWeight: 500 }}
                     >
                       WhatsApp ({phoneDisplay})
                     </a>{" "}
                     or email{" "}
                     <a
                       href={emailHref}
-                      style={{ textDecoration: "underline", fontWeight: 600 }}
+                      style={{ textDecoration: "underline", fontWeight: 500 }}
                     >
                       {emailDisplay}
                     </a>

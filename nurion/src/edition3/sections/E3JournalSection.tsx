@@ -37,10 +37,10 @@ export function E3JournalSection() {
           <E3Reveal delay={90}>
             <p className="journal__lead">
               {journal.lead ||
-                "Step into the world of NURÍON, where considered aesthetics meets everyday movement and restorative calm. The NURÍON Journal shares plain-spoken guides, practical questions to bring to your first consultation, and grounded perspectives on skin, heat, cold and habits."}
+                "Step into the world of Nurion, where considered aesthetics meets everyday movement and restorative calm. The Nurion Journal shares plain-spoken guides, practical questions to bring to your first consultation, and grounded perspectives on skin, heat, cold and habits."}
             </p>
             <Button variant="outline" href="/blogs">
-              {journal.cta || "Discover The NURÍON Journal"}
+              {journal.cta || "Discover The Nurion Journal"}
             </Button>
           </E3Reveal>
         </div>

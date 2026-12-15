@@ -81,7 +81,7 @@ summary.pg-faq__q::after { content: "+"; flex: none; font-size: 1.25rem; font-we
 .pg-card, .pg-feature { border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--cream-light) 72%, transparent); color: var(--body-ink); }
 .pg-card { display: flex; flex-direction: column; gap: 0.5rem; padding: clamp(1rem, 1.8vw, 1.4rem); transition: border-color 0.2s linear, background-color 0.2s linear, transform 0.16s var(--ease-out); }
 .pg-card:active { transform: scale(0.985); }
-.pg-card__title { color: var(--fg); font-size: var(--type-lead); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+.pg-card__title { color: var(--fg); font-size: var(--type-lead); font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; }
 .pg-card__line { font-size: var(--type-copy); line-height: 1.5; }
 .pg-card__action { margin-top: auto; padding-top: 0.5rem; font-size: 0.8125rem; font-weight: 500; }
 
@@ -95,7 +95,7 @@ summary.pg-faq__q::after { content: "+"; flex: none; font-size: 1.25rem; font-we
 
 .pg-book__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: 0.6rem; }
 .pg-option { display: grid; cursor: pointer; }
-.pg-option__face { display: grid; align-content: start; gap: 0.3rem; padding: 0.9rem 1.1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--cream-light); font-weight: 600; line-height: 1.25; transition: border-color 0.2s linear, background-color 0.2s linear, transform 0.16s var(--ease-out); }
+.pg-option__face { display: grid; align-content: start; gap: 0.3rem; padding: 0.9rem 1.1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--cream-light); font-weight: 500; line-height: 1.25; transition: border-color 0.2s linear, background-color 0.2s linear, transform 0.16s var(--ease-out); }
 .pg-option__tag { font-size: 0.875rem; font-weight: 400; }
 .pg-option input:checked + span { border-color: var(--fg); background: var(--yellow); }
 .pg-option input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: 2px; }
@@ -188,7 +188,7 @@ summary.pg-faq__q::after { content: "+"; flex: none; font-size: 1.25rem; font-we
 .pg-contact-card__label { color: var(--fg); }
 .pg-contact-card__title { color: var(--fg); font-size: clamp(1.25rem, 3.25vw, 3.65rem); line-height: 1.05; overflow-wrap: anywhere; }
 .pg-contact-card__line { font-size: var(--type-copy); line-height: 1.35; }
-.pg-contact-card__action { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin-top: 0.2rem; font-size: 0.8125rem; font-weight: 600; text-underline-offset: 0.24em; }
+.pg-contact-card__action { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; margin-top: 0.2rem; font-size: 0.8125rem; font-weight: 500; text-underline-offset: 0.24em; }
 .pg-contact-card:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .pg-contact-card:focus-visible .pg-contact-card__action { text-decoration: underline; }
 

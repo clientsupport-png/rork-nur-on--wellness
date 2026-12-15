@@ -146,7 +146,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does Ayurveda cost at NURION in Dwarka?",
+        "q": "How much does Ayurveda cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -259,7 +259,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does Ballancer cost at NURION in Dwarka?",
+        "q": "How much does Ballancer cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -372,7 +372,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does body composition analysis cost at NURION in Dwarka?",
+        "q": "How much does body composition analysis cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -485,7 +485,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does body contouring cost at NURION in Dwarka?",
+        "q": "How much does body contouring cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -599,7 +599,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does body HIFU cost at NURION in Dwarka?",
+        "q": "How much does body HIFU cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -713,7 +713,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does BodySpace cost at NURION in Dwarka?",
+        "q": "How much does BodySpace cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -826,7 +826,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does injectables cost at NURION in Dwarka?",
+        "q": "How much does injectables cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -939,7 +939,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does the Cocoon pod cost at NURION in Dwarka?",
+        "q": "How much does the Cocoon pod cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1052,7 +1052,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does cold plunge cost at NURION in Dwarka?",
+        "q": "How much does cold plunge cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1165,7 +1165,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does compression cost at NURION in Dwarka?",
+        "q": "How much does compression cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1278,7 +1278,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does EMS training cost at NURION in Dwarka?",
+        "q": "How much does EMS training cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1391,7 +1391,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does skin analysis cost at NURION in Dwarka?",
+        "q": "How much does skin analysis cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1504,7 +1504,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does fillers cost at NURION in Dwarka?",
+        "q": "How much does fillers cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1618,7 +1618,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does F.I.R. sauna cost at NURION in Dwarka?",
+        "q": "How much does F.I.R. sauna cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1731,7 +1731,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does strength training cost at NURION in Dwarka?",
+        "q": "How much does strength training cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1841,7 +1841,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does Haguihara® cost at NURION in Dwarka?",
+        "q": "How much does Haguihara® cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -1954,7 +1954,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does hair mist cost at NURION in Dwarka?",
+        "q": "How much does hair mist cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2067,7 +2067,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does HBOT cost at NURION in Dwarka?",
+        "q": "How much does HBOT cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2180,7 +2180,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does HIFU cost at NURION in Dwarka?",
+        "q": "How much does HIFU cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2293,7 +2293,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does relaxation therapy cost at NURION in Dwarka?",
+        "q": "How much does relaxation therapy cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2406,7 +2406,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does HydraFacial cost at NURION in Dwarka?",
+        "q": "How much does HydraFacial cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2519,7 +2519,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does IV drips cost at NURION in Dwarka?",
+        "q": "How much does IV drips cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2632,7 +2632,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does KeraLight cost at NURION in Dwarka?",
+        "q": "How much does KeraLight cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2745,7 +2745,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does Korean hair spa cost at NURION in Dwarka?",
+        "q": "How much does Korean hair spa cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2858,7 +2858,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does laser hair reduction cost at NURION in Dwarka?",
+        "q": "How much does laser hair reduction cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -2972,7 +2972,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does microneedling cost at NURION in Dwarka?",
+        "q": "How much does microneedling cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3086,7 +3086,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does MNRF cost at NURION in Dwarka?",
+        "q": "How much does MNRF cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3200,7 +3200,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does nutrition counselling cost at NURION in Dwarka?",
+        "q": "How much does nutrition counselling cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3313,7 +3313,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does laser resurfacing cost at NURION in Dwarka?",
+        "q": "How much does laser resurfacing cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3426,7 +3426,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does Pilates cost at NURION in Dwarka?",
+        "q": "How much does Pilates cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3540,7 +3540,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does prenatal & postnatal care cost at NURION in Dwarka?",
+        "q": "How much does prenatal & postnatal care cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3653,7 +3653,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does PRP cost at NURION in Dwarka?",
+        "q": "How much does PRP cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3766,7 +3766,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does scalp analysis cost at NURION in Dwarka?",
+        "q": "How much does scalp analysis cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },
@@ -3879,7 +3879,7 @@ export const servicePages: Record<ServiceSlug, ServicePage> = {
         "a": null
       },
       {
-        "q": "How much does yoga cost at NURION in Dwarka?",
+        "q": "How much does yoga cost at Nurion in Dwarka?",
         "a": "Your plan is confirmed at your consultation.",
         "pending": true
       },

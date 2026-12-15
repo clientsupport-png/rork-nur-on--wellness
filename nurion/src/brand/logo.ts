@@ -1,5 +1,5 @@
 /**
- * NURION logo, as native vector paths.
+ * Nurion logo, as native vector paths.
  *
  * Extracted directly by scripts/extract-logo-pdf.py from the studio's master
  * Adobe Illustrator artwork (`nurion logo brown.pdf`, 2 pages: wordmark and standalone emblem).

@@ -187,7 +187,7 @@ function Pool({ compact, onReady, onUnavailable, governor: governorOf }: PoolPro
 
     gl.debug.onShaderError = (context, program, vertex, fragment) => {
       console.error(
-        "NURION water: the shader did not compile.",
+        "Nurion water: the shader did not compile.",
         context.getProgramInfoLog(program),
         context.getShaderInfoLog(vertex),
         context.getShaderInfoLog(fragment),

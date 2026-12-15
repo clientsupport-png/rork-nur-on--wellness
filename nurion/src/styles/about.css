@@ -54,7 +54,7 @@
 .about-page__principles ol { margin-top: 1rem; border-bottom: 1px solid var(--about-rule); }
 .about-page__principles li { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0.5rem; padding-block: 1rem; border-top: 1px solid var(--about-rule); }
 .about-page__principles li > span { padding-top: 0.23rem; }
-.about-page__principles h4 { font-size: 0.9375rem; font-weight: 600; }
+.about-page__principles h4 { font-size: 0.9375rem; font-weight: 500; }
 .about-page__principles p { margin-top: 0.3rem; max-width: 47ch; line-height: 1.5; }
 
 .about-page__chapter + .about-page__chapter { margin-top: var(--about-gap); border-top: 1px solid var(--about-rule); padding-top: clamp(2.25rem, 5vw, 4.75rem); }
@@ -62,7 +62,7 @@
 .about-page__team { gap: clamp(1.5rem, 3vw, 3rem); }
 .about-page__profiles { display: grid; gap: var(--about-gap); }
 .about-page__roles { border-top: 1px solid var(--about-rule); padding-top: clamp(1.5rem, 3vw, 3rem); }
-.about-page__role-list { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1rem; font-weight: 600; }
+.about-page__role-list { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1rem; font-weight: 500; }
 .about-page__end { justify-items: center; text-align: center; }
 .about-page__end .pg-actions { justify-content: center; }
 .about-page__end .t-note { max-width: 68ch; }

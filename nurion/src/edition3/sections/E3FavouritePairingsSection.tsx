@@ -37,7 +37,7 @@ const PAIRINGS: readonly PairingCard[] = [
     details:
       "Alternates cedar far-infrared heat with guided cold-plunge immersion, finishing inside the Onsen Cocoon to calm inflammation, deepen sleep and restore circulation.",
     image: "/images/e3-service-cold-plunge-v1.webp",
-    imageAlt: "Guest immersed in the Nordic cold plunge bath at NURION",
+    imageAlt: "Guest immersed in the Nordic cold plunge bath at Nurion",
     imagePosition: "50% 18%",
     href: "/services/category/wellness-restoration",
   },
@@ -49,7 +49,7 @@ const PAIRINGS: readonly PairingCard[] = [
     details:
       "Begins with dosha-matched warm herbal oil Abhyanga to release deep muscular holding, concluding with continuous forehead Shirodhara to quiet a restless nervous system.",
     image: "/images/nurion-menu-rest.jpg",
-    imageAlt: "Traditional warm herbal oil Shirodhara treatment at NURION",
+    imageAlt: "Traditional warm herbal oil Shirodhara treatment at Nurion",
     imagePosition: "50% 44%",
     href: "/services/category/ayurveda-holistic",
   },

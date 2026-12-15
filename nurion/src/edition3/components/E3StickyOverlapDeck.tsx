@@ -16,8 +16,8 @@ const easeOutCubic = (t: number): number => 1 - Math.pow(1 - t, 3);
 /**
  * Sticky stacking deck orchestrating three distinct scroll-scrubbed transitions:
  * 1) Hero -> Saisei: sunlit water horizon emergence (--e3-p0-enter)
- * 2) Saisei -> THE NURION MENU: sticky water curtain + 3D tilt-to-flat sheet & live fan (--e3-p1, --e3-p1-enter)
- * 3) THE NURION MENU -> EIGHT AREAS OF CARE: sticky menu recession + architectural iris shutter (--e3-p2, --e3-p2-enter)
+ * 2) Saisei -> THE Nurion MENU: sticky water curtain + 3D tilt-to-flat sheet & live fan (--e3-p1, --e3-p1-enter)
+ * 3) THE Nurion MENU -> EIGHT AREAS OF CARE: sticky menu recession + architectural iris shutter (--e3-p2, --e3-p2-enter)
  */
 export function E3StickyOverlapDeck({ saisei, menu, next }: E3StickyOverlapDeckProps) {
   const deckRef = useRef<HTMLDivElement>(null);

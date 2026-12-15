@@ -191,7 +191,7 @@ function E3ContactContent() {
               <div className="ct-card ct-map">
                 <iframe
                   className="ct-map__frame"
-                  title="Google Maps of NURION Beauty and Longevity Lounge in Sector 12B, Dwarka, New Delhi"
+                  title="Google Maps of Nurion Beauty and Longevity Lounge in Sector 12B, Dwarka, New Delhi"
                   src={GOOGLE_MAP_EMBED}
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -314,7 +314,7 @@ function E3ContactContent() {
 
 export function E3Contact() {
   return (
-    <E3Layout title="Contact — NURÍON Beauty & Longevity Lounge">
+    <E3Layout title="Contact — Nurion Beauty & Longevity Lounge">
       <E3ContactContent />
     </E3Layout>
   );

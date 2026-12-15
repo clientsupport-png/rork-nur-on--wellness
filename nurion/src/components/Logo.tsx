@@ -77,7 +77,7 @@ export function Lockup({ className, title, descriptor }: LockupProps) {
           y={baseline}
           textLength={length}
           lengthAdjust="spacing"
-          style={{ fontFamily: "var(--font-sans)", fontSize: size, fontWeight: 600 }}
+          style={{ fontFamily: "var(--font-sans)", fontSize: size, fontWeight: 500 }}
         >
           {line}
         </text>

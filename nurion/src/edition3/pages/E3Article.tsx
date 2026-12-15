@@ -59,7 +59,7 @@ function E3ArticleContent() {
         <div style={{ marginTop: 22 }}>
           <Link to="/blogs" className="e3-btn e3-btn--outline e3-btn--sm">
             <ArrowLeft size={14} />
-            <span>{journalDoc.title || "The NURÍON Journal"}</span>
+            <span>{journalDoc.title || "The Nurion Journal"}</span>
           </Link>
         </div>
       </E3PageHeader>
@@ -124,7 +124,7 @@ function E3ArticleContent() {
                   >
                     <div>
                       {block.label ? (
-                        <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--e3-clay)" }}>
+                        <div style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: "var(--e3-clay)" }}>
                           {block.label}
                         </div>
                       ) : null}
@@ -178,7 +178,7 @@ function E3ArticleContent() {
                 {journalDoc.moreEyebrow || "Continue Reading"}
               </div>
               <h2 className="e3-h2" style={{ marginBottom: 24 }}>
-                {journalDoc.moreTitle || "More from The NURÍON Journal"}
+                {journalDoc.moreTitle || "More from The Nurion Journal"}
               </h2>
               <div className="e3-card-grid-3">
                 {related.map((item) => {
@@ -219,7 +219,7 @@ export function E3Article() {
   const bundled = journalPost(slug);
   const title = cmsPost?.title || bundled?.title;
   return (
-    <E3Layout title={title ? `${title} — The NURÍON Journal` : "Page Not Found — NURÍON"}>
+    <E3Layout title={title ? `${title} — The Nurion Journal` : "Page Not Found — Nurion"}>
       <E3ArticleContent />
     </E3Layout>
   );

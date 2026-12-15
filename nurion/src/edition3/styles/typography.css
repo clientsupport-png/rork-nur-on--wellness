@@ -1,0 +1,507 @@
+/*
+ * NURION typography system. One scale for the whole public site.
+ *
+ * Generated from a walk of every page: each text-bearing selector is given one role below.
+ * The tokens are the only place a size, weight, line-height or letter-spacing is set, and they
+ * switch at the tablet and mobile breakpoints. These rules are marked !important on purpose:
+ * they are the last word on type, over the older per-section values they replace.
+ *
+ * Fonts: Poppins 300 / 400 / 500 and DM Serif Display Italic 400. Nothing else.
+ */
+:root {
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent: "DM Serif Display", Georgia, serif;
+
+  /* Desktop, 1024px and up */
+  --fs-hero: 64px;
+  --fs-band: 48px;
+  --fs-section: 36px;
+  --fs-card-lg: 24px;
+  --fs-card: 20px;
+  --fs-lead: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-label: 12px;
+  --fs-button: 14px;
+  --fs-nav: 15px;
+  --fs-form-label: 13px;
+  --fs-input: 16px;
+  --fs-counter: 12px;
+  --fs-footer: 14px;
+  --fs-wordmark: 18px;
+
+  --lh-hero: 1.05;
+  --lh-band: 1.1;
+  --lh-section: 1.16;
+  --lh-card-lg: 1.25;
+  --lh-card: 1.3;
+  --lh-lead: 1.6;
+  --lh-body: 1.6;
+  --lh-small: 1.55;
+  --lh-label: 1.4;
+  --lh-button: 1;
+  --lh-nav: 1;
+  --lh-form-label: 1.4;
+  --lh-input: 1.4;
+  --lh-counter: 1;
+  --lh-footer: 1.6;
+
+  --ls-hero: -0.03em;
+  --ls-band: -0.025em;
+  --ls-section: -0.02em;
+  --ls-card-lg: -0.01em;
+  --ls-card: 0;
+  --ls-label: 0.2em;
+  --ls-counter: 0.14em;
+  --ls-wordmark: 0.3em;
+
+  /* Colour of type */
+  --type-ink: #3b2414;
+  --type-ink-2: #6b5547;
+  --type-accent: #9a6452;
+  --type-on-dark: #faf8f3;
+  --type-accent-on-dark: #f4e1a7;
+}
+
+/* Tablet: the headline styles step down one size; reading sizes stay as on desktop. */
+@media (max-width: 1023px) {
+  :root {
+    --fs-hero: 48px;
+    --fs-band: 36px;
+    --fs-section: 28px;
+    --fs-card-lg: 22px;
+    --fs-card: 18px;
+  }
+}
+
+/* Mobile, under 768px */
+@media (max-width: 767px) {
+  :root {
+    --fs-hero: 40px;
+    --fs-band: 32px;
+    --fs-section: 28px;
+    --fs-card-lg: 22px;
+    --fs-card: 18px;
+    --fs-lead: 16px;
+    --fs-body: 15px;
+    --fs-small: 14px;
+    --fs-label: 11px;
+    --fs-button: 14px;
+    --fs-nav: 16px;
+    --fs-form-label: 13px;
+    --fs-input: 16px;
+    --fs-counter: 12px;
+    --fs-footer: 14px;
+    --fs-wordmark: 16px;
+  }
+}
+
+/* ---------- hero ---------- */
+html[data-site-edition="edition3"] .about-hero__headline,
+html[data-site-edition="edition3"] .about-hero__headline-line,
+html[data-site-edition="edition3"] .e3-hero__headline,
+html[data-site-edition="edition3"] .e3-hero__headline-lead,
+html[data-site-edition="edition3"] .e3-page-h1 {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-hero) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-hero) !important;
+  letter-spacing: var(--ls-hero) !important;
+  text-transform: none !important;
+  text-wrap: balance !important;
+}
+
+/* ---------- band ---------- */
+html[data-site-edition="edition3"] #hour-title,
+html[data-site-edition="edition3"] .e3-bcontact__title,
+html[data-site-edition="edition3"] .e3-tech__name,
+html[data-site-edition="edition3"] .lm,
+html[data-site-edition="edition3"] :where(.finale) .title,
+html[data-site-edition="edition3"] :where(.finale) h2:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-band) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-band) !important;
+  letter-spacing: var(--ls-band) !important;
+  text-transform: none !important;
+  text-wrap: balance !important;
+}
+
+/* ---------- section ---------- */
+html[data-site-edition="edition3"] .about-believe__title,
+html[data-site-edition="edition3"] .about-ethos__title,
+html[data-site-edition="edition3"] .about-founders__title,
+html[data-site-edition="edition3"] .about-title,
+html[data-site-edition="edition3"] .ct-door__title,
+html[data-site-edition="edition3"] .ct-h2,
+html[data-site-edition="edition3"] .e2-atlas__heading,
+html[data-site-edition="edition3"] .e3-areas__title,
+html[data-site-edition="edition3"] .e3-bcontact__promo-title,
+html[data-site-edition="edition3"] .e3-gstories__title,
+html[data-site-edition="edition3"] .e3-h2,
+html[data-site-edition="edition3"] .e3-method__title,
+html[data-site-edition="edition3"] .e3-method__title-line2,
+html[data-site-edition="edition3"] .e3-nmenu__title,
+html[data-site-edition="edition3"] .e3-pairings__title,
+html[data-site-edition="edition3"] .e3-saisei__headline,
+html[data-site-edition="edition3"] .e3-svc-before__title,
+html[data-site-edition="edition3"] .e3-svc-conv__title,
+html[data-site-edition="edition3"] .e3-tech__title,
+html[data-site-edition="edition3"] .title,
+html[data-site-edition="edition3"] :where(.e3-svc-group__title) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-section) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-section) !important;
+  letter-spacing: var(--ls-section) !important;
+  text-transform: none !important;
+  text-wrap: balance !important;
+}
+
+/* ---------- card-lg ---------- */
+html[data-site-edition="edition3"] .about-believe__numeral,
+html[data-site-edition="edition3"] .about-founder__index-num,
+html[data-site-edition="edition3"] .about-founder__name,
+html[data-site-edition="edition3"] .e2-atlas__card-title,
+html[data-site-edition="edition3"] .e3-card__title,
+html[data-site-edition="edition3"] .e3-hero__card-title,
+html[data-site-edition="edition3"] .e3-mega__heading,
+html[data-site-edition="edition3"] .e3-nmenu__visual-name,
+html[data-site-edition="edition3"] .e3-pairings__card-title,
+html[data-site-edition="edition3"] .e3-serif,
+html[data-site-edition="edition3"] .e3-svc-before__step-title,
+html[data-site-edition="edition3"] .e3-svc-callout__title,
+html[data-site-edition="edition3"] .e3-svc-card__title,
+html[data-site-edition="edition3"] .e3-svc-group__num,
+html[data-site-edition="edition3"] .e3-tech__index,
+html[data-site-edition="edition3"] :where(.e3-card) figcaption:not([class]),
+html[data-site-edition="edition3"] :where(.e3-hero__card-title) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-card-lg) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-card-lg) !important;
+  letter-spacing: var(--ls-card-lg) !important;
+  text-transform: none !important;
+}
+
+/* ---------- card ---------- */
+html[data-site-edition="edition3"] .about-believe__item-title,
+html[data-site-edition="edition3"] .ct-fact__title,
+html[data-site-edition="edition3"] .e3-areas__card-title,
+html[data-site-edition="edition3"] .e3-areas__mini-title,
+html[data-site-edition="edition3"] .e3-bcontact__info-title,
+html[data-site-edition="edition3"] .e3-lounge-film__stage-line,
+html[data-site-edition="edition3"] .e3-method__card-title,
+html[data-site-edition="edition3"] .hour__name,
+html[data-site-edition="edition3"] :where(.ct-faq__q) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-card) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-card) !important;
+  letter-spacing: var(--ls-card) !important;
+  text-transform: none !important;
+}
+
+/* ---------- lead ---------- */
+html[data-site-edition="edition3"] .about-hero__lead,
+html[data-site-edition="edition3"] .blog-article-head__lead,
+html[data-site-edition="edition3"] .ct-lead,
+html[data-site-edition="edition3"] .e3-lead,
+html[data-site-edition="edition3"] .e3-nmenu__lead {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-lead) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-lead) !important;
+  letter-spacing: 0 !important;
+  text-wrap: pretty !important;
+}
+
+/* ---------- body ---------- */
+html[data-site-edition="edition3"] .ct-door__line,
+html[data-site-edition="edition3"] .ct-faqs__lead,
+html[data-site-edition="edition3"] .ct-form-card__lead,
+html[data-site-edition="edition3"] .e2-atlas__card-desc,
+html[data-site-edition="edition3"] .e2-atlas__sub,
+html[data-site-edition="edition3"] .e3-nmenu__stack-desc,
+html[data-site-edition="edition3"] .e3-svc-conv__sub,
+html[data-site-edition="edition3"] .hour__line,
+html[data-site-edition="edition3"] :where(.about-feature__copy) p:not([class]),
+html[data-site-edition="edition3"] :where(.e3-container) p:not([class]),
+html[data-site-edition="edition3"] :where(.e3-lounge-split) p:not([class]),
+html[data-site-edition="edition3"] :where(.e3-step) div:not([class]),
+html[data-site-edition="edition3"] :where(.finale__closing) li:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-body) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-body) !important;
+  letter-spacing: 0 !important;
+  text-wrap: pretty !important;
+}
+
+/* ---------- small ---------- */
+html[data-site-edition="edition3"] .about-believe__copy,
+html[data-site-edition="edition3"] .about-believe__item-copy,
+html[data-site-edition="edition3"] .about-copy,
+html[data-site-edition="edition3"] .about-ethos__copy,
+html[data-site-edition="edition3"] .about-founder__focus,
+html[data-site-edition="edition3"] .about-founder__index-total,
+html[data-site-edition="edition3"] .about-founder__role,
+html[data-site-edition="edition3"] .about-founder__summary,
+html[data-site-edition="edition3"] .ct-fact__value,
+html[data-site-edition="edition3"] .ct-faq__a,
+html[data-site-edition="edition3"] .ct-map__chip,
+html[data-site-edition="edition3"] .e3-areas__aside,
+html[data-site-edition="edition3"] .e3-areas__card-desc,
+html[data-site-edition="edition3"] .e3-areas__mini-desc,
+html[data-site-edition="edition3"] .e3-bcontact__aside,
+html[data-site-edition="edition3"] .e3-bcontact__info-link,
+html[data-site-edition="edition3"] .e3-bcontact__info-val,
+html[data-site-edition="edition3"] .e3-bcontact__map-badge,
+html[data-site-edition="edition3"] .e3-bcontact__promo-copy,
+html[data-site-edition="edition3"] .e3-card__text,
+html[data-site-edition="edition3"] .e3-drawer__sublink,
+html[data-site-edition="edition3"] .e3-gstories__meta,
+html[data-site-edition="edition3"] .e3-gstories__name,
+html[data-site-edition="edition3"] .e3-gstories__quote,
+html[data-site-edition="edition3"] .e3-gstories__sub,
+html[data-site-edition="edition3"] .e3-hero__card-text,
+html[data-site-edition="edition3"] .e3-hero__paragraph,
+html[data-site-edition="edition3"] .e3-mega__service,
+html[data-site-edition="edition3"] .e3-method__card-line,
+html[data-site-edition="edition3"] .e3-pairings__card-line,
+html[data-site-edition="edition3"] .e3-pairings__details,
+html[data-site-edition="edition3"] .e3-svc-before__disclaimer,
+html[data-site-edition="edition3"] .e3-svc-before__step-desc,
+html[data-site-edition="edition3"] .e3-svc-callout__body,
+html[data-site-edition="edition3"] .e3-svc-card__desc,
+html[data-site-edition="edition3"] .e3-svc-card__pill,
+html[data-site-edition="edition3"] .e3-svc-group__sub,
+html[data-site-edition="edition3"] .e3-tech__card-title,
+html[data-site-edition="edition3"] .e3-tech__feels,
+html[data-site-edition="edition3"] .e3-tech__intro,
+html[data-site-edition="edition3"] .e3-tech__note,
+html[data-site-edition="edition3"] .e3-tech__what,
+html[data-site-edition="edition3"] :where(.ct-facts__line) a:not([class]),
+html[data-site-edition="edition3"] :where(.ct-facts__line) span:not([class]),
+html[data-site-edition="edition3"] :where(.ct-map__open) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-bcontact__select) option:not([class]),
+html[data-site-edition="edition3"] :where(.e3-card-grid-2) a:not([class]),
+html[data-site-edition="edition3"] :where(.e3-card__foot) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-hero__card-link) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-mega__note) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-mega__service) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-metal-bar) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-nmenu__check-item) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-pairings__more-link) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-small) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-small) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- label ---------- */
+html[data-site-edition="edition3"] .about-believe__pill,
+html[data-site-edition="edition3"] .ct-chip,
+html[data-site-edition="edition3"] .ct-door__label,
+html[data-site-edition="edition3"] .e2-atlas__card-kicker,
+html[data-site-edition="edition3"] .e2-atlas__pill,
+html[data-site-edition="edition3"] .e3-areas__pill,
+html[data-site-edition="edition3"] .e3-bcontact__eyebrow-pill,
+html[data-site-edition="edition3"] .e3-bcontact__promo-pill,
+html[data-site-edition="edition3"] .e3-card__pill-inline,
+html[data-site-edition="edition3"] .e3-eyebrow,
+html[data-site-edition="edition3"] .e3-footer__heading,
+html[data-site-edition="edition3"] .e3-gstories__pill,
+html[data-site-edition="edition3"] .e3-hero__card-label,
+html[data-site-edition="edition3"] .e3-lounge-film__location,
+html[data-site-edition="edition3"] .e3-method__pill,
+html[data-site-edition="edition3"] .e3-nmenu__pill,
+html[data-site-edition="edition3"] .e3-pairings__meta,
+html[data-site-edition="edition3"] .e3-pairings__pill,
+html[data-site-edition="edition3"] .e3-saisei__marquee-dot,
+html[data-site-edition="edition3"] .e3-saisei__pill,
+html[data-site-edition="edition3"] .e3-svc-before__eyebrow,
+html[data-site-edition="edition3"] .e3-svc-callout__eyebrow,
+html[data-site-edition="edition3"] .e3-tech__pill,
+html[data-site-edition="edition3"] .t-label,
+html[data-site-edition="edition3"] :where(.about-ethos__meta) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-card-grid-2) div:not([class]),
+html[data-site-edition="edition3"] :where(.e3-card__badge) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-lounge-film__badge) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-lounge-film__toggle) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-mega__all) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-mega__view) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-saisei__marquee-item) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-tech__eyebrow) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-label) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: var(--lh-label) !important;
+  letter-spacing: var(--ls-label) !important;
+  text-transform: uppercase !important;
+}
+
+/* ---------- button ---------- */
+html[data-site-edition="edition3"] .about-founders__pillar,
+html[data-site-edition="edition3"] .btn__label,
+html[data-site-edition="edition3"] .e2-atlas__card-secondary,
+html[data-site-edition="edition3"] .e3-btn,
+html[data-site-edition="edition3"] .e3-filter-pill,
+html[data-site-edition="edition3"] .e3-method__step-name,
+html[data-site-edition="edition3"] .e3-nmenu__cta-pill,
+html[data-site-edition="edition3"] .e3-svc-card__more,
+html[data-site-edition="edition3"] .hour__control,
+html[data-site-edition="edition3"] :where(.about-believe__cta) span:not([class]),
+html[data-site-edition="edition3"] :where(.ct-pill) span:not([class]),
+html[data-site-edition="edition3"] :where(.e2-atlas__card-cta) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-bcontact__pill-btn) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-btn) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-hero__book-btn) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-mega__note) button:not([class]),
+html[data-site-edition="edition3"] :where(.e3-method__cta-btn) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-pairings__cta) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-saisei__btn) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-svc-pill-btn) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-tech__cta) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-button) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: var(--lh-button) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- nav ---------- */
+html[data-site-edition="edition3"] .e3-drawer__trigger,
+html[data-site-edition="edition3"] .e3-mega__cat,
+html[data-site-edition="edition3"] .e3-nav__link,
+html[data-site-edition="edition3"] :where(.e3-drawer__trigger) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-mega__cat) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-nav__link) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-nav) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: var(--lh-nav) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- form-label ---------- */
+html[data-site-edition="edition3"] .ct-field__label,
+html[data-site-edition="edition3"] .e3-bcontact__label {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-form-label) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: var(--lh-form-label) !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- counter ---------- */
+html[data-site-edition="edition3"] .about-believe__reticle-num,
+html[data-site-edition="edition3"] .e3-areas__num,
+html[data-site-edition="edition3"] .e3-gstories__avatar,
+html[data-site-edition="edition3"] .e3-gstories__time,
+html[data-site-edition="edition3"] .e3-hero__card-count,
+html[data-site-edition="edition3"] .e3-lounge-film__stage-index,
+html[data-site-edition="edition3"] .e3-mega__cat-count,
+html[data-site-edition="edition3"] .e3-method__counter,
+html[data-site-edition="edition3"] .e3-method__step-num,
+html[data-site-edition="edition3"] .e3-nmenu__visual-num,
+html[data-site-edition="edition3"] .e3-step__num,
+html[data-site-edition="edition3"] .e3-svc-before__num {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-counter) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: var(--lh-counter) !important;
+  letter-spacing: var(--ls-counter) !important;
+}
+
+/* ---------- footer ---------- */
+html[data-site-edition="edition3"] .e3-footer__link,
+html[data-site-edition="edition3"] :where(.e3-footer__bottom) a:not([class]),
+html[data-site-edition="edition3"] :where(.e3-footer__bottom) button:not([class]),
+html[data-site-edition="edition3"] :where(.e3-footer__bottom) p:not([class]),
+html[data-site-edition="edition3"] :where(.e3-footer__bottom) span:not([class]),
+html[data-site-edition="edition3"] :where(.e3-footer__grid) p:not([class]),
+html[data-site-edition="edition3"] :where(.e3-footer__grid) span:not([class]) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-footer) !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  line-height: var(--lh-footer) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Serif accent: one phrase inside a one-part headline ---------- */
+html[data-site-edition="edition3"] .about-believe__title-accent,
+html[data-site-edition="edition3"] .about-hero__headline-italic,
+html[data-site-edition="edition3"] .e2-atlas__heading-accent,
+html[data-site-edition="edition3"] .e3-bcontact__title-accent,
+html[data-site-edition="edition3"] .e3-gstories__title-accent,
+html[data-site-edition="edition3"] .e3-method__title-accent,
+html[data-site-edition="edition3"] .e3-pairings__title-accent,
+html[data-site-edition="edition3"] .e3-svc-italic-clay,
+html[data-site-edition="edition3"] .e3-svc-italic-gold,
+html[data-site-edition="edition3"] :where(.ct) em:not([class]),
+html[data-site-edition="edition3"] :where(.ct-door__title) em:not([class]),
+html[data-site-edition="edition3"] :where(.ct-h2) em:not([class]),
+html[data-site-edition="edition3"] :where(.e3-hero__card-title) em:not([class]) {
+  font-family: var(--font-accent) !important;
+  font-size: inherit !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  line-height: inherit !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+/* ---------- Two-part headlines: the payoff takes its own line in Poppins Medium ---------- */
+html[data-site-edition="edition3"] .e3-hero__headline-accent,
+html[data-site-edition="edition3"] .e3-nmenu__title-accent,
+html[data-site-edition="edition3"] .e3-areas__title-accent,
+html[data-site-edition="edition3"] .e3-tech__title-accent,
+html[data-site-edition="edition3"] .e3-bcontact__promo-accent {
+  display: block !important;
+  font-family: var(--font-sans) !important;
+  font-size: inherit !important;
+  font-style: normal !important;
+  font-weight: 500 !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  text-transform: none !important;
+  color: inherit !important;
+}
+
+/* ---------- Reading measure: paragraphs stay within about 560px ---------- */
+html[data-site-edition="edition3"] :where(.e3-container) p:not([class]) {
+  max-width: 560px !important;
+}
+
+/* ---------- Forms ---------- */
+html[data-site-edition="edition3"] :where(.e3-root, .water-scroll, .e3-modal-backdrop, .e3-drawer, .ct) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  font-family: var(--font-sans) !important;
+  font-size: var(--fs-input) !important;
+  font-weight: 300 !important;
+  line-height: var(--lh-input) !important;
+  letter-spacing: 0 !important;
+}
+
+/* ---------- Emphasis: a short lead-in may be Medium; nothing is bolder ---------- */
+html[data-site-edition="edition3"] :where(.e3-root, .water-scroll, .e3-modal-backdrop, .e3-drawer) :is(strong, b) {
+  font-weight: 500 !important;
+}

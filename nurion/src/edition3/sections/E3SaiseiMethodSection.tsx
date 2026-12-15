@@ -46,7 +46,7 @@ const METHOD_STEPS: readonly MethodStep[] = [
     name: "Renew",
     line: "Small, regular care adds up. That is 再生, life once more.",
     image: "/images/saisei-method-renew.jpg",
-    imageAlt: "Calm restorative care session at NURION",
+    imageAlt: "Calm restorative care session at Nurion",
     imagePosition: "50% 32%",
   },
 ];
@@ -371,7 +371,7 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
                 className="e3-method__cta-btn"
                 onClick={onOpenBooking}
               >
-                <span>Book a Saisei Consult</span>
+                <span>Book a Saisei consult</span>
                 <ArrowRight size={15} strokeWidth={1.85} aria-hidden="true" />
               </button>
             </div>

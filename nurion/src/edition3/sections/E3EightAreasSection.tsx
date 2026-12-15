@@ -16,7 +16,7 @@ interface AreaCardItem {
 }
 
 /**
- * All 7 areas paired with "01 Skin" in THE NURION MENU to complete the 8 areas of care.
+ * All 7 areas paired with "01 Skin" in THE Nurion MENU to complete the 8 areas of care.
  * Initial slot mapping matches the reference bento:
  *   [0] Left Tall Photo | [1] Center Top Ivory | [2] Center Bottom Ivory | [3] Right Tall Photo
  *   [4] Bottom Left Circle | [5] Bottom Center Circle | [6] Bottom Right Circle
@@ -29,7 +29,7 @@ const INITIAL_AREAS: readonly AreaCardItem[] = [
       "Far-infrared heat, cold immersion, PEMF, red-light photobiomodulation and hyperbaric oxygen. Oxygen follows medical screening.",
     href: "/services/category/wellness-restoration",
     image: "/images/e3-pin-infrared-sauna-v1.webp",
-    imageAlt: "Warm cedar far-infrared sauna suite at NURION",
+    imageAlt: "Warm cedar far-infrared sauna suite at Nurion",
     imagePosition: "50% 42%",
   },
   {
@@ -39,7 +39,7 @@ const INITIAL_AREAS: readonly AreaCardItem[] = [
       "Digital scalp analysis first. Then growth-factor therapy and Korean scalp protocols, prescribed by our doctor.",
     href: "/services/category/hair-scalp",
     image: "/images/eight-areas-hair-scalp.jpg",
-    imageAlt: "Botanical steam mist and Korean head spa scalp care at NURION",
+    imageAlt: "Botanical steam mist and Korean head spa scalp care at Nurion",
     imagePosition: "50% 44%",
   },
   {
@@ -49,7 +49,7 @@ const INITIAL_AREAS: readonly AreaCardItem[] = [
       "Body composition scan first: fat, muscle and water. Then radiofrequency, focused ultrasound and cavitation, in a planned course.",
     href: "/services/category/body-performance",
     image: "/images/eight-areas-body.jpg",
-    imageAlt: "Warm non-surgical body sculpting care in a serene NURION suite",
+    imageAlt: "Warm non-surgical body sculpting care in a serene Nurion suite",
     imagePosition: "50% 42%",
   },
   {
@@ -59,7 +59,7 @@ const INITIAL_AREAS: readonly AreaCardItem[] = [
       "Posture and movement assessment first. Then reformer Pilates, yoga and strength, programmed by our physio.",
     href: "/services/category/movement-recovery",
     image: "/images/category-movement-client-v1.webp",
-    imageAlt: "Guided reformer Pilates and studio movement session at NURION",
+    imageAlt: "Guided reformer Pilates and studio movement session at Nurion",
     imagePosition: "50% 26%",
   },
   {
@@ -98,7 +98,7 @@ const FLIP_DURATION_MS = 760;
 
 /**
  * Edition 3 "EIGHT AREAS OF CARE" asymmetric editorial bento section directly below
- * "THE NURION MENU". Every 5 seconds the 7 cards smoothly FLIP-glide into rotated
+ * "THE Nurion MENU". Every 5 seconds the 7 cards smoothly FLIP-glide into rotated
  * slots so every area gets featured in the large left and right photo showcases.
  */
 export function E3EightAreasSection() {
