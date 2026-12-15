@@ -1,18 +1,11 @@
 import { ArrowUpRight, X } from "lucide-react";
-import { Fragment, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { SiteImage, useContent } from "@/cms/public";
-import type { MediaSlot } from "@/cms/registry";
 import { Button } from "@/components/Button";
 import { Kanji } from "@/components/Kanji";
 import { Emblem } from "@/components/Logo";
-import { careNotice, doors, loungeDetails } from "@/content/brand";
-import {
-  aboutImage,
-  environmentImages,
-  founderImages,
-  peopleImages,
-  type ConceptImage,
-} from "@/content/imagery";
+import { careNotice, doors } from "@/content/brand";
+import { founderImages } from "@/content/imagery";
 import { philosophyPage as philosophy, teamPage as team } from "@/content/pages";
 import { localSlot } from "@/content/visit";
 import { page } from "@/scroll/page";
@@ -53,56 +46,6 @@ const FOUNDER_SUMMARIES = [
 ] as const;
 
 const chapter = (row: number) => ({ "--about-row": row }) as CSSProperties;
-
-function AboutPhoto({
-  row,
-  scene,
-  image,
-  slot,
-  titleId,
-  children,
-}: {
-  row: number;
-  scene: "hero" | "symbol" | "feature" | "close";
-  image: ConceptImage;
-  slot?: MediaSlot;
-  titleId: string;
-  children: ReactNode;
-}) {
-  const hero = scene === "hero";
-  const resolvedSlot = slot
-    ? {
-        ...slot,
-        focus: slot.url ? slot.focus : (image.focus ?? slot.focus),
-      }
-    : localSlot(image);
-  return (
-    <>
-      <div
-        className={`about-backdrop about-backdrop--${scene}`}
-        style={chapter(row)}
-        data-about-backdrop={hero ? "hero" : undefined}
-      >
-        <SiteImage
-          image={image}
-          slot={resolvedSlot}
-          sizes="100vw"
-          decoding="async"
-          loading={hero ? "eager" : "lazy"}
-          fetchPriority={hero ? "high" : undefined}
-        />
-      </div>
-      <section
-        className={`about-layer about-photo about-photo--${scene}`}
-        style={chapter(row)}
-        data-about-motion={hero ? "hero" : undefined}
-        aria-labelledby={titleId}
-      >
-        {children}
-      </section>
-    </>
-  );
-}
 
 function E3AboutContent() {
   const { openBooking } = useE3Booking();
@@ -492,7 +435,21 @@ function E3AboutContent() {
 
         <E3ScatterWords style={chapter(9)} />
 
-        <AboutPhoto row={10} scene="close" image={peopleImages.consult} titleId="team-close-title">
+        <div className="about-backdrop about-backdrop--close" style={chapter(10)}>
+          <img
+            src="/images/about-conversation-bg.jpg"
+            alt="Three serene vignettes of hands touching still sunlit water and resting in calm meditation"
+            style={{ objectPosition: "50% 50%" }}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="about-close__scrim" aria-hidden="true" />
+        </div>
+        <section
+          className="about-layer about-photo about-photo--close"
+          style={chapter(10)}
+          aria-labelledby="team-close-title"
+        >
           <div className="about-photo__center about-heading">
             <Emblem className="about-close__emblem" />
             <p className="t-label">{aboutPage.closeEyebrow || philosophy.label}</p>
@@ -509,7 +466,7 @@ function E3AboutContent() {
               </Button>
             </div>
           </div>
-        </AboutPhoto>
+        </section>
 
         <div className="about-layer about-location" style={chapter(11)}>
           <div className="about-inset about-location__notice">

@@ -23,21 +23,21 @@ const BELIEFS: readonly BeliefItem[] = [
     title: "Renewal is the philosophy.",
     body: "Care for how you look, feel, move and age, as one practice.",
     box: { top: "28%", left: "31%", size: "19%" },
-    tilt: { rx: 2.2, ry: -3.2 },
+    tilt: { rx: 3.8, ry: -6.2 },
   },
   {
     numeral: "II",
     title: "Considered care is the difference.",
     body: "We listen first, assess before treating, and explain every option.",
     box: { top: "46%", left: "52%", size: "18%" },
-    tilt: { rx: -0.8, ry: 3.4 },
+    tilt: { rx: -1.4, ry: 6.8 },
   },
   {
     numeral: "III",
     title: "Feeling well is the promise.",
     body: "A calm space you want to come back to, not a clinic you rush through.",
     box: { top: "61%", left: "26%", size: "20%" },
-    tilt: { rx: -2.4, ry: -2.2 },
+    tilt: { rx: -4.2, ry: -4.4 },
   },
 ];
 
@@ -45,7 +45,7 @@ export function E3AboutBelieveSection({ onOpenBooking }: E3AboutBelieveSectionPr
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [userLocked, setUserLocked] = useState(false);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(true);
   const [pointer, setPointer] = useState<{ rx: number; ry: number; tx: number; ty: number }>({
     rx: 0,
     ry: 0,
@@ -73,14 +73,14 @@ export function E3AboutBelieveSection({ onOpenBooking }: E3AboutBelieveSectionPr
     return () => observer.disconnect();
   }, []);
 
-  // Gentle ambient scan cycle across I -> II -> III unless user hovers/focuses one.
+  // Continuous automatic scan cycle across I -> II -> III so the face & reticles always stay alive.
   useEffect(() => {
-    if (!inView || userLocked || prefersReducedMotion()) return;
+    if (userLocked || prefersReducedMotion()) return;
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % BELIEFS.length);
-    }, 3200);
+    }, 2700);
     return () => window.clearInterval(timer);
-  }, [inView, userLocked]);
+  }, [userLocked]);
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType === "touch" || prefersReducedMotion()) return;
@@ -155,6 +155,9 @@ export function E3AboutBelieveSection({ onOpenBooking }: E3AboutBelieveSectionPr
                   loading="lazy"
                   decoding="async"
                 />
+
+                {/* Moving studio key-light reflection that glides across skin in sync with 3D head turn */}
+                <span className="about-believe__portrait-sheen" aria-hidden="true" />
 
                 {/* Interactive floating diagnostic reticles synced with the 3 beliefs */}
                 {BELIEFS.map((item, idx) => {
