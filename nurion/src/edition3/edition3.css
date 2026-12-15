@@ -7621,3 +7621,595 @@ a.e3-chip:hover {
   justify-content: center;
   gap: 10px;
 }
+
+/* ============================================================================
+   Edition 3 Editorial Service Category Body (Cards · Before Any Treatment · CTA)
+   ============================================================================ */
+
+.e3-svc-editorial {
+  background: var(--e3-bg);
+  color: var(--e3-fg);
+}
+
+.e3-svc-italic-clay {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #96604d;
+}
+
+.e3-svc-italic-gold {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #eed697;
+}
+
+/* --- 1. Numbered Editorial Groups --- */
+
+.e3-svc-groups-band {
+  padding: clamp(28px, 3.6vw, 48px) 0 clamp(24px, 3vw, 36px);
+}
+
+.e3-svc-group {
+  padding-top: clamp(32px, 4vw, 48px);
+  margin-top: clamp(44px, 5vw, 68px);
+  border-top: 1px solid rgba(59, 36, 20, 0.11);
+}
+
+.e3-svc-group.is-first {
+  margin-top: 0;
+}
+
+.e3-svc-group__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 36px;
+  margin-bottom: clamp(26px, 3vw, 36px);
+}
+
+.e3-svc-group__title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: clamp(10px, 1.3vw, 16px);
+  font-family: var(--e3-font-sans);
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: #2f1c10;
+}
+
+.e3-svc-group__num {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(20px, 2vw, 25px);
+  color: #96604d;
+  flex-shrink: 0;
+}
+
+.e3-svc-group__sub {
+  margin: 0;
+  max-width: 360px;
+  font-size: 13.5px;
+  line-height: 1.56;
+  color: #65493a;
+}
+
+/* --- Card Grids --- */
+
+.e3-svc-grid {
+  display: grid;
+  gap: clamp(16px, 1.8vw, 22px);
+  align-items: stretch;
+}
+
+.e3-svc-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.e3-svc-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.e3-svc-card-wrap {
+  height: 100%;
+}
+
+.e3-svc-callout-wrap {
+  grid-column: span 2;
+  height: 100%;
+}
+
+/* --- Editorial Service Card --- */
+
+.e3-svc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 12px 12px 18px;
+  border-radius: 22px;
+  background: #f5f1ea;
+  border: 1px solid rgba(59, 36, 20, 0.065);
+  color: #2c1a0e;
+  transition:
+    transform 340ms var(--e3-ease),
+    box-shadow 340ms var(--e3-ease),
+    border-color 260ms ease,
+    background-color 260ms ease;
+}
+
+.e3-svc-anchor {
+  position: absolute;
+  top: -96px;
+  left: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .e3-svc-card:hover {
+    transform: translateY(-5px);
+    background: #f8f5ef;
+    border-color: rgba(59, 36, 20, 0.14);
+    box-shadow: 0 20px 42px rgba(59, 36, 20, 0.085);
+  }
+}
+
+.e3-svc-card__media {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #e9e0d4;
+}
+
+.e3-svc-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 680ms var(--e3-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .e3-svc-card:hover .e3-svc-card__media img {
+    transform: scale(1.045);
+  }
+}
+
+.e3-svc-card__pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(250, 248, 243, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #3b2414;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  box-shadow: 0 2px 8px rgba(31, 18, 9, 0.08);
+}
+
+.e3-svc-card__pill--upper {
+  position: static;
+  width: fit-content;
+  background: #fffdf9;
+  border: 1px solid rgba(59, 36, 20, 0.08);
+  padding: 6px 13px;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c5e4b;
+  box-shadow: none;
+}
+
+.e3-svc-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 8px 0;
+}
+
+.e3-svc-card__title {
+  margin: 0 0 8px;
+  font-family: var(--e3-font-sans);
+  font-weight: 400;
+  font-size: 18.5px;
+  line-height: 1.24;
+  letter-spacing: -0.014em;
+  color: #2c1a0e;
+}
+
+.e3-svc-card__desc {
+  margin: 0 0 22px;
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.56;
+  color: #65493a;
+}
+
+.e3-svc-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 2px;
+}
+
+.e3-svc-card__more {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #3b2414;
+  letter-spacing: 0.01em;
+}
+
+.e3-svc-card__arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #472617;
+  color: #faf8f3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    transform 260ms var(--e3-ease),
+    background-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .e3-svc-card:hover .e3-svc-card__arrow {
+    background: #2f180d;
+    transform: translateX(3px);
+  }
+}
+
+/* Text-only card variant (e.g. Cautery · Skin tags) */
+.e3-svc-card--text {
+  padding: 24px 22px 20px;
+  justify-content: space-between;
+  min-height: 280px;
+}
+
+.e3-svc-card__text-main {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+/* --- Wide Dark Callout Card ("Not sure which one") --- */
+
+.e3-svc-callout {
+  height: 100%;
+  min-height: 280px;
+  border-radius: 22px;
+  padding: clamp(28px, 3.2vw, 44px);
+  background: linear-gradient(140deg, #4b2818 0%, #3a1f12 100%);
+  color: #faf8f3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  box-shadow: 0 20px 44px rgba(42, 22, 12, 0.14);
+}
+
+.e3-svc-callout__eyebrow {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: rgba(238, 214, 151, 0.72);
+  margin-bottom: 12px;
+}
+
+.e3-svc-callout__title {
+  margin: 0 0 12px;
+  font-family: var(--e3-font-sans);
+  font-weight: 400;
+  font-size: clamp(24px, 2.5vw, 33px);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+  color: #faf8f3;
+  max-width: 460px;
+}
+
+.e3-svc-callout__body {
+  margin: 0 0 26px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(250, 248, 243, 0.76);
+  max-width: 440px;
+}
+
+/* --- Signature Pill CTA Buttons with Circular Arrow --- */
+
+.e3-svc-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--e3-font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform 240ms var(--e3-ease),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 240ms ease;
+}
+
+.e3-svc-pill-btn__circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 240ms var(--e3-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .e3-svc-pill-btn:hover {
+    transform: translateY(-2px);
+  }
+  .e3-svc-pill-btn:hover .e3-svc-pill-btn__circle {
+    transform: translateX(2px);
+  }
+}
+
+.e3-svc-pill-btn--gold {
+  background: #eed697;
+  color: #2c1a0e;
+}
+
+.e3-svc-pill-btn--gold:hover {
+  background: #f5e2ae;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.e3-svc-pill-btn--gold .e3-svc-pill-btn__circle {
+  background: #432415;
+  color: #faf8f3;
+}
+
+.e3-svc-pill-btn--dark {
+  background: #432415;
+  color: #faf8f3;
+}
+
+.e3-svc-pill-btn--dark:hover {
+  background: #2f180d;
+  box-shadow: 0 12px 26px rgba(59, 36, 20, 0.22);
+}
+
+.e3-svc-pill-btn--dark .e3-svc-pill-btn__circle {
+  background: #eed697;
+  color: #2c1a0e;
+}
+
+.e3-svc-pill-btn--cream {
+  background: #f3ede4;
+  color: #3b2414;
+  border-color: rgba(59, 36, 20, 0.09);
+}
+
+.e3-svc-pill-btn--cream:hover {
+  background: #ebe2d5;
+  border-color: rgba(59, 36, 20, 0.18);
+  box-shadow: 0 10px 22px rgba(59, 36, 20, 0.08);
+}
+
+.e3-svc-pill-btn--cream .e3-svc-pill-btn__circle {
+  background: #432415;
+  color: #faf8f3;
+}
+
+/* --- 2. Before Any Treatment / Procedure Dark Block --- */
+
+.e3-svc-before-band {
+  padding: clamp(32px, 4.5vw, 56px) 0 0;
+}
+
+.e3-svc-before {
+  border-radius: 26px;
+  padding: clamp(44px, 5.4vw, 72px) clamp(24px, 4.8vw, 60px);
+  background: linear-gradient(160deg, #432516 0%, #351d11 100%);
+  color: #faf8f3;
+  box-shadow: 0 26px 64px rgba(42, 22, 12, 0.15);
+}
+
+.e3-svc-before__eyebrow {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: rgba(238, 214, 151, 0.72);
+  margin-bottom: 12px;
+}
+
+.e3-svc-before__title {
+  margin: 0 0 clamp(36px, 4.5vw, 54px);
+  text-align: center;
+  font-family: var(--e3-font-sans);
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #faf8f3;
+}
+
+.e3-svc-before__timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.8vw, 36px);
+}
+
+.e3-svc-before__rail {
+  position: absolute;
+  top: 5.5px;
+  left: 6px;
+  right: 0;
+  height: 1px;
+  background: rgba(238, 214, 151, 0.22);
+  pointer-events: none;
+}
+
+.e3-svc-before__step {
+  position: relative;
+  z-index: 1;
+}
+
+.e3-svc-before__dot {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #eed697;
+  box-shadow: 0 0 0 4px rgba(238, 214, 151, 0.12);
+  margin-bottom: 18px;
+}
+
+.e3-svc-before__num {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: rgba(238, 214, 151, 0.62);
+  margin-bottom: 8px;
+}
+
+.e3-svc-before__step-title {
+  margin: 0 0 10px;
+  font-family: var(--e3-font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #faf8f3;
+}
+
+.e3-svc-before__step-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: rgba(250, 248, 243, 0.72);
+}
+
+.e3-svc-before__disclaimer {
+  margin: clamp(36px, 4.2vw, 52px) auto 0;
+  max-width: 580px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(250, 248, 243, 0.56);
+}
+
+/* --- 3. Start With a Conversation CTA --- */
+
+.e3-svc-conv-band {
+  padding: clamp(64px, 7.5vw, 108px) 0 clamp(72px, 8.5vw, 116px);
+}
+
+.e3-svc-conv {
+  text-align: center;
+  max-width: 660px;
+  margin-inline: auto;
+}
+
+.e3-svc-conv__title {
+  margin: 0 0 18px;
+  font-family: var(--e3-font-sans);
+  font-weight: 400;
+  font-size: clamp(36px, 4.8vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  color: #2c1a0e;
+}
+
+.e3-svc-conv__sub {
+  margin: 0 auto 30px;
+  max-width: 440px;
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: #65493a;
+}
+
+.e3-svc-conv__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* --- Responsive Adjustments --- */
+
+@media (max-width: 1080px) {
+  .e3-svc-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .e3-svc-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .e3-svc-callout-wrap {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .e3-svc-group__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .e3-svc-group__sub {
+    max-width: 540px;
+  }
+  .e3-svc-before__timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+  }
+  .e3-svc-before__rail {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .e3-svc-grid--4,
+  .e3-svc-grid--3 {
+    grid-template-columns: 1fr;
+  }
+  .e3-svc-callout-wrap {
+    grid-column: span 1;
+  }
+  .e3-svc-before__timeline {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .e3-svc-before {
+    border-radius: 22px;
+    padding: 36px 20px;
+  }
+  .e3-svc-pill-btn {
+    white-space: normal;
+    text-align: left;
+  }
+}
