@@ -255,7 +255,7 @@ export function E3EightAreasSection() {
               </div>
             </Link>
 
-            {/* Center 2 Stacked Ivory Cards */}
+            {/* Center 2 Stacked Ivory Cards (with horizontal photo between title and body) */}
             <div className="e3-areas__center-stack">
               {centerCards.map((card) => (
                 <Link
@@ -269,6 +269,18 @@ export function E3EightAreasSection() {
                     <span className="e3-areas__num">{card.num}</span>
                     <h3 className="e3-areas__card-title">{card.title}</h3>
                   </div>
+
+                  <span className="e3-areas__mid-photo">
+                    <img
+                      src={card.image}
+                      alt={card.imageAlt}
+                      className="e3-areas__mid-img"
+                      style={card.imagePosition ? { objectPosition: card.imagePosition } : undefined}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+
                   <p className="e3-areas__card-desc">{card.description}</p>
                 </Link>
               ))}
