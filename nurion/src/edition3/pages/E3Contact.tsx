@@ -1,17 +1,18 @@
-import { ArrowRight, Check, ChevronDown, Mail, MessageCircle, MessageSquare, Phone, User } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Clock, Mail, MapPin, Minus, Phone, Plus } from "lucide-react";
 import { useState } from "react";
 
-import { SiteImage, useContent } from "@/cms/public";
+import { useContent } from "@/cms/public";
 import { useConsultation } from "@/components/consultation/useConsultation";
-import { Emblem } from "@/components/Logo";
-import { careNotice, loungeDetails } from "@/content/brand";
-import { peopleImages } from "@/content/imagery";
+import { loungeDetails } from "@/content/brand";
 import { contactPage } from "@/content/visit";
+import { scroller } from "@/scroll/scroller";
 
-import { E2LocationMap } from "../components/E2LocationMap";
+import { GOOGLE_MAP_EMBED, GOOGLE_MAP_LINK, toReadableAddress } from "../components/E2LocationMap";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3PageHeader } from "../components/E3PageHeader";
 import { E3Reveal } from "../components/E3Reveal";
+
+import "../styles/e3-contact.css";
 
 function E3ContactContent() {
   const { openBooking } = useE3Booking();
@@ -35,11 +36,19 @@ function E3ContactContent() {
   const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
   const email = footer.email || loungeDetails.email;
   const emailHref = footer.contact[2]?.href || (email ? `mailto:${email}` : loungeDetails.emailHref);
-  const cards = contactDoc.cards;
-  const faqs = contactDoc.faqs.length > 0 ? contactDoc.faqs : contactPage.faqs.items.map((item) => ({ q: item.q, a: item.a ?? "" }));
+  const addressLines = toReadableAddress(footer.visit[0]?.value || "No. 58, Second Floor\nSector 12-B, Dwarka, New Delhi")
+    .split(/\s*\n+\s*/)
+    .filter(Boolean);
+  const faqs =
+    contactDoc.faqs.length > 0
+      ? contactDoc.faqs
+      : contactPage.faqs.items.map((item) => ({ q: item.q, a: item.a ?? "" }));
+
+  const book = () => openBooking({ heading: "Book a consultation" });
+  const toQuestion = () => scroller.scrollTo("#question");
 
   return (
-    <>
+    <div className="ct">
       <E3PageHeader
         eyebrow={contactDoc.eyebrow || contactPage.label}
         title={contactDoc.title || contactPage.title}
@@ -47,340 +56,259 @@ function E3ContactContent() {
         objectPosition="50% 42%"
       />
 
-      <section className="e3-section e3-grid-bg">
-        <div className="e3-container" style={{ display: "flex", flexDirection: "column", gap: 48 }}>
-          {/* Quick Contact Cards */}
-          <div className="e3-card-grid-4">
-            <E3Reveal>
-              <div
-                className="e3-location-card"
-                style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
-              >
-                <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  {cards[0]?.eyebrow || "Fastest"}
-                </div>
-                <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  {cards[0]?.title || "Book a Consultation"}
-                </h2>
-                <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  {cards[0]?.body || "Pick your interest and preferred time in under a minute."}
-                </p>
-                <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                  <button
-                    type="button"
-                    className="e3-btn e3-btn--primary"
-                    onClick={() => openBooking({ heading: cards[0]?.title || "Book a Consultation" })}
-                  >
-                    <span>{cards[0]?.cta || "Book Now"}</span>
-                    <ArrowRight size={14} />
+      <section className="ct-band">
+        <div className="ct-wrap">
+          <p className="ct-lead">{contactPage.lead}</p>
+
+          {/* Two ways in */}
+          <div className="ct-doors">
+            <E3Reveal className="ct-door-wrap">
+              <div className="ct-door ct-door--dark">
+                <span className="ct-door__label">Fastest</span>
+                <div className="ct-door__foot">
+                  <div>
+                    <h2 className="ct-door__title">
+                      Book a <em>consultation.</em>
+                    </h2>
+                    <p className="ct-door__line">Pick a time in under a minute.</p>
+                  </div>
+                  <button type="button" className="ct-pill ct-pill--yellow" onClick={book}>
+                    <span>Book now</span>
+                    <span className="ct-pill__dot" aria-hidden="true">
+                      <ArrowRight size={15} strokeWidth={1.7} />
+                    </span>
                   </button>
                 </div>
               </div>
             </E3Reveal>
 
-            <E3Reveal delay={60}>
-              <div
-                className="e3-location-card"
-                style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
-              >
-                <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  {cards[1]?.eyebrow || "Telephone"}
-                </div>
-                <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  {cards[1]?.title || "Speak with the Lounge"}
-                </h2>
-                <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  {cards[1]?.body || "Call our Dwarka lounge directly during opening hours."}
-                </p>
-                <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                  <a href={phoneHref} className="e3-btn e3-btn--outline e3-btn--sm">
-                    <Phone size={14} />
-                    <span>{cards[1]?.cta || phoneDisplay}</span>
-                  </a>
-                </div>
-              </div>
-            </E3Reveal>
-
-            <E3Reveal delay={120}>
-              <div
-                className="e3-location-card"
-                style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
-              >
-                <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  {cards[2]?.eyebrow || "WhatsApp"}
-                </div>
-                <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  {cards[2]?.title || "Message Us"}
-                </h2>
-                <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  {cards[2]?.body || "Questions, service options or rescheduling on WhatsApp."}
-                </p>
-                <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                  <a
-                    href={whatsAppHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="e3-btn e3-btn--outline e3-btn--sm"
-                  >
-                    <MessageCircle size={14} />
-                    <span>{cards[2]?.cta || "Open WhatsApp"}</span>
-                  </a>
-                </div>
-              </div>
-            </E3Reveal>
-
-            <E3Reveal delay={180}>
-              <div
-                className="e3-location-card"
-                style={{ height: "100%", display: "flex", flexDirection: "column", gap: 12 }}
-              >
-                <div className="e3-eyebrow" style={{ marginBottom: 0 }}>
-                  {cards[3]?.eyebrow || "Email"}
-                </div>
-                <h2 className="e3-serif" style={{ fontSize: 30, margin: 0 }}>
-                  {cards[3]?.title || "Write to Us"}
-                </h2>
-                <p style={{ fontSize: 14.5, color: "var(--e3-muted)", margin: 0 }}>
-                  {cards[3]?.body || "Send inquiries, partnerships or concierge notes by email."}
-                </p>
-                <div style={{ marginTop: "auto", paddingTop: 10 }}>
-                  <a href={emailHref} className="e3-btn e3-btn--outline e3-btn--sm">
-                    <Mail size={14} />
-                    <span>{cards[3]?.cta || email}</span>
-                  </a>
+            <E3Reveal delay={70} className="ct-door-wrap">
+              <div className="ct-door ct-door--light">
+                <span className="ct-door__label">Message</span>
+                <div className="ct-door__foot">
+                  <div>
+                    <h2 className="ct-door__title">
+                      Ask a <em>question.</em>
+                    </h2>
+                    <p className="ct-door__line">Questions about a treatment, or rescheduling.</p>
+                  </div>
+                  <button type="button" className="ct-pill ct-pill--sand" onClick={toQuestion}>
+                    <span>Write to us</span>
+                    <span className="ct-pill__dot" aria-hidden="true">
+                      <ArrowRight size={15} strokeWidth={1.7} />
+                    </span>
+                  </button>
                 </div>
               </div>
             </E3Reveal>
           </div>
 
-          {/* Ask a Question Form + FAQs */}
-          <div className="e3-booking-grid" id="question">
-            <E3Reveal>
-              <div className="e3-glass-stage">
-                <div className="e3-glass-stage__bg" aria-hidden="true">
-                  <SiteImage
-                    image={peopleImages.consult}
-                    slot={contactDoc.formBackdrop}
-                    sizes="(max-width: 960px) 100vw, 50vw"
-                    alt=""
-                    loading="lazy"
-                  />
-                  <div className="e3-glass-stage__wash" />
-                </div>
+          {/* Question form beside the live map */}
+          <div className="ct-ask" id="question">
+            <E3Reveal className="ct-ask__form-wrap">
+              <div className="ct-card ct-form-card">
+                <h2 className="ct-h2">
+                  How can <em>we help?</em>
+                </h2>
+                <p className="ct-form-card__lead">
+                  Ask us about a treatment or send a general question. For bookings, use{" "}
+                  <button type="button" className="ct-inline-link" onClick={book}>
+                    Book a consultation
+                  </button>
+                  .
+                </p>
 
-                <div className="e3-glass-card">
-                  <header className="e3-glass-header">
-                    <div className="e3-glass-emblem-wrap" aria-hidden="true">
-                      <Emblem className="e3-glass-emblem" />
-                    </div>
-                    <p className="e3-glass-eyebrow">{contactDoc.formEyebrow || "Write to Us"}</p>
-                    <h2 className="e3-glass-title" style={{ fontSize: "clamp(28px, 3vw, 36px)" }}>
-                      {contactDoc.formTitle || contactPage.question.title}
-                    </h2>
-                    <p className="e3-glass-subtitle">
-                      {contactDoc.formLeadPrefix || contactPage.question.lead[0]}
-                      <button
-                        type="button"
-                        onClick={() => openBooking({ heading: "Book a Consultation" })}
-                        style={{
-                          background: "none",
-                          border: 0,
-                          padding: 0,
-                          font: "inherit",
-                          color: "var(--e3-clay)",
-                          textDecoration: "underline",
-                          fontWeight: 500,
-                          cursor: "pointer",
-                        }}
-                      >
-                        {contactDoc.formLeadLink || contactPage.question.lead[1]}
-                      </button>
-                      {contactDoc.formLeadSuffix ?? contactPage.question.lead[2]}
-                    </p>
-                  </header>
-
-                  {status === "sent" ? (
-                    <div className="e3-form-success">
-                      <div className="e3-glass-success-icon" aria-hidden="true">
-                        <Check size={22} />
-                      </div>
-                      <h3 className="e3-serif" style={{ fontSize: 28, margin: "0 0 14px" }}>
-                        {contactDoc.formSentTitle || contactPage.question.sent}
-                      </h3>
-                      <button
-                        type="button"
-                        className="e3-btn e3-btn--outline e3-btn--sm"
-                        onClick={startOver}
-                      >
-                        {contactDoc.formAgainLabel || contactPage.question.again}
-                      </button>
-                    </div>
-                  ) : (
-                    <form id={formId} className="e3-form e3-glass-form" onSubmit={submit} noValidate>
-                      <div className="e3-form-row">
-                        <label className="e3-field">
-                          <span className="e3-field__label">{contactPage.question.fields.name}</span>
-                          <span className="e3-input-wrap">
-                            <User size={16} className="e3-input-icon" aria-hidden="true" />
-                            <input
-                              type="text"
-                              className="e3-input e3-input--icon"
-                              placeholder="Your full name"
-                              autoComplete="name"
-                              {...register("name")}
-                            />
-                          </span>
-                          {errors.name ? (
-                            <span className="e3-error">{errors.name.message}</span>
-                          ) : null}
-                        </label>
-
-                        <label className="e3-field">
-                          <span className="e3-field__label">{contactPage.question.fields.phone}</span>
-                          <span className="e3-input-wrap">
-                            <Phone size={16} className="e3-input-icon" aria-hidden="true" />
-                            <input
-                              type="tel"
-                              className="e3-input e3-input--icon"
-                              placeholder="+91"
-                              autoComplete="tel"
-                              {...register("phone")}
-                            />
-                          </span>
-                          {errors.phone ? (
-                            <span className="e3-error">{errors.phone.message}</span>
-                          ) : null}
-                        </label>
-                      </div>
-
-                      <label className="e3-field">
-                        <span className="e3-field__label">{contactPage.question.fields.message}</span>
-                        <span className="e3-input-wrap e3-input-wrap--textarea">
-                          <MessageSquare size={16} className="e3-input-icon" aria-hidden="true" />
-                          <textarea
-                            className="e3-textarea e3-textarea--icon"
-                            placeholder="Tell us what you'd like to ask..."
-                            {...register("message")}
-                          />
-                        </span>
-                        {errors.message ? (
-                          <span className="e3-error">{errors.message.message}</span>
-                        ) : null}
+                {status === "sent" ? (
+                  <div className="ct-sent">
+                    <span className="ct-sent__icon" aria-hidden="true">
+                      <Check size={20} />
+                    </span>
+                    <p className="ct-sent__title">{contactDoc.formSentTitle || contactPage.question.sent}</p>
+                    <button type="button" className="ct-pill ct-pill--sand" onClick={startOver}>
+                      <span>{contactDoc.formAgainLabel || contactPage.question.again}</span>
+                    </button>
+                  </div>
+                ) : (
+                  <form id={formId} className="ct-form" onSubmit={submit} noValidate>
+                    <div className="ct-form__row">
+                      <label className="ct-field">
+                        <span className="ct-field__label">{contactPage.question.fields.name}</span>
+                        <input
+                          type="text"
+                          className="ct-input"
+                          placeholder="Your full name"
+                          autoComplete="name"
+                          {...register("name")}
+                        />
+                        {errors.name ? <span className="ct-error">{errors.name.message}</span> : null}
                       </label>
 
-                      {status === "unconnected" || status === "failed" ? (
-                        <div className="e3-form-error" role="alert">
-                          We could not send your question right now. Please message us directly on{" "}
-                          <a
-                            href={whatsAppHref}
-                            target="_blank"
-                            rel="noreferrer"
-                            style={{ textDecoration: "underline", fontWeight: 600 }}
-                          >
-                            WhatsApp ({phoneDisplay})
-                          </a>{" "}
-                          or email{" "}
-                          <a
-                            href={emailHref}
-                            style={{ textDecoration: "underline", fontWeight: 600 }}
-                          >
-                            {email}
-                          </a>
-                          .
-                        </div>
-                      ) : null}
+                      <label className="ct-field">
+                        <span className="ct-field__label">{contactPage.question.fields.phone}</span>
+                        <input
+                          type="tel"
+                          className="ct-input"
+                          placeholder="+91"
+                          autoComplete="tel"
+                          {...register("phone")}
+                        />
+                        {errors.phone ? <span className="ct-error">{errors.phone.message}</span> : null}
+                      </label>
+                    </div>
 
-                      <button
-                        type="submit"
-                        className="e3-btn e3-btn--glass-cta"
-                        disabled={sending}
-                      >
-                        <span>
-                          {sending
-                            ? contactPage.question.sending
-                            : contactDoc.formSendLabel || contactPage.question.send}
-                        </span>
-                        <ArrowRight size={16} />
-                      </button>
-                    </form>
-                  )}
-                </div>
+                    <label className="ct-field">
+                      <span className="ct-field__label">{contactPage.question.fields.message}</span>
+                      <textarea
+                        className="ct-input ct-input--area"
+                        placeholder="Tell us what you would like to ask"
+                        {...register("message")}
+                      />
+                      {errors.message ? <span className="ct-error">{errors.message.message}</span> : null}
+                    </label>
+
+                    {status === "unconnected" || status === "failed" ? (
+                      <div className="ct-form-error" role="alert">
+                        We could not send your question right now. Please message us on{" "}
+                        <a href={whatsAppHref} target="_blank" rel="noreferrer">
+                          WhatsApp ({phoneDisplay})
+                        </a>{" "}
+                        or email <a href={emailHref}>{email}</a>.
+                      </div>
+                    ) : null}
+
+                    <button type="submit" className="ct-pill ct-pill--brown" disabled={sending}>
+                      <span>{sending ? contactPage.question.sending : contactPage.question.send}</span>
+                      <span className="ct-pill__dot" aria-hidden="true">
+                        <ArrowRight size={15} strokeWidth={1.7} />
+                      </span>
+                    </button>
+                  </form>
+                )}
+              </div>
+            </E3Reveal>
+
+            <E3Reveal delay={80} className="ct-ask__map-wrap">
+              <div className="ct-card ct-map">
+                <iframe
+                  className="ct-map__frame"
+                  title="Google Maps of NURION Beauty and Longevity Lounge in Sector 12B, Dwarka, New Delhi"
+                  src={GOOGLE_MAP_EMBED}
+                  loading="lazy"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                />
+                <span className="ct-map__chip">Sector 12-B, Dwarka</span>
+                <a href={GOOGLE_MAP_LINK} target="_blank" rel="noopener noreferrer" className="ct-map__open">
+                  <span>{footer.mapCta || "Open in Maps"}</span>
+                  <span className="ct-pill__dot" aria-hidden="true">
+                    <ArrowUpRight size={16} strokeWidth={1.6} />
+                  </span>
+                </a>
+              </div>
+            </E3Reveal>
+          </div>
+
+          {/* Practical details */}
+          <E3Reveal>
+            <div className="ct-facts">
+              <div className="ct-fact">
+                <span className="ct-fact__icon" aria-hidden="true">
+                  <MapPin size={16} strokeWidth={1.5} />
+                </span>
+                <h3 className="ct-fact__title">Visit the lounge</h3>
+                <a href={GOOGLE_MAP_LINK} target="_blank" rel="noopener noreferrer" className="ct-fact__value">
+                  {addressLines[0]}
+                </a>
+              </div>
+              <div className="ct-fact">
+                <span className="ct-fact__icon" aria-hidden="true">
+                  <Phone size={16} strokeWidth={1.5} />
+                </span>
+                <h3 className="ct-fact__title">Call and WhatsApp</h3>
+                <a href={phoneHref} className="ct-fact__value">
+                  {phoneDisplay}
+                </a>
+              </div>
+              <div className="ct-fact">
+                <span className="ct-fact__icon" aria-hidden="true">
+                  <Clock size={16} strokeWidth={1.5} />
+                </span>
+                <h3 className="ct-fact__title">Opening hours</h3>
+                <span className="ct-fact__value">To be confirmed</span>
+              </div>
+              <div className="ct-fact">
+                <span className="ct-fact__icon" aria-hidden="true">
+                  <Mail size={16} strokeWidth={1.5} />
+                </span>
+                <h3 className="ct-fact__title">Write to us</h3>
+                <a href={emailHref} className="ct-fact__value">
+                  {email}
+                </a>
+              </div>
+            </div>
+            <p className="ct-facts__line">
+              <span>{addressLines.slice(1).join(", ") || "Sector 12-B, Dwarka, New Delhi"}</span>
+              <a href={whatsAppHref} target="_blank" rel="noreferrer">
+                Message on WhatsApp
+              </a>
+            </p>
+          </E3Reveal>
+
+          {/* Common questions */}
+          <div className="ct-faqs">
+            <E3Reveal>
+              <div className="ct-faqs__intro">
+                <span className="ct-chip">Questions</span>
+                <h2 className="ct-h2 ct-h2--stack">
+                  Common <em>questions.</em>
+                </h2>
+                <p className="ct-faqs__lead">
+                  If yours isn’t here, send it with the form above and the lounge will reply.
+                </p>
               </div>
             </E3Reveal>
 
             <E3Reveal delay={80}>
-              <div>
-                <div className="e3-eyebrow">{contactDoc.faqsEyebrow || "Guidance"}</div>
-                <h2 className="e3-h2" style={{ marginBottom: 22 }}>
-                  {contactDoc.faqsTitle || contactPage.faqs.title}
-                </h2>
-
-                <div className="e3-faq-list">
-                  {faqs.map((item, idx) => {
-                    const isOpen = openFaq === idx;
-                    return (
-                      <div key={`${idx}-${item.q}`} className="e3-faq-item">
-                        <button
-                          type="button"
-                          className="e3-faq-q"
-                          aria-expanded={isOpen}
-                          onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        >
-                          <span>{item.q}</span>
-                          <ChevronDown
-                            size={18}
-                            style={{
-                              flexShrink: 0,
-                              color: "var(--e3-clay)",
-                              transform: isOpen ? "rotate(180deg)" : "none",
-                              transition: "transform 220ms ease",
-                            }}
-                          />
-                        </button>
-                        {isOpen ? (
-                          <div className="e3-faq-a">
-                            {item.a.trim() ? (
-                              item.a
-                            ) : (
-                              <span>
-                                Details are confirmed directly with the lounge — call, message us
-                                on{" "}
-                                <a
-                                  href={whatsAppHref}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  style={{ textDecoration: "underline" }}
-                                >
-                                  WhatsApp ({phoneDisplay})
-                                </a>{" "}
-                                or email{" "}
-                                <a
-                                  href={emailHref}
-                                  style={{ textDecoration: "underline" }}
-                                >
-                                  {email}
-                                </a>
-                                .
-                              </span>
-                            )}
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                <p style={{ fontSize: 13.5, color: "var(--e3-muted)", marginTop: 22 }}>
-                  {careNotice}
-                </p>
+              <div className="ct-faq-list">
+                {faqs.map((item, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={`${idx}-${item.q}`} className="ct-faq">
+                      <button
+                        type="button"
+                        className="ct-faq__q"
+                        aria-expanded={isOpen}
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      >
+                        <span>{item.q}</span>
+                        <span className="ct-faq__toggle" aria-hidden="true">
+                          {isOpen ? <Minus size={13} /> : <Plus size={13} />}
+                        </span>
+                      </button>
+                      {isOpen ? (
+                        <p className="ct-faq__a">
+                          {item.a.trim() ? (
+                            item.a
+                          ) : (
+                            <>
+                              Details are confirmed directly with the lounge. Message us on{" "}
+                              <a href={whatsAppHref} target="_blank" rel="noreferrer">
+                                WhatsApp ({phoneDisplay})
+                              </a>{" "}
+                              or email <a href={emailHref}>{email}</a>.
+                            </>
+                          )}
+                        </p>
+                      ) : null}
+                    </div>
+                  );
+                })}
               </div>
             </E3Reveal>
           </div>
         </div>
       </section>
-
-      <E2LocationMap />
-    </>
+    </div>
   );
 }
 

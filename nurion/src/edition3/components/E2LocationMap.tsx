@@ -8,10 +8,10 @@ import { useE3Booking } from "./E3BookingContext";
 import { E2Reveal } from "./E2Reveal";
 
 const AREA_QUERY = "Sector 12B, Dwarka, New Delhi, India";
-const GOOGLE_MAP_EMBED =
+export const GOOGLE_MAP_EMBED =
   "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sSector+12B,+Dwarka,+New+Delhi,+India!6i15";
 /** "NO.58, SECOND FLOOR" reads as shouting in a sentence; set it in sentence-style capitals. */
-function toReadableAddress(value: string) {
+export function toReadableAddress(value: string) {
   const letters = value.replace(/[^A-Za-z]/g, "");
   if (!letters || letters !== letters.toUpperCase()) return value;
   return value
@@ -28,7 +28,7 @@ function splitAccent(heading: string) {
   return { lead: trimmed.slice(0, cut), accent: trimmed.slice(cut + 1) };
 }
 
-const GOOGLE_MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(AREA_QUERY)}`;
+export const GOOGLE_MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(AREA_QUERY)}`;
 
 export function E2LocationMap() {
   const { openBooking } = useE3Booking();
