@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -295,18 +295,9 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
             </button>
           </div>
 
-          {/* Bottom-Center: Floating Frosted Cream Carousel Controls */}
+          {/* Bottom-Center: slide dots only; arrow keys and dragging still change the slide */}
           <div className="e3-hero__controls-wrap">
             <div className="e3-hero__controls" role="group" aria-label="Slide controls">
-              <button
-                type="button"
-                className="e3-hero__nav-btn e3-hero__nav-btn--prev"
-                onClick={prevSlide}
-                aria-label="Previous experience"
-              >
-                <ArrowLeft size={16} strokeWidth={1.9} />
-              </button>
-
               <div className="e3-hero__dots" role="tablist" aria-label="Choose slide">
                 {HERO_SLIDES.map((item, idx) => {
                   const active = idx === activeIndex;
@@ -331,15 +322,6 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
                   );
                 })}
               </div>
-
-              <button
-                type="button"
-                className="e3-hero__nav-btn e3-hero__nav-btn--next"
-                onClick={nextSlide}
-                aria-label="Next experience"
-              >
-                <ArrowRight size={16} strokeWidth={1.9} />
-              </button>
             </div>
           </div>
 

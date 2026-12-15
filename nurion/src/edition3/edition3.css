@@ -8643,3 +8643,44 @@ html .e3-about-story .about-hero-card {
     padding-top: calc(var(--e3-header-clear) + 1.5rem);
   }
 }
+
+/* ============================================================================
+   Home hero foot: copy hard left, card hard right, and only the dots between.
+   ============================================================================ */
+.e3-hero--showcase .e3-hero__stage {
+  max-width: none;
+}
+
+.e3-hero--showcase .e3-hero__controls {
+  padding: 10px 6px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.e3-hero--showcase .e3-hero__dots {
+  gap: 9px;
+}
+
+.e3-hero--showcase .e3-hero__dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(250, 248, 243, 0.5);
+  box-shadow: 0 1px 6px rgba(16, 9, 4, 0.35);
+}
+
+.e3-hero--showcase .e3-hero__dot:hover {
+  background: rgba(250, 248, 243, 0.8);
+}
+
+.e3-hero--showcase .e3-hero__dot.is-active {
+  width: 34px;
+  height: 8px;
+  background: rgba(250, 248, 243, 0.34);
+}
+
+.e3-hero--showcase .e3-hero__dot-fill {
+  background: #faf8f3;
+}
