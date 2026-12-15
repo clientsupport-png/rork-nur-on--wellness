@@ -8759,3 +8759,8 @@ html .e3-about-story .about-hero-card {
     height: clamp(150px, 13vw, 185px);
   }
 }
+
+/* The promo cards slide in from the side; keep that slide from widening the page on phones. */
+.e3-bcontact {
+  overflow-x: clip;
+}

@@ -1,0 +1,473 @@
+/*
+ * How we work · The Saisei Method
+ *
+ * A pinned, full-width film that plays with the scroll. Readability comes first: an ivory wash
+ * sits between the film and the copy, the copy is deep chocolate brown, and the description card
+ * is almost opaque. No hairlines, motifs or heavy shadows.
+ */
+.e3m,
+.water-scroll .home-main > section.e3m {
+  --e3m-progress: 0;
+  --e3m-ink: #3b2414;
+  --e3m-ink-2: #6b5547;
+  --e3m-brown: #472518;
+  --e3m-ivory: 250, 248, 243;
+  position: relative;
+  /* One screen to arrive, then most of a screen for each of the four stages. */
+  height: 420svh;
+  padding: 0;
+  background: rgb(var(--e3m-ivory));
+  color: var(--e3m-ink);
+  /* Not `hidden`: that would stop the pin from sticking. */
+  overflow: visible;
+  overflow: clip;
+}
+
+.e3m *,
+.e3m *::before,
+.e3m *::after {
+  box-sizing: border-box;
+}
+
+.e3m__mark {
+  position: absolute;
+  top: calc((100% - 100svh) * var(--e3m-at, 0));
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.e3m__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.e3m__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Ivory behind the words, fading out towards the film. */
+.e3m__wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(var(--e3m-ivory), 0.82) 0%, rgba(var(--e3m-ivory), 0) 24%),
+    linear-gradient(
+      90deg,
+      rgba(var(--e3m-ivory), 0.95) 0%,
+      rgba(var(--e3m-ivory), 0.9) 34%,
+      rgba(var(--e3m-ivory), 0.56) 56%,
+      rgba(var(--e3m-ivory), 0.16) 80%,
+      rgba(var(--e3m-ivory), 0.06) 100%
+    );
+}
+
+.e3m__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding:
+    calc(var(--e3-header-clear, 100px) + 12px)
+    max(clamp(1.25rem, 4vw, 3.5rem), env(safe-area-inset-right))
+    clamp(4rem, 9vh, 5.5rem)
+    max(clamp(1.25rem, 4vw, 3.5rem), env(safe-area-inset-left));
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+
+.e3m__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3.4vh, 2.25rem);
+  min-width: 0;
+}
+
+.e3m__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.e3m__pill {
+  display: inline-flex;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(59, 36, 20, 0.06);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--e3m-ink);
+}
+
+.e3m__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-section);
+  font-weight: 300;
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-section);
+  color: var(--e3m-ink);
+  text-wrap: balance;
+}
+
+.e3m__title-line {
+  display: block;
+}
+
+.e3m__title em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #9a6452;
+}
+
+/* ---------- The four stages ---------- */
+.e3m__steps {
+  display: grid;
+  gap: 10px;
+  width: min(100%, 300px);
+}
+
+.e3m__step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 0 22px;
+  border: 1px solid rgba(59, 36, 20, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.96);
+  color: var(--e3m-ink);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition:
+    background-color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.e3m__step-num {
+  font-size: var(--fs-counter);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: var(--ls-counter);
+  color: var(--e3m-ink-2);
+  transition: color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.e3m__step-name {
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.e3m__step.is-active {
+  background: var(--e3m-brown);
+  border-color: var(--e3m-brown);
+  color: #faf8f3;
+}
+
+.e3m__step.is-active .e3m__step-num {
+  color: #f4e1a7;
+}
+
+@media (hover: hover) {
+  .e3m__step:not(.is-active):hover {
+    border-color: rgba(59, 36, 20, 0.4);
+    background: #ffffff;
+  }
+}
+
+/* ---------- Booking button: on ivory, so it reads at every point of the film ---------- */
+.e3m__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 6px 6px 6px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--e3m-brown);
+  color: #faf8f3;
+  font-family: var(--font-sans);
+  font-size: var(--fs-button);
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.e3m__cta:hover {
+  background: #331a10;
+  transform: translateY(-1px);
+}
+
+.e3m__cta-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4e1a7;
+  color: var(--e3m-ink);
+}
+
+/* ---------- Photograph and description ---------- */
+.e3m__visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 430px);
+  aspect-ratio: 4 / 4.9;
+  max-height: min(66svh, 560px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #e9e0d4;
+  box-shadow: 0 18px 44px rgba(42, 23, 12, 0.16);
+}
+
+.e3m__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.e3m__photo.is-active {
+  opacity: 1;
+}
+
+.e3m__caption {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  padding: 20px 22px 22px;
+  border-radius: 20px;
+  background: rgba(255, 253, 250, 0.96);
+  color: var(--e3m-ink);
+}
+
+.e3m__counter {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-counter);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: var(--ls-counter);
+  color: #9a6452;
+}
+
+.e3m__caption-title {
+  margin: 0 0 6px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-card);
+  font-weight: 300;
+  line-height: var(--lh-card);
+  color: var(--e3m-ink);
+}
+
+.e3m__caption-line {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 300;
+  line-height: var(--lh-small);
+  color: var(--e3m-ink);
+  text-wrap: pretty;
+}
+
+/* ---------- Progress along the pinned run ---------- */
+.e3m__scroll {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: clamp(16px, 3.2vh, 28px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.96);
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  line-height: var(--lh-label);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--e3m-ink);
+  white-space: nowrap;
+}
+
+.e3m__scroll-track {
+  position: relative;
+  width: 96px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(59, 36, 20, 0.16);
+  overflow: hidden;
+}
+
+.e3m__scroll-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--e3m-brown);
+  transform-origin: left center;
+  transform: scaleX(var(--e3m-progress));
+}
+
+.e3m :is(button):focus-visible {
+  outline: 2px solid #9a6452;
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1023px) {
+  .e3m__inner {
+    gap: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .e3m__visual {
+    width: min(100%, 360px);
+  }
+}
+
+/* ---------- Mobile: one column, with the wash running top to bottom ---------- */
+@media (max-width: 767px) {
+  .e3m,
+  .water-scroll .home-main > section.e3m {
+    height: 380svh;
+  }
+
+  .e3m__wash {
+    background: linear-gradient(
+      180deg,
+      rgba(var(--e3m-ivory), 0.95) 0%,
+      rgba(var(--e3m-ivory), 0.9) 46%,
+      rgba(var(--e3m-ivory), 0.62) 72%,
+      rgba(var(--e3m-ivory), 0.3) 100%
+    );
+  }
+
+  .e3m__pin {
+    justify-content: flex-start;
+  }
+
+  .e3m__inner {
+    height: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+    padding-top: calc(var(--e3-header-clear, 86px) + 6px);
+    padding-bottom: 62px;
+  }
+
+  .e3m__copy {
+    gap: 14px;
+  }
+
+  .e3m__head {
+    gap: 12px;
+  }
+
+  .e3m__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .e3m__step {
+    flex-direction: column;
+    gap: 5px;
+    min-height: 52px;
+    padding: 6px 4px;
+    border-radius: 16px;
+  }
+
+  .e3m__step-name {
+    font-size: var(--fs-small);
+  }
+
+  .e3m__cta {
+    min-height: 48px;
+    padding-left: 20px;
+  }
+
+  .e3m__cta-dot {
+    width: 36px;
+    height: 36px;
+  }
+
+  .e3m__visual {
+    width: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 200px;
+    border-radius: 22px;
+  }
+
+  .e3m__caption {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    padding: 14px 16px 16px;
+    border-radius: 16px;
+  }
+
+  .e3m__scroll {
+    bottom: 14px;
+  }
+}
+
+/* ---------- Reduced motion: no pin, no film playback; stages are chosen by hand ---------- */
+.e3m--still,
+.water-scroll .home-main > section.e3m--still {
+  height: auto;
+}
+
+.e3m--still .e3m__pin {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3m__photo,
+  .e3m__step,
+  .e3m__step-num,
+  .e3m__cta {
+    transition: none;
+  }
+}
