@@ -8777,3 +8777,30 @@ html .e3-about-story .about-hero-card {
 .e3-bcontact__wrap {
   max-width: 1600px;
 }
+
+/* ============================================================================
+   Eight areas of care: wider and lower, in line with the Nurion menu. The
+   section uses more of the screen's width and its top row stands shorter.
+   ============================================================================ */
+.e3-areas__wrap {
+  max-width: 1600px;
+}
+
+@media (min-width: 1025px) {
+  .e3-areas__photo-card {
+    min-height: clamp(360px, 29vw, 440px);
+  }
+
+  .e3-areas__center-stack {
+    gap: 14px;
+  }
+
+  .e3-areas__text-card {
+    gap: 8px;
+    padding: 14px 20px 16px;
+  }
+
+  .e3-areas__mid-photo {
+    height: clamp(72px, 5.6vw, 92px);
+  }
+}
