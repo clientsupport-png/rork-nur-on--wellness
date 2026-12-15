@@ -2198,15 +2198,16 @@ a.e3-chip:hover {
   color: #faf8f3;
 }
 
-/* ---------- Floating WhatsApp & Call FABs (Cleared Above Switcher & Badge) ---------- */
+/* ---------- Floating WhatsApp & Call FABs (WhatsApp in the bottom-right corner, Call above it) ---------- */
 
 .e3-fabs {
   position: fixed;
   right: 20px;
-  bottom: 126px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   z-index: 55;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
+  align-items: center;
   gap: 10px;
 }
 
@@ -2254,7 +2255,7 @@ a.e3-chip:hover {
 @media (max-width: 520px) {
   .e3-fabs {
     right: 12px;
-    bottom: 118px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
   }
   .e3-fab {
     width: 40px;
