@@ -1,0 +1,180 @@
+/* Phone pass (767px and under). Shorter banners, swipe rows in place of long card stacks, and
+   touch targets a thumb can hit. Loaded after the other Edition 3 styles; desktop is untouched. */
+@media (max-width: 767px) {
+  /* ---------- Banners: clean and short ---------- */
+  .home-main > section.e3-hero--showcase,
+  .e3-hero--showcase {
+    min-height: min(100svh, 700px);
+  }
+
+  .e3-hero--showcase .e3-hero__stage {
+    min-height: min(100svh, 700px);
+  }
+
+  /* The cryotherapy portrait keeps its head below the headline at this height. */
+  .e3-hero__slide--cryotherapy .e3-hero__slide-img {
+    object-position: 50% 0 !important;
+  }
+
+  .e3-main:has(.e3-page-header) .e3-page-header__frame {
+    min-height: 300px;
+    padding-top: calc(var(--e3-header-clear) + 14px);
+    padding-bottom: 22px;
+  }
+
+  html .e3-about-story .about-hero-shell {
+    height: auto;
+  }
+
+  html .e3-about-story .about-hero-card {
+    min-height: min(calc(var(--about-screen) - 24px), 560px);
+  }
+
+  /* Category filters: one swipe row, not seven stacked pills. */
+  .e3-page-header .e3-filter-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: 100%;
+    margin-top: 16px;
+    padding: 2px 16px 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .e3-page-header .e3-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .e3-page-header .e3-filter-pill {
+    flex: none;
+    min-height: 40px;
+    scroll-snap-align: center;
+    white-space: nowrap;
+  }
+
+  /* ---------- Guest stories and Favourite pairings: swipe rows ---------- */
+  .e3-gstories__grid,
+  .e3-pairings__grid {
+    display: flex;
+    grid-template-columns: none;
+    align-items: stretch;
+    gap: 12px;
+    margin-inline: calc(-1 * max(1.25rem, env(safe-area-inset-left)));
+    padding: 4px max(1.25rem, env(safe-area-inset-left)) 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(1.25rem, env(safe-area-inset-left));
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .e3-gstories__grid::-webkit-scrollbar,
+  .e3-pairings__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .e3-gstories__grid > .e3-gstories__card,
+  .e3-pairings__grid > .e3-pairings__card,
+  .e3-pairings__grid > .e3-pairings__card:last-child {
+    flex: 0 0 74%;
+    min-height: 0;
+    height: 400px;
+    scroll-snap-align: start;
+    /* Cards in a swipe row stay level: no scroll drift or tilt. */
+    transform: none !important;
+    translate: none !important;
+  }
+
+  .e3-pairings__grid > .e3-pairings__card,
+  .e3-pairings__grid > .e3-pairings__card:last-child {
+    flex-basis: 78%;
+    height: 380px;
+  }
+
+  /* ---------- Shorter cards in the stacked sections ---------- */
+  .e3-areas__photo-card {
+    min-height: 300px;
+  }
+
+  .e3-nmenu__card {
+    min-height: 0;
+  }
+
+  .e3-nmenu__card--visual {
+    min-height: 300px;
+  }
+
+  /* ---------- Touch targets ---------- */
+  .e3-hero__dot {
+    position: relative;
+  }
+
+  .e3-hero__dot::after {
+    content: "";
+    position: absolute;
+    inset: -16px -5px;
+  }
+
+  .e3-hero__card-link {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
+  html .e3-gstories__mute {
+    width: 40px;
+    height: 40px;
+  }
+
+  .e3-footer__link,
+  .e3-footer a,
+  .e3-footer button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .e3-social-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .e3-bcontact__info-val,
+  .e3-bcontact__info-link,
+  html .ct-fact__value,
+  html .ct-facts__line a,
+  html .ct-inline-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  html .ct-faqs .ct-faq {
+    padding: 4px 0;
+  }
+
+  html .ct-faqs .ct-faq__q {
+    min-height: 48px;
+  }
+
+  html .ct-faqs .ct-faq__a {
+    margin: 0 0 12px;
+  }
+
+  html .about-founders__pillar,
+  html .e2-atlas__card-secondary {
+    min-height: 40px;
+  }
+
+  html .about-founder__expand-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  html .e3-lounge-film__toggle {
+    min-height: 40px;
+  }
+}

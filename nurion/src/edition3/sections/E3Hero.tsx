@@ -270,7 +270,7 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
           return (
             <div
               key={item.id}
-              className={`e3-hero__slide${active ? " is-active" : ""}`}
+              className={`e3-hero__slide e3-hero__slide--${item.id}${active ? " is-active" : ""}`}
             >
               <picture>
                 {item.imageMobile ? (

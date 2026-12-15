@@ -18,6 +18,7 @@ import "./styles/about.css";
 import "./styles/navigation.css";
 import "./styles/water-scroll.css";
 import "./edition3/edition3.css";
+import "./edition3/styles/e3-mobile.css";
 // Last on purpose: the one type scale for the public site.
 import "./edition3/styles/typography.css";
 
