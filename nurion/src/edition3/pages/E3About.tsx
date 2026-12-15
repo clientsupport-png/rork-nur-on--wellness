@@ -5,7 +5,6 @@ import type { MediaSlot } from "@/cms/registry";
 import { Button } from "@/components/Button";
 import { Kanji } from "@/components/Kanji";
 import { Emblem } from "@/components/Logo";
-import { Crumbs } from "@/components/PageParts";
 import { careNotice, doors, loungeDetails } from "@/content/brand";
 import {
   aboutImage,
@@ -28,7 +27,6 @@ import { E3ScatterWords } from "../components/E3ScatterWords";
 import {
   e3AboutConsideredCareImage,
   e3AboutExpertCareImage,
-  e3AboutHeroBanner,
   e3AboutSymbolBackdrop,
 } from "../e3ServiceMedia";
 import "../styles/e3-about.css";
@@ -163,8 +161,6 @@ function E3AboutContent() {
   const { imageryNotice } = useContent("notices");
   const story = useAboutMotion();
   const [flippedFounders, setFlippedFounders] = useState<Record<string, boolean>>({});
-  const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
-  const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
   const symbolParagraphs = (aboutPage.symbolCopy || "")
     .split(/\n\n+/)
     .map((p) => p.trim())
@@ -192,47 +188,104 @@ function E3AboutContent() {
   return (
     <main id="main" className="home-main">
       <div className="e3-about-story" ref={story}>
-        <AboutPhoto
-          row={1}
-          scene="hero"
-          image={e3AboutHeroBanner}
-          slot={aboutPage.heroImage}
-          titleId="about-hero-title"
+        <div
+          className="about-backdrop about-backdrop--hero"
+          style={chapter(1)}
+          data-about-backdrop="hero"
         >
-          <div className="about-hero__inner">
-            <header className="about-hero__head">
-              <Crumbs items={[{ label: "Home", href: "/" }, { label: "About Us" }]} />
-              <h1 className="about-title" id="about-hero-title">
-                {aboutPage.heroTitle || philosophy.title}
-              </h1>
-              <a className="about-quiet-link" href={phoneHref}>
-                {phoneDisplay}
-              </a>
-            </header>
-            <nav className="about-hero__nav" aria-label="On this page">
-              <div className="about-actions">
-                <Button tone="yellow" arrow="down" href="#philosophy">
-                  Our Philosophy
-                </Button>
-                <Button variant="outline" tone="auto" arrow="down" href="#founders">
-                  Our Founders
-                </Button>
-              </div>
-              <ul role="list">
-                <li>
-                  <a className="about-quiet-link" href="#values">
-                    NURÍON Ethos
-                  </a>
-                </li>
-                <li>
-                  <a className="about-quiet-link" href="#locations">
-                    Locations
-                  </a>
-                </li>
-              </ul>
-            </nav>
+          <img
+            src="/images/about-hero-recline.jpg"
+            alt="A woman resting serenely in warm soft studio light at NURION"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+          <div className="about-hero__scrim" aria-hidden="true" />
+        </div>
+
+        <section
+          className="about-layer about-photo about-photo--hero"
+          style={chapter(1)}
+          data-about-motion="hero"
+          aria-labelledby="about-hero-title"
+        >
+          {/* Architectural vertical hairlines + luminous biometric renewal curve */}
+          <div className="about-hero__grid" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
+            <span />
           </div>
-        </AboutPhoto>
+
+          <svg
+            className="about-hero__curve"
+            viewBox="0 0 1440 820"
+            preserveAspectRatio="none"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="aboutHeroCurveGrad" x1="120" y1="750" x2="1320" y2="330" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
+                <stop offset="28%" stopColor="#ffffff" stopOpacity="0.58" />
+                <stop offset="76%" stopColor="#ffffff" stopOpacity="0.72" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0.24" />
+              </linearGradient>
+              <filter id="aboutHeroNodeGlow" x="-120%" y="-120%" width="340%" height="340%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <path
+              className="about-hero__curve-path"
+              d="M 110 748 C 215 744, 285 696, 360 656 C 435 616, 500 668, 575 676 C 655 684, 710 568, 780 564 C 850 560, 898 616, 972 602 C 1068 584, 1138 430, 1228 364 C 1272 332, 1308 336, 1344 352"
+              stroke="url(#aboutHeroCurveGrad)"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+            />
+
+            {[
+              { cx: 238, cy: 716, delay: "0.25s" },
+              { cx: 360, cy: 656, delay: "0.42s" },
+              { cx: 538, cy: 668, delay: "0.58s" },
+              { cx: 742, cy: 576, delay: "0.74s" },
+              { cx: 924, cy: 604, delay: "0.9s" },
+              { cx: 1110, cy: 486, delay: "1.06s" },
+              { cx: 1258, cy: 348, delay: "1.22s" },
+            ].map((node, idx) => (
+              <g
+                key={idx}
+                className="about-hero__curve-node"
+                style={{ animationDelay: node.delay }}
+                filter="url(#aboutHeroNodeGlow)"
+              >
+                <circle cx={node.cx} cy={node.cy} r="9" fill="#ffffff" fillOpacity="0.14" />
+                <circle cx={node.cx} cy={node.cy} r="4.2" fill="#ffffff" fillOpacity="0.92" />
+              </g>
+            ))}
+          </svg>
+
+          <div className="about-hero__inner about-hero__inner--editorial">
+            <h1 className="about-hero__headline" id="about-hero-title">
+              <span className="about-hero__headline-line">Feeling well is a practice.</span>
+              <em className="about-hero__headline-italic">Come back to yourself.</em>
+            </h1>
+
+            <p className="about-hero__lead">
+              Your body renews itself every day. We believe that work deserves care built on what
+              can be measured, so every plan begins with an assessment.
+            </p>
+          </div>
+        </section>
 
         <section
           className="about-layer about-philosophy"
