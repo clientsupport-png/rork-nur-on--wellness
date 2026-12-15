@@ -8764,3 +8764,8 @@ html .e3-about-story .about-hero-card {
 .e3-bcontact {
   overflow-x: clip;
 }
+
+/* Hero slides may wrap their photo in <picture> to serve a portrait crop to phones. */
+.e3-hero__slide picture {
+  display: contents;
+}

@@ -487,6 +487,16 @@ html[data-site-edition="edition3"] .e3-bcontact__promo-accent {
   color: inherit !important;
 }
 
+/* ---------- Hero slides whose brief asks for the serif italic accent on the same line ---------- */
+html[data-site-edition="edition3"] .e3-hero__headline .e3-hero__headline-accent.e3-hero__headline-accent--serif {
+  display: inline !important;
+  font-family: var(--font-accent) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: #f4e1a7 !important;
+}
+
 /* ---------- Reading measure: paragraphs stay within about 560px ---------- */
 html[data-site-edition="edition3"] :where(.e3-container) p:not([class]) {
   max-width: 560px !important;

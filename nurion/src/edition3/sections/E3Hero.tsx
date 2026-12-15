@@ -22,10 +22,14 @@ interface E3HeroProps {
 interface HeroSlide {
   id: string;
   image: string;
+  /** Portrait crop served to phones, when the wide photo would lose its subject. */
+  imageMobile?: string;
   imageAlt: string;
   objectPosition?: string;
   headlineLead: string;
   headlineAccent: string;
+  /** "serif" keeps the accent on the same line in the serif italic instead of the bold second line. */
+  headlineAccentStyle?: "serif";
   paragraph: string;
   cardLabel: string;
   cardTitleLead: string;
@@ -39,19 +43,21 @@ const SLIDE_DURATION_MS = 6000;
 
 const HERO_SLIDES: readonly HeroSlide[] = [
   {
-    id: "oxygen-chamber",
-    image: "/images/hero-slide-oxygen.jpg",
-    imageAlt: "Close-up of calm breath rising through clear oxygen bubbles",
-    objectPosition: "50% 42%",
-    headlineLead: "A long,",
-    headlineAccent: "clear breath.",
+    id: "cryotherapy",
+    image: "/images/hero-slide-cryo.jpg",
+    imageMobile: "/images/hero-slide-cryo-mobile.jpg",
+    imageAlt: "Man with his eyes closed, surrounded by cold blue mist",
+    objectPosition: "50% 100%",
+    headlineLead: "Cold,",
+    headlineAccent: "with a purpose.",
+    headlineAccentStyle: "serif",
     paragraph:
-      "The Oxygen Chamber. Breathe oxygen to support recovery, in a private single-seat chamber, after medical screening.",
-    cardLabel: "Oxygen therapy",
-    cardTitleLead: "The Oxygen",
-    cardTitleAccent: "Chamber",
-    cardText: "Hyperbaric oxygen, after medical screening.",
-    cardLinkLabel: "See oxygen therapy",
+      "Cryotherapy. A short session of intense, dry cold, supervised throughout and offered after a health check.",
+    cardLabel: "Cryotherapy",
+    cardTitleLead: "Cold",
+    cardTitleAccent: "Therapy",
+    cardText: "A short, supervised session of dry cold.",
+    cardLinkLabel: "See cryotherapy",
     cardHref: "/services/category/wellness-restoration",
   },
   {
@@ -89,7 +95,8 @@ const HERO_SLIDES: readonly HeroSlide[] = [
   {
     id: "mother-care",
     image: "/images/hero-slide-mother.jpg",
-    imageAlt: "Expecting mother practicing gentle sunlit movement in a quiet studio",
+    imageAlt:
+      "Expecting mother practicing gentle sunlit movement in a quiet studio",
     objectPosition: "50% 34%",
     headlineLead: "Time,",
     headlineAccent: "for the mother too.",
@@ -265,15 +272,27 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
               key={item.id}
               className={`e3-hero__slide${active ? " is-active" : ""}`}
             >
-              <img
-                src={item.image}
-                alt={item.imageAlt}
-                className="e3-hero__slide-img"
-                style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
-                loading={idx === 0 ? "eager" : "lazy"}
-                fetchPriority={idx === 0 ? "high" : "auto"}
-                draggable={false}
-              />
+              <picture>
+                {item.imageMobile ? (
+                  <source
+                    media="(max-width: 767px)"
+                    srcSet={item.imageMobile}
+                  />
+                ) : null}
+                <img
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="e3-hero__slide-img"
+                  style={
+                    item.objectPosition
+                      ? { objectPosition: item.objectPosition }
+                      : undefined
+                  }
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  draggable={false}
+                />
+              </picture>
             </div>
           );
         })}
@@ -294,7 +313,13 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
               <span className="e3-hero__headline-lead">
                 <Words text={slide.headlineLead} />
               </span>{" "}
-              <em className="e3-hero__headline-accent">
+              <em
+                className={`e3-hero__headline-accent${
+                  slide.headlineAccentStyle === "serif"
+                    ? " e3-hero__headline-accent--serif"
+                    : ""
+                }`}
+              >
                 <Words text={slide.headlineAccent} />
               </em>
             </span>
@@ -328,8 +353,16 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
 
           {/* Bottom-Center: slide dots only; arrow keys and dragging still change the slide */}
           <div className="e3-hero__controls-wrap">
-            <div className="e3-hero__controls" role="group" aria-label="Slide controls">
-              <div className="e3-hero__dots" role="tablist" aria-label="Choose slide">
+            <div
+              className="e3-hero__controls"
+              role="group"
+              aria-label="Slide controls"
+            >
+              <div
+                className="e3-hero__dots"
+                role="tablist"
+                aria-label="Choose slide"
+              >
                 {HERO_SLIDES.map((item, idx) => {
                   const active = idx === activeIndex;
                   return (
@@ -346,7 +379,9 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
                         <span
                           key={`${item.id}-${isAutoRunning ? "run" : "hold"}`}
                           className={`e3-hero__dot-fill${isAutoRunning ? " is-running" : ""}`}
-                          style={{ animationDuration: `${SLIDE_DURATION_MS}ms` }}
+                          style={{
+                            animationDuration: `${SLIDE_DURATION_MS}ms`,
+                          }}
                         />
                       ) : null}
                     </button>
