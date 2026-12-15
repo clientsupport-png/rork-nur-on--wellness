@@ -15,8 +15,9 @@ interface E3BelongContactSectionProps {
   onOpenBooking: () => void;
 }
 
-const MAPS_DIRECTIONS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Sector+12B+Dwarka+New+Delhi";
+const MAPS_QUERY = "Sector 12B, Dwarka, New Delhi";
+const MAPS_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&t=m&z=16&ie=UTF8&iwloc=B&output=embed`;
+const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent("No. 58, Second Floor, Sector 12B, Dwarka, New Delhi")}`;
 
 /**
  * Edition 3 closing editorial section directly after Inside NURION:
@@ -320,58 +321,18 @@ export function E3BelongContactSection({ onOpenBooking }: E3BelongContactSection
               )}
             </div>
 
-            {/* Right Card: Stylized Editorial Map of Sector 12B, Dwarka */}
+            {/* Right Card: Interactive Google Map of Sector 12B, Dwarka */}
             <div className="e3-bcontact__map-card" aria-label="NURION location map — Sector 12B, Dwarka">
-              <svg
-                className="e3-bcontact__map-svg"
-                viewBox="0 0 420 500"
-                fill="none"
-                preserveAspectRatio="xMidYMid slice"
-                aria-hidden="true"
-              >
-                <rect width="420" height="500" fill="#ece6de" />
-
-                {/* Soft Sage Park Areas */}
-                <ellipse cx="52" cy="86" rx="48" ry="38" fill="#d4dcc8" />
-                <ellipse cx="294" cy="312" rx="68" ry="52" fill="#d4dcc8" />
-                <ellipse cx="78" cy="462" rx="54" ry="42" fill="#d8dfcc" />
-
-                {/* Architectural Building Footprints */}
-                <rect x="26" y="138" width="42" height="28" rx="4" fill="#e1d9cf" />
-                <rect x="196" y="102" width="52" height="32" rx="4" fill="#e1d9cf" />
-                <rect x="336" y="146" width="56" height="40" rx="4" fill="#e1d9cf" />
-                <rect x="28" y="246" width="44" height="34" rx="4" fill="#e1d9cf" />
-                <rect x="108" y="344" width="48" height="44" rx="4" fill="#dfd7cc" />
-                <rect x="220" y="394" width="54" height="34" rx="4" fill="#e1d9cf" />
-                <rect x="366" y="422" width="42" height="30" rx="4" fill="#e1d9cf" />
-
-                {/* Clean White Street Grid */}
-                <g stroke="#ffffff" strokeWidth="7" strokeLinecap="round">
-                  <path d="M -20 42 Q 190 22 440 48" />
-                  <path d="M -20 124 Q 180 112 440 132" />
-                  <path d="M -20 224 Q 200 206 440 232" />
-                  <path d="M -20 338 Q 210 348 440 318" />
-                  <path d="M -20 434 Q 190 424 440 448" />
-                </g>
-                <g stroke="#ffffff" strokeWidth="7.5" strokeLinecap="round">
-                  <path d="M 78 -10 Q 94 230 68 510" />
-                  <path d="M 186 -10 Q 198 220 180 510" />
-                  <path d="M 304 -10 Q 320 240 334 510" />
-                </g>
-                <g stroke="#f8f5f0" strokeWidth="4" strokeLinecap="round">
-                  <path d="M 244 40 L 240 340" />
-                  <path d="M 134 120 L 130 432" />
-                </g>
-              </svg>
+              <iframe
+                className="e3-bcontact__map-iframe"
+                src={MAPS_EMBED_URL}
+                title="NURION — No. 58, Second Floor, Sector 12B, Dwarka, New Delhi"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
 
               <span className="e3-bcontact__map-badge">Sector 12B, Dwarka</span>
-
-              <div className="e3-bcontact__map-pin-wrap">
-                <span className="e3-bcontact__map-label">Nurion</span>
-                <span className="e3-bcontact__map-pin" aria-hidden="true">
-                  <span className="e3-bcontact__map-pin-dot" />
-                </span>
-              </div>
 
               <a
                 href={MAPS_DIRECTIONS_URL}
