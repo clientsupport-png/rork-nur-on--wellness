@@ -8,7 +8,7 @@ import { categoryHref, legacyCategories } from "@/content/catalogue";
 import { SmoothScroll } from "@/scroll/SmoothScroll";
 
 import { E3BookingProvider, useE3Booking } from "./components/E3BookingContext";
-import { e3ServiceHref, findServiceEntry } from "./data";
+import { findServiceEntry } from "./data";
 import { E3ContentProvider } from "./E3ContentProvider";
 import { E3About } from "./pages/E3About";
 import { E3Article } from "./pages/E3Article";
@@ -19,7 +19,6 @@ import { E3Journal } from "./pages/E3Journal";
 import { E3Lounge } from "./pages/E3Lounge";
 import { E3NotFound } from "./pages/E3NotFound";
 import { E3ServiceCategory } from "./pages/E3ServiceCategory";
-import { E3ServiceDetail } from "./pages/E3ServiceDetail";
 import { E3Services } from "./pages/E3Services";
 
 const Admin = lazy(() => import("../admin/Admin"));
@@ -42,6 +41,20 @@ function E3LegacyAbout({ section }: { section: "philosophy" | "team" }) {
   return <Navigate to={{ pathname: "/about", search, hash: anchor }} replace />;
 }
 
+/** Where a service lives now: its card on the category page. */
+function serviceCardLocation(categoryId: string, slug: string, search: string) {
+  return { pathname: categoryHref(categoryId as Parameters<typeof categoryHref>[0]), search, hash: `#${slug}` };
+}
+
+/** Old one-page-per-service addresses land on the service's card in its category. */
+function E3RetiredServiceDetail() {
+  const { category = "", slug = "" } = useParams();
+  const { search } = useLocation();
+  const found = findServiceEntry(slug);
+  if (found) return <Navigate to={serviceCardLocation(found.area.id, found.item.slug, search)} replace />;
+  return <Navigate to={{ pathname: `/services/category/${encodeURIComponent(category)}`, search }} replace />;
+}
+
 function E3LegacyService() {
   const { slug = "" } = useParams();
   const { search } = useLocation();
@@ -49,7 +62,7 @@ function E3LegacyService() {
   if (!found) return wrap(<E3NotFound />);
   return (
     <Navigate
-      to={{ pathname: e3ServiceHref(found.area.id, found.item.slug), search }}
+      to={serviceCardLocation(found.area.id, found.item.slug, search)}
       replace
     />
   );
@@ -67,7 +80,7 @@ function E3ServiceCategoryRoute() {
       if (found) {
         return (
           <Navigate
-            to={{ pathname: e3ServiceHref(found.area.id, found.item.slug), search }}
+            to={serviceCardLocation(found.area.id, found.item.slug, search)}
             replace
           />
         );
@@ -82,7 +95,7 @@ function E3ServiceCategoryRoute() {
       if (found) {
         return (
           <Navigate
-            to={{ pathname: e3ServiceHref(found.area.id, found.item.slug), search }}
+            to={serviceCardLocation(found.area.id, found.item.slug, search)}
             replace
           />
         );
@@ -140,7 +153,7 @@ export function Edition3Routes() {
         <Route path="/services/category/:category" element={<E3ServiceCategoryRoute />} />
         <Route
           path="/services/category/:category/:slug"
-          element={wrap(<E3ServiceDetail />)}
+          element={<E3RetiredServiceDetail />}
         />
         <Route path="/services/:slug" element={<E3LegacyService />} />
         <Route path="/lounge" element={wrap(<E3Lounge />)} />

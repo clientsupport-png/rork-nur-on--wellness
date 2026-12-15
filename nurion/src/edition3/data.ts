@@ -77,8 +77,9 @@ export function categoryCoverImage(area: CatalogueArea): ConceptImage {
   return e3CategoryCovers[area.id] ?? area.cover ?? serviceVisuals[area.letter].image;
 }
 
+/** Services no longer have a page each: a service is its card on the category page. */
 export function e3ServiceHref(categoryId: CategoryId, slug: string) {
-  return `/services/category/${categoryId}/${slug}`;
+  return `/services/category/${categoryId}#${slug}`;
 }
 
 export function findServiceEntry(slug: string | undefined): {

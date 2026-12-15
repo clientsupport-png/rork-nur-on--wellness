@@ -1,11 +1,12 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 import { SiteImage } from "@/cms/public";
 import type { MediaSlot } from "@/cms/registry";
 import { serviceAnchorAliases, type CategoryId } from "@/content/catalogue";
+import { scroller } from "@/scroll/scroller";
 
-import { e3ServiceHref } from "../data";
 import { e3ServicePhoto } from "../e3ServiceMedia";
 import { getServiceCategoryLayout } from "../serviceCategoryLayouts";
 import { useE3Booking } from "./E3Layout";
@@ -24,6 +25,31 @@ interface E3ServiceCategoryBodyProps {
 export function E3ServiceCategoryBody({ categoryId, cmsServices }: E3ServiceCategoryBodyProps) {
   const { openBooking } = useE3Booking();
   const layout = getServiceCategoryLayout(categoryId);
+  const { hash } = useLocation();
+
+  // A link to a service lands on its card here: bring the card into view and mark it for a moment.
+  useEffect(() => {
+    if (hash.length < 2) return undefined;
+    let id = "";
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return undefined;
+    }
+    let card: HTMLElement | null = null;
+    // Wait for the cards' images and reveal to settle so the jump lands where the card ends up.
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(id);
+      card = target?.closest<HTMLElement>(".e3-svc-card") ?? null;
+      if (card === null) return;
+      scroller.scrollTo(card);
+      card.classList.add("is-linked");
+    }, 450);
+    return () => {
+      window.clearTimeout(timer);
+      card?.classList.remove("is-linked");
+    };
+  }, [hash, layout.categoryId]);
 
   const slotBySlug = new Map<string, MediaSlot>();
   if (cmsServices) {
@@ -66,7 +92,21 @@ export function E3ServiceCategoryBody({ categoryId, cmsServices }: E3ServiceCate
                     const photo = e3ServicePhoto(card.slug);
                     const cmsSlot = slotBySlug.get(card.slug);
                     const aliases = serviceAnchorAliases(card.slug);
-                    const href = e3ServiceHref(layout.categoryId, card.slug);
+                    const enquire = () =>
+                      openBooking({
+                        interest: layout.door,
+                        category: layout.categoryId,
+                        service: card.slug,
+                        heading: card.title,
+                      });
+                    const foot = (
+                      <button type="button" className="e3-svc-card__foot" onClick={enquire}>
+                        <span className="e3-svc-card__more">Enquire</span>
+                        <span className="e3-svc-card__arrow" aria-hidden="true">
+                          <ArrowRight size={14} strokeWidth={1.85} />
+                        </span>
+                      </button>
+                    );
 
                     if (card.variant === "text") {
                       return (
@@ -75,11 +115,7 @@ export function E3ServiceCategoryBody({ categoryId, cmsServices }: E3ServiceCate
                           delay={cardIdx * 55}
                           className="e3-svc-card-wrap"
                         >
-                          <Link
-                            id={card.slug}
-                            to={href}
-                            className="e3-svc-card e3-svc-card--text"
-                          >
+                          <article id={card.slug} className="e3-svc-card e3-svc-card--text">
                             {aliases.map((alias) => (
                               <span
                                 key={alias}
@@ -98,13 +134,8 @@ export function E3ServiceCategoryBody({ categoryId, cmsServices }: E3ServiceCate
                               <p className="e3-svc-card__desc">{card.description}</p>
                             </div>
 
-                            <div className="e3-svc-card__foot">
-                              <span className="e3-svc-card__more">Read more</span>
-                              <span className="e3-svc-card__arrow" aria-hidden="true">
-                                <ArrowRight size={14} strokeWidth={1.85} />
-                              </span>
-                            </div>
-                          </Link>
+                            {foot}
+                          </article>
                         </E3Reveal>
                       );
                     }
@@ -115,7 +146,7 @@ export function E3ServiceCategoryBody({ categoryId, cmsServices }: E3ServiceCate
                         delay={cardIdx * 55}
                         className="e3-svc-card-wrap"
                       >
-                        <Link id={card.slug} to={href} className="e3-svc-card">
+                        <article id={card.slug} className="e3-svc-card">
                           {aliases.map((alias) => (
                             <span
                               key={alias}
@@ -149,14 +180,9 @@ export function E3ServiceCategoryBody({ categoryId, cmsServices }: E3ServiceCate
                           <div className="e3-svc-card__body">
                             <h3 className="e3-svc-card__title">{card.title}</h3>
                             <p className="e3-svc-card__desc">{card.description}</p>
-                            <div className="e3-svc-card__foot">
-                              <span className="e3-svc-card__more">Read more</span>
-                              <span className="e3-svc-card__arrow" aria-hidden="true">
-                                <ArrowRight size={14} strokeWidth={1.85} />
-                              </span>
-                            </div>
+                            {foot}
                           </div>
-                        </Link>
+                        </article>
                       </E3Reveal>
                     );
                   })}

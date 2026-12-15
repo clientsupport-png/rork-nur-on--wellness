@@ -7624,8 +7624,24 @@ a.e3-chip:hover {
    ============================================================================ */
 
 .e3-svc-editorial {
-  background: var(--e3-bg);
+  background: #ffffff;
   color: var(--e3-fg);
+}
+
+/* Services pages sit on white, edge to edge, with the content using the width of the hero card. */
+.e3-main:has(> .e3-svc-editorial),
+.e3-main:has(> .e3-svc-editorial) > .e3-page-header {
+  background-color: #ffffff;
+}
+
+.e3-svc-editorial .e3-container {
+  max-width: 1600px;
+  padding-inline: clamp(16px, 3.2vw, 56px);
+}
+
+.e3-svc-editorial .e3-svc-before-band > .e3-container {
+  max-width: none;
+  padding-inline: clamp(12px, 2vw, 26px);
 }
 
 .e3-svc-italic-clay {
@@ -7841,6 +7857,33 @@ a.e3-chip:hover {
   justify-content: space-between;
   gap: 12px;
   padding-top: 2px;
+}
+
+button.e3-svc-card__foot {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+button.e3-svc-card__foot:focus-visible {
+  outline: 2px solid #472617;
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* A service's card is its place on the site: land below the fixed header when linked to. */
+.e3-svc-card[id] {
+  scroll-margin-top: calc(var(--e3-header-h, 78px) + 24px);
+}
+
+.e3-svc-card.is-linked {
+  border-color: rgba(154, 100, 82, 0.55);
+  box-shadow: 0 0 0 3px rgba(154, 100, 82, 0.14);
 }
 
 .e3-svc-card__more {

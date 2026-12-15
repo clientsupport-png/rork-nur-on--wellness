@@ -10,6 +10,9 @@ if (typeof window !== "undefined" && supportsWebGL2()) {
 }
 const Stage = lazy(loadStage);
 
+/** How many times a lost water stage is rebuilt before the page settles for its still stand-ins. */
+const MAX_WATER_RETRIES = 3;
+
 /** If the water cannot be drawn (a failed chunk, a driver problem) the page carries on with its stand-ins. */
 class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
@@ -63,11 +66,34 @@ function Water({ variant }: { variant: WaterVariant }) {
     return () => observer.disconnect();
   }, [still, phase, enabled, glFailed, variant]);
 
+  // A browser with many tabs open takes the oldest WebGL contexts away and does not hand them back.
+  // That is not a reason to leave the closing scene flat for the rest of the visit: build the water
+  // again, a few times at most, once the page is in front of the visitor.
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!glFailed || still || !enabled || attempt >= MAX_WATER_RETRIES || !supportsWebGL2()) return;
+    let timer = 0;
+    const retry = () => {
+      if (document.hidden) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        experience.set({ glFailed: false, glReady: false });
+        setAttempt((value) => value + 1);
+      }, 1200);
+    };
+    retry();
+    document.addEventListener("visibilitychange", retry);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener("visibilitychange", retry);
+    };
+  }, [glFailed, still, enabled, attempt]);
+
   return (
     <div ref={stage} className="water-stage" aria-hidden="true">
       {/* A stage that fails takes itself out of the page once the GPU has finished with it. */}
       {enabled && !still ? (
-        <StageBoundary>
+        <StageBoundary key={attempt}>
           <Suspense fallback={null}>
             <Stage />
           </Suspense>

@@ -65,7 +65,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     cardTitleAccent: "Cocoon",
     cardText: "Infrared, PEMF and red light in one pod.",
     cardLinkLabel: "See the Onsen Cocoon",
-    cardHref: "/services/category/wellness-restoration/fir-sauna",
+    cardHref: "/services/category/wellness-restoration#fir-sauna",
   },
   {
     id: "private-reformer",
@@ -81,7 +81,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     cardTitleAccent: "Reformer",
     cardText: "One-to-one reformer Pilates.",
     cardLinkLabel: "See movement",
-    cardHref: "/services/category/movement-recovery/private-pilates",
+    cardHref: "/services/category/movement-recovery#private-pilates",
   },
   {
     id: "mother-care",
@@ -97,7 +97,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     cardTitleAccent: "Recovery",
     cardText: "Gentle movement and recovery after birth.",
     cardLinkLabel: "See mother care",
-    cardHref: "/services/category/movement-recovery/postnatal-recovery",
+    cardHref: "/services/category/movement-recovery#postnatal-recovery",
   },
   {
     id: "bodysure-sculpt",
@@ -113,7 +113,7 @@ const HERO_SLIDES: readonly HeroSlide[] = [
     cardTitleAccent: "Sculpt",
     cardText: "Five technologies in one body system.",
     cardLinkLabel: "See body care",
-    cardHref: "/services/category/body-performance/body-contouring",
+    cardHref: "/services/category/body-performance#body-contouring",
   },
 ];
 
