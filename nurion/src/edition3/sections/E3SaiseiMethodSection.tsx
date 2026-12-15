@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { useRef, useState } from "react";
+import { type CSSProperties, useRef, useState } from "react";
 
 import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
 
@@ -57,9 +57,18 @@ const METHOD_STEPS: readonly MethodStep[] = [
  */
 export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [pulseKey, setPulseKey] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   useSectionScrollProgress(sectionRef, { enterOffset: 0.08, enterSpan: 0.86, includeRaw: true });
   const activeStep = METHOD_STEPS[activeIndex] ?? METHOD_STEPS[0];
+
+  const selectStep = (nextIndex: number) => {
+    if (nextIndex === activeIndex) return;
+    setDirection(nextIndex > activeIndex ? 1 : -1);
+    setActiveIndex(nextIndex);
+    setPulseKey((k) => k + 1);
+  };
 
   return (
     <section
@@ -91,6 +100,14 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
               pathLength={1}
               className="e3-method__line e3-method__line--seg2"
             />
+            {pulseKey > 0 ? (
+              <path
+                key={pulseKey}
+                d="M 444 214 L 444 134 Q 444 58 524 58 Q 604 58 604 134 L 604 340 L 664 340"
+                pathLength={1}
+                className="e3-method__pulse-path"
+              />
+            ) : null}
             {/* Bottom of portrait card -> U-turn -> up into CTA button */}
             <path
               d="M 796 520 L 796 566 Q 796 616 846 616 L 986 616 Q 1036 616 1036 566 L 1036 344"
@@ -191,12 +208,14 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
 
           {/* Interactive Journey Stage */}
           <div className="e3-method__stage">
-            {/* Step Selector Pills */}
+            {/* Step Selector Pills (hover or click to switch) */}
             <div
               className="e3-method__steps"
               role="tablist"
               aria-label="The four steps of The Saisei Method"
+              style={{ "--step-idx": activeIndex } as CSSProperties}
             >
+              <span className="e3-method__active-pill" aria-hidden="true" />
               {METHOD_STEPS.map((step, index) => {
                 const isActive = index === activeIndex;
                 return (
@@ -208,7 +227,13 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
                     aria-selected={isActive}
                     aria-controls={`saisei-panel-${step.num}`}
                     className={`e3-method__step-btn${isActive ? " is-active" : ""}`}
-                    onClick={() => setActiveIndex(index)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse" || e.pointerType === "pen") {
+                        selectStep(index);
+                      }
+                    }}
+                    onFocus={() => selectStep(index)}
+                    onClick={() => selectStep(index)}
                   >
                     <span className="e3-method__step-num">{step.num}</span>
                     <span className="e3-method__step-name">{step.name}</span>
@@ -223,6 +248,7 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
               role="tabpanel"
               aria-labelledby={`saisei-tab-${activeStep.num}`}
               className="e3-method__visual-card"
+              data-dir={direction}
             >
               {METHOD_STEPS.map((step, index) => (
                 <img
@@ -236,7 +262,10 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
                 />
               ))}
 
-              <div key={activeStep.num} className="e3-method__glass-box">
+              <div
+                key={activeStep.num}
+                className={`e3-method__glass-box e3-method__glass-box--${direction > 0 ? "fwd" : "bwd"}`}
+              >
                 <span className="e3-method__counter">
                   {activeStep.num} / 0{METHOD_STEPS.length}
                 </span>
