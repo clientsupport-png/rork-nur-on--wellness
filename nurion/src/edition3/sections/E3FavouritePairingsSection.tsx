@@ -69,7 +69,6 @@ export function E3FavouritePairingsSection() {
       ref={sectionRef}
       id="favourite-pairings"
       className="e3-pairings is-opaque"
-      data-scene="daylight"
       aria-labelledby="favourite-pairings-title"
     >
       <div className="e3-pairings__wrap">

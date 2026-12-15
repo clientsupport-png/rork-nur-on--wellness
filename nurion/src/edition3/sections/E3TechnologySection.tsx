@@ -213,7 +213,6 @@ export function E3TechnologySection() {
       ref={sectionRef}
       id="technology"
       className="e3-tech is-opaque"
-      data-scene="daylight"
       aria-labelledby="technology-title"
     >
       <div className="e3-tech__wrap">

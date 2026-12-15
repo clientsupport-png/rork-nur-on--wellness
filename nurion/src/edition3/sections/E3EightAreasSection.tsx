@@ -201,7 +201,6 @@ export function E3EightAreasSection() {
       ref={sectionRef}
       id="areas-of-care"
       className="e3-areas is-opaque"
-      data-scene="daylight"
       aria-labelledby="eight-areas-title"
     >
       <div className="e3-areas__wrap">

@@ -223,7 +223,6 @@ export function E3NurionMenuSection() {
   return (
     <section
       className="e3-nmenu is-opaque"
-      data-scene="daylight"
       aria-labelledby="nurion-menu-title"
     >
       <div className="e3-nmenu__depth-scrim" aria-hidden="true" />

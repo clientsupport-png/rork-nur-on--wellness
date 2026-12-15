@@ -20,7 +20,7 @@ const FLOOR = 0.6;
 const BUDGET = 3.2e6;
 const BUDGET_COMPACT = 1.6e6;
 /** Where one visit leaves what it learned about this device for the next. */
-const HINT_KEY = "nurion:water";
+const HINT_KEY = "nurion:water:v2";
 /** The longest the first frame waits for the display's own rate to be known, in milliseconds. */
 const LISTEN = 1500;
 /** How often a stage being let go of asks whether the GPU has finished with it, and how many times. */
@@ -166,6 +166,7 @@ function Pool({ compact, onReady, onUnavailable, governor: governorOf }: PoolPro
     let busyWas = Number.NaN;
     /** The water is sitting this frame out. */
     let held = false;
+    let introWas = experience.get().phase !== "ready";
     let timeline = true;
     let timelineWas = -1;
 
@@ -260,8 +261,17 @@ function Pool({ compact, onReady, onUnavailable, governor: governorOf }: PoolPro
       }
 
       // The pace is the time from one drawn frame to the next.
+      // Never penalise the GPU during the opening intro while initial assets, fonts and intro SVG animate.
+      const inIntro = experience.get().phase !== "ready";
+      if (introWas && !inIntro) {
+        introWas = false;
+        drawnAt = -1;
+        governor?.pause();
+      } else {
+        introWas = inIntro;
+      }
       const busy = busyness();
-      if (drawnAt >= 0 && world.intro >= 1) governor?.frame(at - drawnAt, !reduced && busy !== busyWas);
+      if (!inIntro && drawnAt >= 0 && world.intro >= 1) governor?.frame(at - drawnAt, !reduced && busy !== busyWas);
       drawnAt = at;
       busyWas = busy;
     };
@@ -416,8 +426,9 @@ function Water({ onGone }: { onGone: () => void }) {
           floor: FLOOR,
           hint: software.current ? null : readHint(finestPixels(compact, root)),
           onRatio: setDpr,
-          // Under twenty-five frames a second at the coarsest picture: a still image serves better.
-          onHopeless: () => experience.set({ glFailed: true }),
+          // Temporary slow frames (page boot, video decode, map iframe) clamp to the coarsest ratio
+          // instead of permanently unmounting the 3D water and Finale animation for the whole session.
+          onHopeless: () => setDpr(FLOOR),
         });
       }
       settle();

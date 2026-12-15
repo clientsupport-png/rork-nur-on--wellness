@@ -93,7 +93,6 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
       ref={sectionRef}
       id="saisei-method"
       className="e3-method is-opaque"
-      data-scene="daylight"
       aria-labelledby="saisei-method-title"
     >
       <div className="e3-method__outer">

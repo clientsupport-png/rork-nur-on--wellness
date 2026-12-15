@@ -71,7 +71,6 @@ export function E3BelongContactSection({ onOpenBooking }: E3BelongContactSection
       ref={sectionRef}
       id="contact"
       className="e3-bcontact is-opaque"
-      data-scene="daylight"
       aria-labelledby="bcontact-title"
     >
       <div className="e3-bcontact__wrap">

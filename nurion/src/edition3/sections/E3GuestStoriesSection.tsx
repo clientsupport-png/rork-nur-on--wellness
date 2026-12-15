@@ -122,7 +122,6 @@ export function E3GuestStoriesSection() {
       ref={sectionRef}
       id="guest-stories"
       className="e3-gstories is-opaque"
-      data-scene="daylight"
       aria-labelledby="guest-stories-title"
     >
       <div className="e3-gstories__wrap">

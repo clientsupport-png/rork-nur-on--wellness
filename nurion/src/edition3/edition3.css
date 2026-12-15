@@ -3087,7 +3087,7 @@ a.e3-chip:hover {
    ============================================================================ */
 
 .e3-nmenu,
-.water-scroll .home-main > section.e3-nmenu[data-scene="daylight"] {
+.water-scroll .home-main > section.e3-nmenu {
   position: relative;
   overflow: hidden;
   background-color: #f1e9df;
@@ -3694,7 +3694,7 @@ a.e3-chip:hover {
 
 .e3-areas,
 .e3-sticky-deck > .e3-areas,
-.water-scroll .home-main > section.e3-areas[data-scene="daylight"] {
+.water-scroll .home-main > section.e3-areas {
   position: relative;
   overflow: hidden;
   background-color: #f0e8df;
@@ -4092,7 +4092,7 @@ a.e3-chip:hover {
    ============================================================================ */
 
 .e3-method,
-.water-scroll .home-main > section.e3-method[data-scene="daylight"] {
+.water-scroll .home-main > section.e3-method {
   position: relative;
   background: #ffffff;
   color: #341f12;
@@ -4802,7 +4802,7 @@ a.e3-chip:hover {
    ============================================================================ */
 
 .e3-pairings,
-.water-scroll .home-main > section.e3-pairings[data-scene="daylight"] {
+.water-scroll .home-main > section.e3-pairings {
   position: relative;
   background: #ffffff;
   color: #341f12;
@@ -5343,7 +5343,7 @@ a.e3-chip:hover {
    ============================================================================ */
 
 .e3-tech,
-.water-scroll .home-main > section.e3-tech[data-scene="daylight"] {
+.water-scroll .home-main > section.e3-tech {
   --e3-enter: 1;
   position: relative;
   background: #f6f2ec;
@@ -5873,7 +5873,7 @@ a.e3-chip:hover {
    ============================================================================ */
 
 .e3-gstories,
-.water-scroll .home-main > section.e3-gstories[data-scene="daylight"] {
+.water-scroll .home-main > section.e3-gstories {
   --e3-enter: 1;
   position: relative;
   background: #ffffff;
@@ -6240,7 +6240,7 @@ a.e3-chip:hover {
    ============================================================================ */
 
 .e3-bcontact,
-.water-scroll .home-main > section.e3-bcontact[data-scene="daylight"] {
+.water-scroll .home-main > section.e3-bcontact {
   --e3-enter: 1;
   position: relative;
   background: #ffffff;
