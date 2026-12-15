@@ -2853,7 +2853,7 @@ a.e3-chip:hover {
 .e3-saisei {
   position: relative;
   overflow: hidden;
-  background: #e9dcc9;
+  background: var(--water-open, color-mix(in srgb, #f5e9d8 34%, transparent));
   color: #3b2414;
   display: flex;
   flex-direction: column;
@@ -3553,13 +3553,13 @@ a.e3-chip:hover {
   scroll-margin-top: 0;
 }
 
-/* Layer 1: Sticky Saisei background */
+/* Layer 1: Sticky Saisei background over live WebGL2 moving water */
 .e3-sticky-deck > .e3-saisei {
   position: sticky;
   top: 0;
   z-index: 1;
   min-height: 100svh;
-  background-color: #e9dcc9;
+  background: var(--water-open, color-mix(in srgb, #f5e9d8 34%, transparent));
 }
 
 .e3-sticky-deck > .e3-saisei .e3-saisei__stage {

@@ -35,13 +35,19 @@ function Water({ variant }: { variant: WaterVariant }) {
   const glFailed = useExperience((state) => state.glFailed);
 
   useEffect(() => {
-    if (still || phase !== "ready" || enabled || glFailed) return;
-    const scenes = stage.current?.parentElement?.querySelectorAll('[data-scene="daylight"], [data-scene="finale"]');
-    if (!scenes?.length) return;
+    if (still || enabled || glFailed) return;
+    if (variant !== "home" && phase !== "ready") return;
     const enable = () => {
       if (supportsWebGL2()) setEnabled(true);
       else experience.set({ glFailed: true });
     };
+    // Boot immediately on the homepage so the live WebGL2 water runs behind the opening intro and Saisei.
+    if (variant === "home") {
+      enable();
+      return;
+    }
+    const scenes = stage.current?.parentElement?.querySelectorAll('[data-scene="daylight"], [data-scene="finale"]');
+    if (!scenes?.length) return;
     if (!("IntersectionObserver" in window)) { enable(); return; }
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
@@ -50,7 +56,7 @@ function Water({ variant }: { variant: WaterVariant }) {
     }, { rootMargin: `${window.innerHeight}px 0px` });
     scenes.forEach((scene) => observer.observe(scene));
     return () => observer.disconnect();
-  }, [still, phase, enabled, glFailed]);
+  }, [still, phase, enabled, glFailed, variant]);
 
   return (
     <div ref={stage} className="water-stage" aria-hidden="true">

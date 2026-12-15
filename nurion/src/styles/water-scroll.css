@@ -23,6 +23,17 @@
   background: var(--ivory) url('/images/editorial-caustics-v1.webp') center / cover no-repeat;
 }
 
+/* Keep the live WebGL2 moving water visible behind the opening intro, then fade smoothly into the hero. */
+html[data-phase="loading"] .water-scroll--home > .water-stage,
+html[data-phase="opening"] .water-scroll--home > .water-stage {
+  z-index: 50;
+  transition: opacity 0.56s ease;
+}
+
+html[data-phase="opening"] .water-scroll--home > .water-stage {
+  opacity: 0;
+}
+
 .water-stage .gl-root { position: absolute; inset: 0; }
 .water-stage canvas { display: block; opacity: 0; }
 .water-stage .gl-root[data-ready="true"] canvas { opacity: 1; }

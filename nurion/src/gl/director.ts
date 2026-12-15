@@ -9,6 +9,7 @@
 
 import { hasFinePointer, loaderRingRadius, prefersReducedMotion } from "@/lib/env";
 import { page as scroll } from "@/scroll/page";
+import { experience } from "@/state/experience";
 
 import {
   CHANNELS,
@@ -706,7 +707,8 @@ export function createDirector(uniforms: WaterUniforms, options: { compact: bool
     screenWas = screen;
 
     // The shallows stay fixed behind the light sections, separate from the finale's moving camera.
-    let dayVisible = false;
+    // While the opening intro plays, keep daylight water active behind the intro overlay too.
+    let dayVisible = experience.get().phase !== "ready";
     let lead = -1;
     for (let i = 0; i < scenes.length; i += 1) {
       const scene = scenes[i];
