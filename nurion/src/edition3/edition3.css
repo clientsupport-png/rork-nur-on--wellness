@@ -355,21 +355,11 @@ html[data-landing="true"] .e3-header .wordmark__emblem {
 }
 
 /* Desktop Navigation */
-/* Frosted glass capsule: the page in view sits in a solid white pill, the rest float on the glass. */
+/* The page in view sits in a solid white pill; the other links float on the bar's glass. */
 .e3-nav {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 5px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, rgba(59, 36, 20, 0.1) 0%, rgba(59, 36, 20, 0.045) 48%, rgba(59, 36, 20, 0.085) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.72);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0 rgba(59, 36, 20, 0.04),
-    0 6px 20px rgba(59, 36, 20, 0.07);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
 }
 
 .e3-nav__item {
@@ -8534,4 +8524,52 @@ html[data-site-edition="edition3"] body,
 .e3-root .e3-gstories__title,
 .e3-root .e3-bcontact__title {
   color: #3b2414;
+}
+
+/* ============================================================================
+   Whole navigation bar as one floating pane of frosted glass: logo, links and
+   buttons sit inside a rounded bar, and the page shows through as it scrolls.
+   ============================================================================ */
+.e3-header,
+.e3-header.is-scrolled {
+  background: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding-inline: clamp(10px, 2vw, 26px);
+  pointer-events: none;
+}
+
+.e3-header > .e3-header__inner {
+  pointer-events: auto;
+  height: calc(var(--e3-header-h) - 14px);
+  padding-inline: clamp(16px, 2vw, 26px) clamp(8px, 1vw, 12px);
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.5) 46%, rgba(255, 255, 255, 0.68) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(59, 36, 20, 0.05),
+    0 10px 30px rgba(59, 36, 20, 0.1);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  transition: background-color 260ms ease, box-shadow 260ms ease;
+}
+
+.e3-header.is-scrolled > .e3-header__inner {
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.74) 46%, rgba(255, 255, 255, 0.86) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(59, 36, 20, 0.05),
+    0 14px 36px rgba(59, 36, 20, 0.14);
+}
+
+/* Links stay in full ink so they read whatever passes behind the glass. */
+.e3-header .e3-nav__link {
+  color: var(--e3-fg);
+}
+
+.e3-header .e3-nav__link:hover {
+  background: rgba(255, 255, 255, 0.6);
 }
