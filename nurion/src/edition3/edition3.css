@@ -3999,6 +3999,430 @@ a.e3-chip:hover {
   }
 }
 
+/* ============================================================================
+   Edition 3 "HOW WE WORK · THE SAISEI METHOD" Interactive Journey Section
+   Floating warm stone board with sculpted hairline SVG journey track,
+   4 interactive step pills, crossfading portrait photo + frosted glass box,
+   cellular emblem tile, and Book a Saisei Consult CTA.
+   ============================================================================ */
+
+.e3-method,
+.water-scroll .home-main > section.e3-method[data-scene="daylight"] {
+  position: relative;
+  background: #ffffff;
+  color: #341f12;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.e3-method__outer {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: max(clamp(1rem, 3.2vw, 2.5rem), env(safe-area-inset-left));
+}
+
+.e3-method__board {
+  position: relative;
+  width: 100%;
+  border-radius: 28px;
+  background: #f4f0ea;
+  border: 1px solid rgba(59, 36, 20, 0.055);
+  box-shadow: 0 22px 60px rgba(59, 36, 20, 0.05);
+  overflow: hidden;
+  padding: clamp(2rem, 4vw, 3.25rem);
+}
+
+.e3-method__track-svg {
+  display: none;
+}
+
+.e3-method__line {
+  stroke: #96745c;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.e3-method__head {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.e3-method__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(59, 36, 20, 0.055);
+  font-family: var(--e3-font-sans);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.145em;
+  text-transform: uppercase;
+  color: #3b2414;
+}
+
+.e3-method__title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.85rem, 3.1vw, 2.65rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: #341f12;
+}
+
+.e3-method__title-line2 {
+  display: block;
+  margin-top: 2px;
+}
+
+.e3-method__title-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #8b5639;
+  letter-spacing: -0.01em;
+}
+
+.e3-method__stage {
+  position: relative;
+  z-index: 3;
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.e3-method__steps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.e3-method__step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(71, 37, 24, 0.34);
+  color: #3b2414;
+  font-family: var(--e3-font-sans);
+  font-size: 0.92rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    transform 200ms var(--e3-ease),
+    box-shadow 220ms ease;
+}
+
+.e3-method__step-btn:hover {
+  border-color: #472518;
+  background: #fcfaf7;
+  transform: translateY(-1px);
+}
+
+.e3-method__step-btn.is-active {
+  background: #472518;
+  border-color: #472518;
+  color: #faf6f0;
+  box-shadow: 0 12px 26px rgba(59, 36, 20, 0.22);
+}
+
+.e3-method__step-num {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  opacity: 0.76;
+}
+
+.e3-method__step-btn.is-active .e3-method__step-num {
+  opacity: 0.85;
+}
+
+.e3-method__step-name {
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.e3-method__visual-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 430px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #dfd7cc;
+  box-shadow: 0 22px 52px rgba(59, 36, 20, 0.11);
+}
+
+.e3-method__visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.045);
+  transition:
+    opacity 460ms ease,
+    transform 680ms var(--e3-ease);
+  pointer-events: none;
+}
+
+.e3-method__visual-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.e3-method__glass-box {
+  position: relative;
+  z-index: 2;
+  margin: 12px;
+  padding: 18px 20px 20px;
+  border-radius: 20px;
+  background: rgba(250, 246, 242, 0.86);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow: 0 10px 28px rgba(34, 20, 11, 0.1);
+  animation: e3-method-card-in 320ms var(--e3-ease) both;
+}
+
+@keyframes e3-method-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.e3-method__counter {
+  display: block;
+  font-family: var(--e3-font-sans);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #6b4e3c;
+}
+
+.e3-method__card-title {
+  margin: 4px 0 0;
+  font-family: var(--e3-font-sans);
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #341f12;
+}
+
+.e3-method__card-line {
+  margin: 8px 0 0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.87rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #462d1e;
+}
+
+.e3-method__right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.e3-method__emblem-tile {
+  display: none;
+  width: 158px;
+  height: 158px;
+  border-radius: 26px;
+  background: #ffffff;
+  border: 1px solid rgba(59, 36, 20, 0.05);
+  box-shadow: 0 14px 36px rgba(59, 36, 20, 0.065);
+  align-items: center;
+  justify-content: center;
+}
+
+.e3-method__emblem-svg {
+  transition: transform 480ms var(--e3-ease);
+}
+
+.e3-method__emblem-tile[data-step="1"] .e3-method__emblem-svg {
+  transform: rotate(12deg) scale(1.03);
+}
+
+.e3-method__emblem-tile[data-step="2"] .e3-method__emblem-svg {
+  transform: rotate(24deg) scale(1.01);
+}
+
+.e3-method__emblem-tile[data-step="3"] .e3-method__emblem-svg {
+  transform: rotate(36deg) scale(1.04);
+}
+
+.e3-method__cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: none;
+  background: #472518;
+  color: #faf6f0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.87rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 12px 28px rgba(59, 36, 20, 0.18);
+  transition:
+    background-color 200ms ease,
+    transform 180ms var(--e3-ease),
+    box-shadow 200ms ease;
+}
+
+.e3-method__cta-btn:hover {
+  background: #33190f;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(59, 36, 20, 0.24);
+}
+
+.e3-method__cta-btn svg {
+  flex-shrink: 0;
+  transition: transform 180ms var(--e3-ease);
+}
+
+.e3-method__cta-btn:hover svg {
+  transform: translateX(3px);
+}
+
+/* Desktop Architectural Board Composition (pixel-aligned to 1180x680 SVG track) */
+@media (min-width: 1025px) {
+  .e3-method__board {
+    padding: 0;
+    height: clamp(620px, 53vw, 680px);
+  }
+
+  .e3-method__track-svg {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .e3-method__head {
+    position: absolute;
+    left: 4.1%;
+    top: 7.4%;
+    max-width: 34%;
+  }
+
+  .e3-method__stage {
+    position: absolute;
+    inset: 0;
+    margin-top: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .e3-method__steps,
+  .e3-method__visual-card,
+  .e3-method__right-col {
+    pointer-events: auto;
+  }
+
+  .e3-method__steps {
+    position: absolute;
+    left: 37.63%;
+    top: 31.8%;
+    transform: translateX(-50%);
+    width: clamp(192px, 18.2%, 220px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .e3-method__visual-card {
+    position: absolute;
+    left: 56.27%;
+    top: 17.4%;
+    width: 22.4%;
+    height: 61.8%;
+    min-height: 0;
+  }
+
+  .e3-method__right-col {
+    position: absolute;
+    left: 87.8%;
+    top: 16.5%;
+    width: max-content;
+    transform: translateX(-50%);
+    gap: 34px;
+  }
+
+  .e3-method__emblem-tile {
+    display: flex;
+  }
+}
+
+@media (max-width: 640px) {
+  .e3-method__board {
+    border-radius: 22px;
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .e3-method__steps {
+    gap: 10px;
+  }
+
+  .e3-method__step-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+
+  .e3-method__visual-card {
+    min-height: 410px;
+  }
+
+  .e3-method__cta-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-method__visual-img,
+  .e3-method__glass-box,
+  .e3-method__emblem-svg,
+  .e3-method__step-btn,
+  .e3-method__cta-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .e3-sticky-deck > .e3-saisei .e3-saisei__stage,
   .e3-sticky-deck > .e3-saisei .e3-saisei__marquee,
