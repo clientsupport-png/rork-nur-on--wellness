@@ -8,7 +8,7 @@ import { categoryHref, serviceAnchorAliases } from "@/content/catalogue";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3PageHeader } from "../components/E3PageHeader";
 import { E3Reveal } from "../components/E3Reveal";
-import { categoryCoverImage, e3Catalogue, e3ServiceHref } from "../data";
+import { categoryCoverImage, categoryHeroBanner, e3Catalogue, e3ServiceHref } from "../data";
 import { e3ServicePhoto } from "../e3ServiceMedia";
 import { E3NotFound } from "./E3NotFound";
 
@@ -23,6 +23,7 @@ function E3ServiceCategoryContent() {
   const cmsArea = servicesDoc.categories.find((c) => c.id === area.id);
   const areaName = cmsArea?.name || area.name;
   const areaConsultation = cmsArea?.consultation || area.consultation;
+  const heroBanner = categoryHeroBanner(area.id);
 
   return (
     <>
@@ -31,6 +32,8 @@ function E3ServiceCategoryContent() {
         title={areaName}
         image={categoryCoverImage(area)}
         slot={cmsArea?.cover}
+        src={heroBanner?.src}
+        objectPosition={heroBanner?.focus}
       >
         <div className="e3-filter-bar" aria-label="Switch service category">
           {e3Catalogue.map((cat) => {

@@ -10,7 +10,7 @@ import { servicesPage } from "@/content/pages";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3PageHeader } from "../components/E3PageHeader";
 import { E3Reveal } from "../components/E3Reveal";
-import { categoryCoverImage, e3Catalogue, e3ServiceHref } from "../data";
+import { categoryCoverImage, categoryHeroBanner, e3Catalogue, e3ServiceHref } from "../data";
 import { e3ServicePhoto } from "../e3ServiceMedia";
 
 function E3ServicesContent() {
@@ -24,6 +24,7 @@ function E3ServicesContent() {
   const activeCmsArea = categories.find((a) => a.id === selectedCategory) ?? categories[0];
   const bundledActive = e3Catalogue.find((a) => a.id === (activeCmsArea?.id ?? selectedCategory)) ?? e3Catalogue[0];
   const activeCover = categoryCoverImage(bundledActive);
+  const activeHeroBanner = categoryHeroBanner(bundledActive.id);
 
   return (
     <>
@@ -32,6 +33,8 @@ function E3ServicesContent() {
         title={activeCmsArea?.name || bundledActive.name}
         image={activeCover}
         slot={activeCmsArea?.cover}
+        src={activeHeroBanner?.src}
+        objectPosition={activeHeroBanner?.focus}
       >
         <div className="e3-filter-bar" role="tablist" aria-label="Filter services by category">
           {(categories.length > 0 ? categories : e3Catalogue).map((area) => (

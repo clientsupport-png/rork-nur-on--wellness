@@ -59,6 +59,20 @@ export function e3AreasOf(door: GatewayId): CatalogueArea[] {
   return e3Catalogue.filter((area) => area.door === door);
 }
 
+export const E3_CATEGORY_HERO_BANNERS: Partial<Record<CategoryId, { src: string; focus: string }>> = {
+  "facials-peels": { src: "/images/services-hero-facial.jpg", focus: "50% 45%" },
+  "movement-recovery": { src: "/images/services-hero-movement.jpg", focus: "50% 42%" },
+  "hair-scalp": { src: "/images/services-hero-hair.jpg", focus: "50% 50%" },
+  "advanced-aesthetics": { src: "/images/services-hero-aesthetics.jpg", focus: "50% 48%" },
+  "wellness-restoration": { src: "/images/services-hero-wellness.jpg", focus: "50% 50%" },
+  "ayurveda-holistic": { src: "/images/services-hero-ayurveda.jpg", focus: "50% 46%" },
+  "body-performance": { src: "/images/services-hero-body.jpg", focus: "50% 45%" },
+};
+
+export function categoryHeroBanner(id: CategoryId): { src: string; focus: string } | undefined {
+  return E3_CATEGORY_HERO_BANNERS[id];
+}
+
 export function categoryCoverImage(area: CatalogueArea): ConceptImage {
   return e3CategoryCovers[area.id] ?? area.cover ?? serviceVisuals[area.letter].image;
 }
