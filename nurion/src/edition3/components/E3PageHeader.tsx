@@ -12,6 +12,8 @@ interface E3PageHeaderProps {
   title: ReactNode;
   image?: ConceptImage;
   slot?: MediaSlot;
+  src?: string;
+  objectPosition?: string;
   children?: ReactNode;
 }
 
@@ -20,6 +22,8 @@ export function E3PageHeader({
   title,
   image = environmentRooms[0].wide,
   slot,
+  src,
+  objectPosition,
   children,
 }: E3PageHeaderProps) {
   const sources = conceptSources(image);
@@ -27,7 +31,16 @@ export function E3PageHeader({
   return (
     <section className="e3-page-header e3-page-header--with-image">
       <div className="e3-page-header__media" aria-hidden="true">
-        {slot ? (
+        {src ? (
+          <img
+            src={src}
+            alt=""
+            className="e3-page-header__img"
+            style={{ objectPosition: objectPosition ?? "50% 50%" }}
+            loading="eager"
+            decoding="async"
+          />
+        ) : slot ? (
           <SiteImage
             image={image}
             slot={{

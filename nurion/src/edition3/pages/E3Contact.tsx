@@ -43,8 +43,8 @@ function E3ContactContent() {
       <E3PageHeader
         eyebrow={contactDoc.eyebrow || contactPage.label}
         title={contactDoc.title || contactPage.title}
-        image={peopleImages.consult}
-        slot={contactDoc.heroImage}
+        src="/images/contact-hero-ripple.jpg"
+        objectPosition="50% 42%"
       />
 
       <section className="e3-section e3-grid-bg">
