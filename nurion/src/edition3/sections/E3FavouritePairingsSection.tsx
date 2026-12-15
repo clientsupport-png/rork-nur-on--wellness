@@ -1,5 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import { useRef } from "react";
 import { Link } from "react-router-dom";
+
+import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
 
 interface PairingCard {
   id: string;
@@ -46,8 +49,12 @@ const PAIRINGS: readonly PairingCard[] = [
  * below "HOW WE WORK · THE SAISEI METHOD".
  */
 export function E3FavouritePairingsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useSectionScrollProgress(sectionRef, { enterOffset: 0.1, enterSpan: 0.86 });
+
   return (
     <section
+      ref={sectionRef}
       id="favourite-pairings"
       className="e3-pairings is-opaque"
       data-scene="daylight"

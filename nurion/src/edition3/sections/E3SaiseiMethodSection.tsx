@@ -1,5 +1,7 @@
 import { ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+
+import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
 
 interface E3SaiseiMethodSectionProps {
   onOpenBooking: () => void;
@@ -55,10 +57,13 @@ const METHOD_STEPS: readonly MethodStep[] = [
  */
 export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+  useSectionScrollProgress(sectionRef, { enterOffset: 0.08, enterSpan: 0.86, includeRaw: true });
   const activeStep = METHOD_STEPS[activeIndex] ?? METHOD_STEPS[0];
 
   return (
     <section
+      ref={sectionRef}
       id="saisei-method"
       className="e3-method is-opaque"
       data-scene="daylight"
@@ -77,20 +82,30 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
             {/* Left target node down -> bottom U-turn -> up into step pills */}
             <path
               d="M 88 286 L 88 544 Q 88 606 150 606 L 382 606 Q 444 606 444 544 L 444 470"
-              className="e3-method__line"
+              pathLength={1}
+              className="e3-method__line e3-method__line--seg1"
             />
             {/* Top of step pills -> tall arch -> step horizontally into portrait card */}
             <path
               d="M 444 214 L 444 134 Q 444 58 524 58 Q 604 58 604 134 L 604 340 L 664 340"
-              className="e3-method__line"
+              pathLength={1}
+              className="e3-method__line e3-method__line--seg2"
             />
             {/* Bottom of portrait card -> U-turn -> up into CTA button */}
             <path
               d="M 796 520 L 796 566 Q 796 616 846 616 L 986 616 Q 1036 616 1036 566 L 1036 344"
-              className="e3-method__line"
+              pathLength={1}
+              className="e3-method__line e3-method__line--seg3"
             />
             {/* Subtle vertical spine behind the 4 step pills */}
-            <line x1="444" y1="224" x2="444" y2="460" className="e3-method__line" />
+            <line
+              x1="444"
+              y1="224"
+              x2="444"
+              y2="460"
+              pathLength={1}
+              className="e3-method__line e3-method__line--seg2"
+            />
 
             {/* Start Target Node */}
             <circle cx="88" cy="286" r="16" fill="#f4f0ea" stroke="#8b6952" strokeWidth="1.25" />

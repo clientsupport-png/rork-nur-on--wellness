@@ -10,6 +10,7 @@ import {
 import { Link } from "react-router-dom";
 
 import { useExperience } from "@/state/experience";
+import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
 
 interface E3HeroProps {
   onOpenBooking: () => void;
@@ -128,6 +129,8 @@ function formatIndex(index: number) {
  */
 export function E3Hero({ onOpenBooking }: E3HeroProps) {
   const ready = useExperience((state) => state.phase === "ready");
+  const heroRef = useRef<HTMLElement>(null);
+  useSectionScrollProgress(heroRef, { enterSpan: 0.5 });
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -221,6 +224,7 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
 
   return (
     <section
+      ref={heroRef}
       id="top"
       className={`e3-hero e3-hero--showcase is-opaque${dragging ? " is-dragging" : ""}`}
       data-ready={ready}

@@ -4642,6 +4642,284 @@ a.e3-chip:hover {
   }
 }
 
+/* ============================================================================
+   Edition 3 Bespoke Section-to-Section Transitions
+   Five completely distinct, physically-weighted scroll choreographies:
+   1) Hero -> Saisei: Dark cinema sink + sunlit water horizon emergence
+   2) Saisei -> Menu: Sticky water curtain + 3D tilt-to-flat cards & live fan open
+   3) Menu -> Eight Areas: Sticky menu recession + vertical iris shutter & aperture bloom
+   4) Eight Areas -> Saisei Method: 3D stone slab settle + live SVG hairline ink-draw
+   5) Saisei Method -> Favourite Pairings: 3D gallery triptych wing unfold
+   ============================================================================ */
+
+/* --- 1) Hero -> Saisei: Cinema Sink + Sunlit Water Horizon Emergence --- */
+.e3-hero--showcase {
+  --e3-leave: 0;
+}
+
+.e3-hero--showcase .e3-hero__media {
+  transform: translate3d(0, calc(var(--e3-leave, 0) * 54px), 0)
+    scale(calc(1 + var(--e3-leave, 0) * 0.04));
+  will-change: transform;
+}
+
+.e3-hero--showcase .e3-hero__stage {
+  transform: translate3d(0, calc(var(--e3-leave, 0) * -26px), 0)
+    scale(calc(1 - var(--e3-leave, 0) * 0.032));
+  opacity: calc(1 - var(--e3-leave, 0) * 0.62);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck {
+  --e3-p0-enter: 1;
+  --e3-p2-enter: 1;
+}
+
+.e3-sticky-deck > .e3-saisei .e3-saisei__watermark {
+  transform: translate(-50%, -50%)
+    scale(calc(1.18 - var(--e3-p0-enter, 1) * 0.18))
+    rotate(calc((1 - var(--e3-p0-enter, 1)) * -8deg));
+  opacity: calc(0.04 + var(--e3-p0-enter, 1) * 0.1);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-saisei .e3-saisei__pill {
+  transform: translate3d(0, calc((1 - var(--e3-p0-enter, 1)) * 16px), 0);
+  opacity: calc(0.2 + var(--e3-p0-enter, 1) * 0.8);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-saisei .e3-saisei__headline {
+  transform: translate3d(0, calc((1 - var(--e3-p0-enter, 1)) * 30px), 0);
+  opacity: calc(0.15 + var(--e3-p0-enter, 1) * 0.85);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-saisei .e3-saisei__btn {
+  transform: translate3d(0, calc((1 - var(--e3-p0-enter, 1)) * 42px), 0);
+  opacity: calc(0.12 + var(--e3-p0-enter, 1) * 0.88);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-saisei .e3-saisei__marquee {
+  transform: translate3d(calc((1 - var(--e3-p0-enter, 1)) * 38px), 0, 0);
+}
+
+/* --- 2) Saisei -> Menu: 3D Perspective Tilt-to-Flat + Live Fan Opening --- */
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__grid {
+  perspective: 1400px;
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__card--intro {
+  transform: translate3d(0, calc((1 - var(--e3-p1-enter, 1)) * 32px), 0)
+    rotateX(calc((1 - var(--e3-p1-enter, 1)) * 6.5deg))
+    scale(calc(0.962 + var(--e3-p1-enter, 1) * 0.038));
+  transform-origin: 50% 100%;
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__card--visual {
+  transform: translate3d(0, calc((1 - var(--e3-p1-enter, 1)) * 52px), 0)
+    rotateX(calc((1 - var(--e3-p1-enter, 1)) * 7.5deg))
+    scale(calc(0.952 + var(--e3-p1-enter, 1) * 0.048));
+  transform-origin: 50% 100%;
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__card--stack {
+  transform: translate3d(0, calc((1 - var(--e3-p1-enter, 1)) * 70px), 0)
+    rotateX(calc((1 - var(--e3-p1-enter, 1)) * 8deg))
+    scale(calc(0.944 + var(--e3-p1-enter, 1) * 0.056));
+  transform-origin: 50% 100%;
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__fan-item--0:not(:hover) {
+  transform: translate(
+      calc(-50% - 48% * (0.42 + var(--e3-p1-enter, 1) * 0.58)),
+      calc(8px + (1 - var(--e3-p1-enter, 1)) * 10px)
+    )
+    rotate(calc(-8.5deg * (0.35 + var(--e3-p1-enter, 1) * 0.65)));
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__fan-item--2:not(:hover) {
+  transform: translate(
+      calc(-50% + 48% * (0.42 + var(--e3-p1-enter, 1) * 0.58)),
+      calc(10px + (1 - var(--e3-p1-enter, 1)) * 10px)
+    )
+    rotate(calc(9.5deg * (0.35 + var(--e3-p1-enter, 1) * 0.65)));
+}
+
+/* --- 3) Menu -> Eight Areas: Opposing Header + Vertical Iris Shutter & Circular Bloom --- */
+.e3-sticky-deck > .e3-areas .e3-areas__head-left {
+  transform: translate3d(calc((1 - var(--e3-p2-enter, 1)) * -28px), 0, 0);
+  opacity: calc(0.25 + var(--e3-p2-enter, 1) * 0.75);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-areas .e3-areas__aside {
+  transform: translate3d(calc((1 - var(--e3-p2-enter, 1)) * 28px), 0, 0);
+  opacity: calc(0.25 + var(--e3-p2-enter, 1) * 0.75);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-areas .e3-areas__photo-card {
+  clip-path: inset(calc((1 - var(--e3-p2-enter, 1)) * 16%) 0% 0% 0% round 22px);
+  will-change: clip-path;
+}
+
+.e3-sticky-deck > .e3-areas .e3-areas__photo-card:not(:hover) .e3-areas__photo-img {
+  transform: scale(calc(1.13 - var(--e3-p2-enter, 1) * 0.13));
+}
+
+.e3-sticky-deck > .e3-areas .e3-areas__text-card:nth-child(1) {
+  transform: translate3d(0, calc((1 - var(--e3-p2-enter, 1)) * 26px), 0);
+  opacity: calc(0.35 + var(--e3-p2-enter, 1) * 0.65);
+}
+
+.e3-sticky-deck > .e3-areas .e3-areas__text-card:nth-child(2) {
+  transform: translate3d(0, calc((1 - var(--e3-p2-enter, 1)) * 44px), 0);
+  opacity: calc(0.28 + var(--e3-p2-enter, 1) * 0.72);
+}
+
+.e3-sticky-deck > .e3-areas .e3-areas__thumb-wrap {
+  transform: scale(calc(0.78 + var(--e3-p2-enter, 1) * 0.22))
+    rotate(calc((1 - var(--e3-p2-enter, 1)) * -10deg));
+  will-change: transform;
+}
+
+/* --- 4) Eight Areas -> Saisei Method: 3D Slab Settle + Live SVG Hairline Ink-Draw --- */
+.e3-method {
+  --e3-enter: 1;
+  --e3-enter-raw: 1;
+}
+
+.e3-method__outer {
+  perspective: 1800px;
+}
+
+.e3-method__board {
+  transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 44px), 0)
+    rotateX(calc((1 - var(--e3-enter, 1)) * 5.5deg))
+    scale(calc(0.958 + var(--e3-enter, 1) * 0.042));
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.e3-method__line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--e3-enter, 1));
+  will-change: stroke-dashoffset;
+}
+
+.e3-method__line--seg1 {
+  stroke-dashoffset: clamp(0, calc(1 - var(--e3-enter-raw, 1) * 1.65), 1);
+}
+
+.e3-method__line--seg2 {
+  stroke-dashoffset: clamp(0, calc(1 - (var(--e3-enter-raw, 1) - 0.18) * 1.55), 1);
+}
+
+.e3-method__line--seg3 {
+  stroke-dashoffset: clamp(0, calc(1 - (var(--e3-enter-raw, 1) - 0.36) * 1.6), 1);
+}
+
+.e3-method__visual-card {
+  clip-path: inset(0 calc((1 - var(--e3-enter, 1)) * 22%) 0 0 round 26px);
+  will-change: clip-path;
+}
+
+.e3-method__emblem-tile {
+  transform: scale(calc(0.84 + var(--e3-enter, 1) * 0.16))
+    rotate(calc((1 - var(--e3-enter, 1)) * -14deg));
+  opacity: calc(0.25 + var(--e3-enter, 1) * 0.75);
+  will-change: transform, opacity;
+}
+
+/* --- 5) Saisei Method -> Favourite Pairings: 3D Gallery Triptych Wing Unfold --- */
+.e3-pairings {
+  --e3-enter: 1;
+}
+
+.e3-pairings__head {
+  transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 20px), 0);
+  opacity: calc(0.25 + var(--e3-enter, 1) * 0.75);
+  will-change: transform, opacity;
+}
+
+.e3-pairings__grid {
+  perspective: 1600px;
+}
+
+@media (min-width: 1025px) {
+  .e3-pairings__card:nth-child(1):not(:hover) {
+    transform: translate3d(
+        calc((1 - var(--e3-enter, 1)) * -30px),
+        calc((1 - var(--e3-enter, 1)) * 24px),
+        0
+      )
+      rotateY(calc((1 - var(--e3-enter, 1)) * 10deg));
+    transform-origin: 100% 50%;
+    will-change: transform;
+  }
+
+  .e3-pairings__card:nth-child(2):not(:hover) {
+    transform: translate3d(
+        0,
+        calc((1 - var(--e3-enter, 1)) * 46px),
+        calc((1 - var(--e3-enter, 1)) * -56px)
+      )
+      scale(calc(0.94 + var(--e3-enter, 1) * 0.06));
+    will-change: transform;
+  }
+
+  .e3-pairings__card:nth-child(3):not(:hover) {
+    transform: translate3d(
+        calc((1 - var(--e3-enter, 1)) * 30px),
+        calc((1 - var(--e3-enter, 1)) * 24px),
+        0
+      )
+      rotateY(calc((1 - var(--e3-enter, 1)) * -10deg));
+    transform-origin: 0% 50%;
+    will-change: transform;
+  }
+}
+
+.e3-pairings__glass {
+  transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 22px), 0);
+  opacity: calc(0.32 + var(--e3-enter, 1) * 0.68);
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-hero--showcase .e3-hero__media,
+  .e3-hero--showcase .e3-hero__stage,
+  .e3-sticky-deck > .e3-saisei .e3-saisei__watermark,
+  .e3-sticky-deck > .e3-saisei .e3-saisei__pill,
+  .e3-sticky-deck > .e3-saisei .e3-saisei__headline,
+  .e3-sticky-deck > .e3-saisei .e3-saisei__btn,
+  .e3-sticky-deck > .e3-saisei .e3-saisei__marquee,
+  .e3-sticky-deck > .e3-areas .e3-areas__head-left,
+  .e3-sticky-deck > .e3-areas .e3-areas__aside,
+  .e3-sticky-deck > .e3-areas .e3-areas__text-card,
+  .e3-sticky-deck > .e3-areas .e3-areas__thumb-wrap,
+  .e3-method__board,
+  .e3-method__emblem-tile,
+  .e3-pairings__head,
+  .e3-pairings__card,
+  .e3-pairings__glass {
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+
+  .e3-sticky-deck > .e3-areas .e3-areas__photo-card,
+  .e3-method__visual-card {
+    clip-path: none !important;
+  }
+
+  .e3-method__line {
+    stroke-dashoffset: 0 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .e3-sticky-deck > .e3-saisei .e3-saisei__stage,
   .e3-sticky-deck > .e3-saisei .e3-saisei__marquee,
