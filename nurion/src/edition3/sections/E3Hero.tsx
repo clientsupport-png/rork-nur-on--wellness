@@ -39,7 +39,7 @@ interface HeroSlide {
   cardHref: string;
 }
 
-const SLIDE_DURATION_MS = 6000;
+const SLIDE_DURATION_MS = 3000;
 
 const HERO_SLIDES: readonly HeroSlide[] = [
   {
