@@ -6,8 +6,8 @@
    ============================================================================ */
 
 html[data-site-edition="edition3"] {
-  --e3-bg: #faf8f3;
-  --e3-bg-warm: #f2ebe2;
+  --e3-bg: #fcfcf9;
+  --e3-bg-warm: #f8f5f0;
   --e3-bg-deep: #eae1d5;
   --e3-surface: #fffdf9;
   --e3-fg: #3b2414;
@@ -49,14 +49,14 @@ html[data-site-edition="edition3"] {
    while preserving Edition 1's exact masthead dimensions (--nav-h / --masthead-h)
    and Lenis smooth scrolling across every Edition 3 route. */
 html[data-site-edition="edition3"]:has(.e3-root) {
-  background: #faf8f3 !important;
+  background: #fcfcf9 !important;
   color: #3b2414;
   font-family: var(--e3-font-sans);
   scrollbar-color: rgb(59 36 20 / 0.26) transparent;
 }
 
 html[data-site-edition="edition3"]:has(.e3-root) body {
-  background: #faf8f3 !important;
+  background: #fcfcf9 !important;
   color: #3b2414;
   font-family: var(--e3-font-sans);
   margin: 0;
@@ -119,7 +119,7 @@ html[data-site-edition="edition3"]:has(.e3-root) body {
 }
 
 .e3-soft-band {
-  background: linear-gradient(180deg, var(--e3-bg-warm) 0%, #f7f1e8 100%);
+  background: linear-gradient(180deg, var(--e3-bg-warm) 0%, #fbf8f4 100%);
   border-top: 1px solid rgba(59, 36, 20, 0.06);
   border-bottom: 1px solid rgba(59, 36, 20, 0.06);
 }
@@ -238,7 +238,7 @@ html[data-site-edition="edition3"]:has(.e3-root) body {
   font-family: var(--e3-font-sans);
   color: var(--e3-fg);
   line-height: 1.4;
-  background: rgba(250, 248, 243, 0.86);
+  background: rgba(253, 252, 249, 0.86);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid rgba(59, 36, 20, 0.08);
@@ -295,7 +295,7 @@ html[data-landing="true"] .e3-header .wordmark__emblem {
 }
 
 .e3-header.is-scrolled {
-  background: rgba(250, 248, 243, 0.96);
+  background: rgba(253, 252, 249, 0.96);
   border-bottom-color: rgba(59, 36, 20, 0.12);
   box-shadow: 0 8px 28px rgba(59, 36, 20, 0.05);
 }
@@ -3103,10 +3103,10 @@ a.e3-chip:hover {
 .water-scroll .home-main > section.e3-nmenu {
   position: relative;
   overflow: hidden;
-  background-color: #f1e9df;
+  background-color: #f8f4ef;
   background-image:
-    radial-gradient(50% 68% at 4% 12%, rgba(245, 225, 162, 0.74) 0%, rgba(245, 225, 162, 0) 68%),
-    radial-gradient(46% 58% at 96% 88%, rgba(232, 217, 200, 0.6) 0%, rgba(232, 217, 200, 0) 72%);
+    radial-gradient(50% 68% at 4% 12%, rgba(245, 225, 162, 0.37) 0%, rgba(245, 225, 162, 0) 68%),
+    radial-gradient(46% 58% at 96% 88%, rgba(232, 217, 200, 0.3) 0%, rgba(232, 217, 200, 0) 72%);
   color: #3b2414;
   padding-block: clamp(3.5rem, 7vw, 5.75rem);
 }
@@ -3617,10 +3617,10 @@ a.e3-chip:hover {
 .e3-sticky-deck > .e3-nmenu {
   position: relative;
   z-index: 2;
-  background-color: #f1e9df;
+  background-color: #f8f4ef;
   background-image:
-    radial-gradient(50% 68% at 4% 12%, rgba(245, 225, 162, 0.74) 0%, rgba(245, 225, 162, 0) 68%),
-    radial-gradient(46% 58% at 96% 88%, rgba(232, 217, 200, 0.6) 0%, rgba(232, 217, 200, 0) 72%);
+    radial-gradient(50% 68% at 4% 12%, rgba(245, 225, 162, 0.37) 0%, rgba(245, 225, 162, 0) 68%),
+    radial-gradient(46% 58% at 96% 88%, rgba(232, 217, 200, 0.3) 0%, rgba(232, 217, 200, 0) 72%);
   border-top-left-radius: clamp(0px, calc((1 - var(--e3-p1, 0)) * 46px), 32px);
   border-top-right-radius: clamp(0px, calc((1 - var(--e3-p1, 0)) * 46px), 32px);
   box-shadow:
@@ -3710,10 +3710,10 @@ a.e3-chip:hover {
 .water-scroll .home-main > section.e3-areas {
   position: relative;
   overflow: hidden;
-  background-color: #f0e8df;
+  background-color: #f8f4ef;
   background-image:
-    radial-gradient(48% 58% at 96% 96%, rgba(246, 224, 156, 0.74) 0%, rgba(246, 224, 156, 0) 68%),
-    radial-gradient(44% 52% at 6% 8%, rgba(235, 223, 210, 0.65) 0%, rgba(235, 223, 210, 0) 70%);
+    radial-gradient(48% 58% at 96% 96%, rgba(246, 224, 156, 0.37) 0%, rgba(246, 224, 156, 0) 68%),
+    radial-gradient(44% 52% at 6% 8%, rgba(235, 223, 210, 0.33) 0%, rgba(235, 223, 210, 0) 70%);
   color: #3b2414;
   padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
 }
@@ -5140,7 +5140,7 @@ a.e3-chip:hover {
   --e3-hero-inset-top: calc(var(--e3-header-h, 78px) + clamp(10px, 1.4vw, 18px));
   --e3-hero-inset-x: clamp(12px, 2vw, 26px);
   --e3-hero-inset-bottom: clamp(12px, 1.8vw, 22px);
-  background: #f9efe3;
+  background: #fcf7f1;
   /* The card must end inside the first screen so its lower corners show. */
   padding-block: 0;
 }
@@ -5392,7 +5392,7 @@ a.e3-chip:hover {
 .water-scroll .home-main > section.e3-tech {
   --e3-enter: 1;
   position: relative;
-  background: #f6f2ec;
+  background: #faf8f6;
   color: #341f12;
   padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
 }
