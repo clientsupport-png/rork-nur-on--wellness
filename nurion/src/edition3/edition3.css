@@ -5118,6 +5118,39 @@ a.e3-chip:hover {
   will-change: transform, opacity;
 }
 
+/* Home hero framed as an inset rounded card, matching the About page hero */
+.home-main > section.e3-hero--showcase,
+.e3-hero--showcase {
+  --e3-hero-inset-top: calc(var(--e3-header-h, 78px) + clamp(10px, 1.4vw, 18px));
+  --e3-hero-inset-x: clamp(12px, 2vw, 26px);
+  --e3-hero-inset-bottom: clamp(12px, 1.8vw, 22px);
+  background: #f9efe3;
+  /* The card must end inside the first screen so its lower corners show. */
+  padding-block: 0;
+}
+
+.e3-hero--showcase .e3-hero__media {
+  inset: var(--e3-hero-inset-top) var(--e3-hero-inset-x) var(--e3-hero-inset-bottom);
+  border-radius: clamp(22px, 2.5vw, 34px);
+  background: #1d120b;
+  box-shadow: 0 24px 64px rgba(42, 26, 14, 0.14);
+}
+
+.e3-hero--showcase .e3-hero__stage {
+  padding-right: calc(max(clamp(1.25rem, 3.8vw, 3.5rem), env(safe-area-inset-right)) + var(--e3-hero-inset-x));
+  padding-left: calc(max(clamp(1.25rem, 3.8vw, 3.5rem), env(safe-area-inset-left)) + var(--e3-hero-inset-x));
+  padding-bottom: calc(max(clamp(1.5rem, 3.6vh, 2.75rem), env(safe-area-inset-bottom)) + var(--e3-hero-inset-bottom));
+}
+
+@media (max-width: 720px) {
+  .e3-hero--showcase .e3-hero__stage {
+    padding-top: calc(var(--e3-header-h, 64px) + 2.5rem);
+    padding-right: calc(1.1rem + var(--e3-hero-inset-x));
+    padding-left: calc(1.1rem + var(--e3-hero-inset-x));
+    padding-bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + var(--e3-hero-inset-bottom));
+  }
+}
+
 .e3-sticky-deck {
   --e3-p0-enter: 1;
   --e3-p2-enter: 1;

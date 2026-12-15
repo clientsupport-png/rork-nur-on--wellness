@@ -1232,7 +1232,7 @@
 
 /* Row 8: Editorial Founders Grid — Asymmetric 1:1 / 4:5 / 1:1 Portrait Rhythm */
 .e3-about-story .about-founders {
-  background: linear-gradient(180deg, #faf7f2 0%, #ede6db 100%);
+  background: #ffffff;
   color: #2c1a0e;
   padding-block: clamp(3.75rem, 7vw, 6.25rem) clamp(4.25rem, 8vw, 7rem);
 }

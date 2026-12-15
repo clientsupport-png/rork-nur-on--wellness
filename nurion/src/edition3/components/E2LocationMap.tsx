@@ -10,6 +10,24 @@ import { E2Reveal } from "./E2Reveal";
 const AREA_QUERY = "Sector 12B, Dwarka, New Delhi, India";
 const GOOGLE_MAP_EMBED =
   "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1sSector+12B,+Dwarka,+New+Delhi,+India!6i15";
+/** "NO.58, SECOND FLOOR" reads as shouting in a sentence; set it in sentence-style capitals. */
+function toReadableAddress(value: string) {
+  const letters = value.replace(/[^A-Za-z]/g, "");
+  if (!letters || letters !== letters.toUpperCase()) return value;
+  return value
+    .toLowerCase()
+    .replace(/(^|[\s,\-(])([a-z])/g, (_, lead: string, ch: string) => lead + ch.toUpperCase())
+    .replace(/\bNo\.\s*(\d)/g, "No. $1");
+}
+
+/** Last word of the heading carries the serif italic accent, as in the brand type guideline. */
+function splitAccent(heading: string) {
+  const trimmed = heading.trim();
+  const cut = trimmed.lastIndexOf(" ");
+  if (cut < 0) return { lead: "", accent: trimmed };
+  return { lead: trimmed.slice(0, cut), accent: trimmed.slice(cut + 1) };
+}
+
 const GOOGLE_MAP_LINK = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(AREA_QUERY)}`;
 
 export function E2LocationMap() {
@@ -17,7 +35,10 @@ export function E2LocationMap() {
   const about = useContent("about");
   const aboutPage = useContent("about-page");
   const footer = useContent("footer");
-  const singleLineAddress = (footer.visit[0]?.value || "No. 58, Second Floor, Sector 12-B, Dwarka, New Delhi").replace(/\s*\n+\s*/g, ", ");
+  const singleLineAddress = toReadableAddress(
+    (footer.visit[0]?.value || "No. 58, Second Floor, Sector 12-B, Dwarka, New Delhi").replace(/\s*\n+\s*/g, ", "),
+  );
+  const heading = splitAccent(aboutPage.locationHeading || "Our Dwarka lounge.");
 
   return (
     <section id="locations" className="e2-atlas" aria-labelledby="e2-locations-title">
@@ -25,8 +46,10 @@ export function E2LocationMap() {
       <div className="e2-atlas__header">
         <div className="e2-container">
           <E2Reveal className="e2-atlas__head-inner">
+            <span className="e2-atlas__pill">Visit us</span>
             <h2 id="e2-locations-title" className="e2-atlas__heading">
-              {aboutPage.locationHeading || "A Sanctuary In Dwarka, New Delhi."}
+              {heading.lead ? `${heading.lead} ` : null}
+              <em className="e2-atlas__heading-accent">{heading.accent}</em>
             </h2>
             <p className="e2-atlas__sub">
               Discover a calmer pace at {singleLineAddress}.

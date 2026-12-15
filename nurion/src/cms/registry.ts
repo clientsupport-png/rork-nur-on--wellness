@@ -317,7 +317,7 @@ export const defaults = {
     scatterImage: photo(i.journalImages.petal),
     scatterNotes: [...b.values.items, b.ideas[0], b.ideas[2]].map(item => ({ name: item.name, line: item.line })),
     locationEyebrow: 'Find Us',
-    locationHeading: 'Our Dwarka Lounge',
+    locationHeading: 'Our Dwarka lounge.',
     closeEyebrow: 'Begin Your Visit',
     closeTitle: philosophyPage.close.title,
     closeCta: philosophyPage.close.book,
