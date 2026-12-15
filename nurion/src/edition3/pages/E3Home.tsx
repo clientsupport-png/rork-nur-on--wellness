@@ -14,6 +14,7 @@ import { E3Footer } from "../components/E3Footer";
 import { E3Header } from "../components/E3Header";
 import { E3StickyOverlapDeck } from "../components/E3StickyOverlapDeck";
 import { E3ContactSection } from "../sections/E3ContactSection";
+import { E3EightAreasSection } from "../sections/E3EightAreasSection";
 import { E3Hero } from "../sections/E3Hero";
 import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
 import { E3JournalSection } from "../sections/E3JournalSection";
@@ -68,8 +69,9 @@ export function E3Home() {
           <E3StickyOverlapDeck
             saisei={<E3SaiseiSection onOpenBooking={() => openBooking()} />}
             menu={<E3NurionMenuSection />}
-            next={<E3PopularServices />}
+            next={<E3EightAreasSection />}
           />
+          <E3PopularServices />
           <Hour />
           <E3EnvironmentSection />
           <E3StoriesSection />
