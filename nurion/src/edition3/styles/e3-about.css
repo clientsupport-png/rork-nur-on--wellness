@@ -49,7 +49,7 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: repeat(11, auto);
+  grid-template-rows: repeat(10, auto);
   background: var(--about-paper);
   color: var(--about-ink);
   font-family: var(--font-sans);

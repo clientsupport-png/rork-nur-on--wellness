@@ -13,7 +13,7 @@ interface E3HeaderProps {
   onOpenBooking: () => void;
 }
 
-type OpenMenu = null | "about" | "services" | "contact";
+type OpenMenu = null | "services" | "contact";
 
 export function E3Header({ onOpenBooking }: E3HeaderProps) {
   const { openBooking } = useE3Booking();
@@ -97,42 +97,12 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
               Home
             </Link>
 
-            {/* About Us Dropdown */}
-            <div
-              className={`e3-nav__item${openMenu === "about" ? " is-open" : ""}`}
-              onMouseEnter={() => enterMenu("about")}
-              onMouseLeave={leaveMenu}
+            <Link
+              to="/about"
+              className={`e3-nav__link${pathname.startsWith("/about") || pathname.startsWith("/concerns") ? " is-active" : ""}`}
             >
-              <Link
-                to="/about"
-                className={`e3-nav__link${pathname.startsWith("/about") || pathname.startsWith("/concerns") ? " is-active" : ""}`}
-                aria-expanded={openMenu === "about"}
-              >
-                <span>{aboutLabel}</span>
-                <ChevronDown className="e3-nav__chevron" />
-              </Link>
-
-              {openMenu === "about" ? (
-                <div className="e3-dropdown" role="menu">
-                  <Link to="/about" className="e3-dropdown__link" role="menuitem">
-                    <span className="e3-dropdown__title">The Brand &amp; Philosophy</span>
-                    <span className="e3-dropdown__desc">Saisei — renewal and considered care</span>
-                  </Link>
-                  <Link to="/about#founders" className="e3-dropdown__link" role="menuitem">
-                    <span className="e3-dropdown__title">Our Founders</span>
-                    <span className="e3-dropdown__desc">Dr. Ujala Roy, Rajeev Roushan &amp; Rahul Ratn</span>
-                  </Link>
-                  <Link to="/about#team" className="e3-dropdown__link" role="menuitem">
-                    <span className="e3-dropdown__title">Our Team</span>
-                    <span className="e3-dropdown__desc">Practitioner-led care, human understanding</span>
-                  </Link>
-                  <Link to="/concerns" className="e3-dropdown__link" role="menuitem">
-                    <span className="e3-dropdown__title">Explore By Concern</span>
-                    <span className="e3-dropdown__desc">Skin, hair, movement &amp; recovery starting points</span>
-                  </Link>
-                </div>
-              ) : null}
-            </div>
+              {aboutLabel}
+            </Link>
 
             {/* Services Mega-Dropdown */}
             <div
@@ -349,28 +319,10 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
               </div>
 
               <div className="e3-drawer__card">
-                <button
-                  type="button"
-                  className="e3-drawer__trigger"
-                  onClick={() => setMobileAccordion(mobileAccordion === "about" ? null : "about")}
-                >
+                <Link to="/about" className="e3-drawer__trigger">
                   <span>{aboutLabel}</span>
-                  <ChevronDown
-                    size={16}
-                    style={{
-                      transform: mobileAccordion === "about" ? "rotate(180deg)" : "none",
-                      transition: "transform 180ms ease",
-                    }}
-                  />
-                </button>
-                {mobileAccordion === "about" ? (
-                  <div className="e3-drawer__sub">
-                    <Link to="/about" className="e3-drawer__sublink">The Brand &amp; Philosophy</Link>
-                    <Link to="/about#founders" className="e3-drawer__sublink">Our Founders</Link>
-                    <Link to="/about#team" className="e3-drawer__sublink">Our Team</Link>
-                    <Link to="/concerns" className="e3-drawer__sublink">Explore By Concern</Link>
-                  </div>
-                ) : null}
+                  <ArrowRight size={15} style={{ opacity: 0.5 }} />
+                </Link>
               </div>
 
               <div className="e3-drawer__card">

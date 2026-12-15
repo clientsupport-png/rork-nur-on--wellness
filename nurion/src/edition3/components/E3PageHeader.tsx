@@ -72,11 +72,6 @@ export function E3PageHeader({
 
         <div className="e3-container">
           <div className="e3-bracket-box">
-            <span className="e3-bracket-corner e3-bracket-corner--tl" aria-hidden="true" />
-            <span className="e3-bracket-corner e3-bracket-corner--tr" aria-hidden="true" />
-            <span className="e3-bracket-corner e3-bracket-corner--bl" aria-hidden="true" />
-            <span className="e3-bracket-corner e3-bracket-corner--br" aria-hidden="true" />
-
             <div className="e3-pill-eyebrow">
               <span className="e3-card__badge-dot" aria-hidden="true" />
               <E3ScrambleText

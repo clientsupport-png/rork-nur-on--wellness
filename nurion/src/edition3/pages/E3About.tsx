@@ -14,7 +14,6 @@ import { experience } from "@/state/experience";
 
 import { E2LocationMap } from "../components/E2LocationMap";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
-import { E3ScatterWords } from "../components/E3ScatterWords";
 import { E3AboutBelieveSection } from "../sections/E3AboutBelieveSection";
 import { SHOW_LOUNGE_PAGE } from "../featureFlags";
 import "../styles/e3-about.css";
@@ -433,9 +432,7 @@ function E3AboutContent() {
           </div>
         </section>
 
-        <E3ScatterWords style={chapter(9)} />
-
-        <div className="about-backdrop about-backdrop--close" style={chapter(10)}>
+        <div className="about-backdrop about-backdrop--close" style={chapter(9)}>
           <img
             src="/images/about-conversation-bg.jpg"
             alt="Three serene vignettes of hands touching still sunlit water and resting in calm meditation"
@@ -447,7 +444,7 @@ function E3AboutContent() {
         </div>
         <section
           className="about-layer about-photo about-photo--close"
-          style={chapter(10)}
+          style={chapter(9)}
           aria-labelledby="team-close-title"
         >
           <div className="about-photo__center about-heading">
@@ -468,7 +465,7 @@ function E3AboutContent() {
           </div>
         </section>
 
-        <div className="about-layer about-location" style={chapter(11)}>
+        <div className="about-layer about-location" style={chapter(10)}>
           <E2LocationMap />
         </div>
       </div>
