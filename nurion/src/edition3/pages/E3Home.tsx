@@ -7,8 +7,6 @@ import { page } from "@/scroll/page";
 import { goToHash } from "@/scroll/scroller";
 import { Finale } from "@/sections/Finale";
 import { Hour } from "@/sections/Hour";
-import { Philosophy } from "@/sections/Philosophy";
-import { ServiceIntro, ServiceMarquee } from "@/sections/ServiceMarquee";
 import { experience, useExperience } from "@/state/experience";
 
 import { useE3Booking } from "../components/E3BookingContext";
@@ -20,6 +18,7 @@ import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
 import { E3JournalSection } from "../sections/E3JournalSection";
 import { E3MenuSection } from "../sections/E3MenuSection";
 import { E3PopularServices } from "../sections/E3PopularServices";
+import { E3SaiseiSection } from "../sections/E3SaiseiSection";
 import { E3StoriesSection } from "../sections/E3StoriesSection";
 
 /**
@@ -65,9 +64,7 @@ export function E3Home() {
       <WaterScroll variant="home" inert={phase !== "ready"}>
         <main id="main" className="home-main">
           <E3Hero onOpenBooking={() => openBooking()} />
-          <Philosophy />
-          <ServiceIntro />
-          <ServiceMarquee />
+          <E3SaiseiSection onOpenBooking={() => openBooking()} />
           <E3PopularServices />
           <E3MenuSection />
           <Hour />
