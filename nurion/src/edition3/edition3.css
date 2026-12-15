@@ -8769,3 +8769,11 @@ html .e3-about-story .about-hero-card {
 .e3-hero__slide picture {
   display: contents;
 }
+
+/* ============================================================================
+   Wider contact areas: the home page's membership, journal and Contact us
+   block uses more of the screen, in line with the Nurion menu above it.
+   ============================================================================ */
+.e3-bcontact__wrap {
+  max-width: 1600px;
+}

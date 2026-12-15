@@ -37,7 +37,7 @@
 
 .ct-wrap {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1600px;
   margin-inline: auto;
   padding-inline: clamp(16px, 4vw, 48px);
 }
@@ -552,6 +552,67 @@ a.ct-fact__value:hover {
 .ct :is(button, a):focus-visible {
   outline: 2px solid var(--ct-clay);
   outline-offset: 3px;
+}
+
+/* Common questions sit on a brown panel, with tighter rows so the section stands shorter. */
+.ct-faqs {
+  margin-top: clamp(48px, 6vw, 84px);
+  padding: clamp(26px, 3.2vw, 48px) clamp(22px, 3.6vw, 56px);
+  border-radius: 30px;
+  background: var(--ct-brown);
+  color: #faf8f3;
+  --ct-line: rgba(250, 248, 243, 0.16);
+}
+
+.ct .ct-faqs :is(.ct-h2, .ct-faq__q, .ct-faqs__lead, .ct-faq__a) {
+  color: #faf8f3 !important;
+}
+
+.ct .ct-faqs :is(.ct-faqs__lead, .ct-faq__a) {
+  color: rgba(250, 248, 243, 0.82) !important;
+}
+
+.ct .ct-faqs .ct-h2 em {
+  color: var(--ct-yellow) !important;
+}
+
+.ct-faqs .ct-chip {
+  background: rgba(250, 248, 243, 0.12);
+  color: var(--ct-yellow);
+}
+
+.ct-faqs .ct-faq {
+  padding: 13px 0;
+}
+
+.ct-faqs .ct-faq__q {
+  align-items: center;
+}
+
+.ct-faqs .ct-faq__toggle {
+  width: 26px;
+  height: 26px;
+  background: rgba(250, 248, 243, 0.14);
+  color: var(--ct-yellow);
+}
+
+.ct-faqs .ct-faq__a {
+  margin-top: 6px;
+  max-width: 46rem;
+}
+
+.ct-faqs .ct-faq__a a {
+  color: var(--ct-yellow);
+}
+
+.ct-faqs :is(button, a):focus-visible {
+  outline-color: var(--ct-yellow);
+}
+
+@media (max-width: 640px) {
+  .ct-faqs {
+    border-radius: 22px;
+  }
 }
 
 @media (max-width: 960px) {
