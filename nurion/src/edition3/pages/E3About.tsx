@@ -16,6 +16,7 @@ import { E2LocationMap } from "../components/E2LocationMap";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3ScatterWords } from "../components/E3ScatterWords";
 import { E3AboutBelieveSection } from "../sections/E3AboutBelieveSection";
+import { SHOW_LOUNGE_PAGE } from "../featureFlags";
 import "../styles/e3-about.css";
 import { useAboutMotion } from "./useAboutMotion";
 
@@ -274,8 +275,8 @@ function E3AboutContent() {
                   </>
                 )}
               </div>
-              <Button tone="yellow" href="/lounge">
-                Explore The Lounge
+              <Button tone="yellow" href={SHOW_LOUNGE_PAGE ? "/lounge" : "/services"}>
+                {SHOW_LOUNGE_PAGE ? "Explore The Lounge" : "Explore Services"}
               </Button>
             </div>
           </section>

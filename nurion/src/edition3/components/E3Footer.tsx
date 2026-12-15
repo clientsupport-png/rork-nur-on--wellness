@@ -2,6 +2,7 @@ import { ArrowRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucid
 import { Link } from "react-router-dom";
 import { useContent } from "@/cms/public";
 import { brand, careNotice, imageryNotice, loungeDetails } from "@/content/brand";
+import { SHOW_JOURNAL_PAGE, SHOW_LOUNGE_PAGE } from "../featureFlags";
 import { E3BrandLogo } from "./E3BrandLogo";
 
 interface E3FooterProps {
@@ -9,12 +10,13 @@ interface E3FooterProps {
 }
 
 const QUICK_LINKS: readonly ({ label: string; to: string } | { label: string; action: "booking" })[] = [
+  { label: "Home", to: "/" },
   { label: "Our Philosophy", to: "/about#philosophy" },
   { label: "Our Founders", to: "/about#founders" },
   { label: "All Services", to: "/services" },
-  { label: "The Lounge", to: "/lounge" },
-  { label: "The NURÍON Journal", to: "/blogs" },
-  { label: "Book a Consultation", action: "booking" },
+  ...(SHOW_LOUNGE_PAGE ? [{ label: "The Lounge", to: "/lounge" }] : []),
+  ...(SHOW_JOURNAL_PAGE ? [{ label: "The NURÍON Journal", to: "/blogs" }] : []),
+  { label: "Book a Consultation", action: "booking" as const },
   { label: "Ask a Question", to: "/contact#question" },
 ];
 
@@ -224,9 +226,11 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
               © {new Date().getFullYear()} {brand.name} · {brand.descriptor} · {footer.location || brand.location}
             </span>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
+              <Link to="/">Home</Link>
+              <Link to="/about">About Us</Link>
               <Link to="/services">Services</Link>
-              <Link to="/lounge">The Lounge</Link>
-              <Link to="/blogs">The NURÍON Journal</Link>
+              {SHOW_LOUNGE_PAGE ? <Link to="/lounge">The Lounge</Link> : null}
+              {SHOW_JOURNAL_PAGE ? <Link to="/blogs">The NURÍON Journal</Link> : null}
               <Link to="/contact">Contact &amp; Directions</Link>
               <button
                 type="button"

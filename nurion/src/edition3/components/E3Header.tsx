@@ -5,6 +5,7 @@ import { useContent } from "@/cms/public";
 import { categoryHref, type CategoryId } from "@/content/catalogue";
 import { useExperience } from "@/state/experience";
 import { e3Catalogue, e3ServiceHref } from "../data";
+import { SHOW_JOURNAL_PAGE, SHOW_LOUNGE_PAGE } from "../featureFlags";
 import { useE3Booking } from "./E3BookingContext";
 import { E3BrandLogo } from "./E3BrandLogo";
 
@@ -89,6 +90,13 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
           <E3BrandLogo />
 
           <nav className="e3-nav" aria-label="Primary navigation">
+            <Link
+              to="/"
+              className={`e3-nav__link${pathname === "/" ? " is-active" : ""}`}
+            >
+              Home
+            </Link>
+
             {/* About Us Dropdown */}
             <div
               className={`e3-nav__item${openMenu === "about" ? " is-open" : ""}`}
@@ -216,19 +224,23 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
               ) : null}
             </div>
 
-            <Link
-              to="/lounge"
-              className={`e3-nav__link${pathname.startsWith("/lounge") ? " is-active" : ""}`}
-            >
-              {loungeLabel}
-            </Link>
+            {SHOW_LOUNGE_PAGE ? (
+              <Link
+                to="/lounge"
+                className={`e3-nav__link${pathname.startsWith("/lounge") ? " is-active" : ""}`}
+              >
+                {loungeLabel}
+              </Link>
+            ) : null}
 
-            <Link
-              to="/blogs"
-              className={`e3-nav__link${pathname.startsWith("/blogs") || pathname.startsWith("/journal") ? " is-active" : ""}`}
-            >
-              {journalLabel}
-            </Link>
+            {SHOW_JOURNAL_PAGE ? (
+              <Link
+                to="/blogs"
+                className={`e3-nav__link${pathname.startsWith("/blogs") || pathname.startsWith("/journal") ? " is-active" : ""}`}
+              >
+                {journalLabel}
+              </Link>
+            ) : null}
 
             {/* Contact Us Dropdown */}
             <div
@@ -271,7 +283,11 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                     <span className="e3-dropdown__title">Schedule a Consultation</span>
                     <span className="e3-dropdown__desc">Begin with an unhurried conversation</span>
                   </button>
-                  <Link to="/lounge#visit" className="e3-dropdown__link" role="menuitem">
+                  <Link
+                    to={SHOW_LOUNGE_PAGE ? "/lounge#visit" : "/contact#locations"}
+                    className="e3-dropdown__link"
+                    role="menuitem"
+                  >
                     <span className="e3-dropdown__title">Dwarka Sector 12-B Lounge</span>
                     <span className="e3-dropdown__desc">NO.58, Second Floor, New Delhi</span>
                   </Link>
@@ -325,6 +341,13 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
             </div>
 
             <div className="e3-drawer__body" data-lenis-prevent="">
+              <div className="e3-drawer__card">
+                <Link to="/" className="e3-drawer__trigger">
+                  <span>Home</span>
+                  <ArrowRight size={15} style={{ opacity: 0.5 }} />
+                </Link>
+              </div>
+
               <div className="e3-drawer__card">
                 <button
                   type="button"
@@ -387,19 +410,23 @@ export function E3Header({ onOpenBooking }: E3HeaderProps) {
                 ) : null}
               </div>
 
-              <div className="e3-drawer__card">
-                <Link to="/lounge" className="e3-drawer__trigger">
-                  <span>{loungeLabel}</span>
-                  <ArrowRight size={15} style={{ opacity: 0.5 }} />
-                </Link>
-              </div>
+              {SHOW_LOUNGE_PAGE ? (
+                <div className="e3-drawer__card">
+                  <Link to="/lounge" className="e3-drawer__trigger">
+                    <span>{loungeLabel}</span>
+                    <ArrowRight size={15} style={{ opacity: 0.5 }} />
+                  </Link>
+                </div>
+              ) : null}
 
-              <div className="e3-drawer__card">
-                <Link to="/blogs" className="e3-drawer__trigger">
-                  <span>{journalLabel}</span>
-                  <ArrowRight size={15} style={{ opacity: 0.5 }} />
-                </Link>
-              </div>
+              {SHOW_JOURNAL_PAGE ? (
+                <div className="e3-drawer__card">
+                  <Link to="/blogs" className="e3-drawer__trigger">
+                    <span>{journalLabel}</span>
+                    <ArrowRight size={15} style={{ opacity: 0.5 }} />
+                  </Link>
+                </div>
+              ) : null}
 
               <div className="e3-drawer__card">
                 <Link to="/contact" className="e3-drawer__trigger">
