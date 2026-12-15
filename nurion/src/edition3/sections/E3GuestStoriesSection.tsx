@@ -1,7 +1,13 @@
 import { Pause, Play, Star, Volume2, VolumeX } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+
+import { prefersReducedMotion } from "@/lib/env";
+import { gsap } from "@/lib/gsap";
 
 import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
+
+/** How far each card drifts on y while the section crosses the viewport, in px. */
+const PARALLAX_Y: readonly number[] = [-12, 10, -18, 14];
 
 interface GuestStoryItem {
   id: string;
@@ -82,6 +88,29 @@ export function E3GuestStoriesSection() {
   const [elapsedMap, setElapsedMap] = useState<Record<string, number>>({});
 
   useSectionScrollProgress(sectionRef, { enterOffset: 0.08, enterSpan: 0.86 });
+
+  // Gentle parallax: the four cards drift by slightly different amounts as the section scrolls
+  // through. Desktop with a mouse only; touch devices and reduced motion get none.
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!section || prefersReducedMotion()) return undefined;
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px) and (hover: hover) and (pointer: fine)", () => {
+      const cards = Array.from(section.querySelectorAll<HTMLElement>(".e3-gstories__card"));
+      cards.forEach((card, index) => {
+        gsap.fromTo(
+          card,
+          { y: 0 },
+          {
+            y: PARALLAX_Y[index] ?? 0,
+            ease: "none",
+            scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 0.6 },
+          },
+        );
+      });
+    });
+    return () => mm.revert();
+  }, []);
 
   useEffect(() => {
     if (!playingId) return;

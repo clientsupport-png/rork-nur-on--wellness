@@ -2479,7 +2479,6 @@ a.e3-chip:hover {
   color: #faf8f3;
   text-wrap: balance;
   text-shadow: 0 4px 26px rgba(16, 9, 4, 0.42), 0 1px 6px rgba(16, 9, 4, 0.26);
-  animation: e3-hero-headline-in 680ms var(--e3-ease) both;
 }
 
 .e3-hero__headline-lead {
@@ -3567,15 +3566,18 @@ a.e3-chip:hover {
 
 .e3-sticky-deck > .e3-saisei .e3-saisei__stage {
   flex: 1 0 auto;
-  transform: translate3d(0, calc(var(--e3-p1, 0) * -28px), 0)
-    scale(calc(1 - var(--e3-p1, 0) * 0.055));
-  opacity: calc(1 - var(--e3-p1, 0) * 0.44);
+  /* The band is shorter than the screen, so the menu is already rising while the statement is
+     still being read: hold the statement at full strength for the first third of that rise. */
+  --e3-p1-late: calc(max(0, var(--e3-p1, 0) - 0.34) / 0.66);
+  transform: translate3d(0, calc(var(--e3-p1-late) * -28px), 0)
+    scale(calc(1 - var(--e3-p1-late) * 0.055));
+  opacity: calc(1 - var(--e3-p1-late) * 0.44);
   transform-origin: center center;
   will-change: transform, opacity;
 }
 
 .e3-sticky-deck > .e3-saisei .e3-saisei__marquee {
-  opacity: calc(1 - var(--e3-p1, 0) * 0.55);
+  opacity: calc(1 - max(0, var(--e3-p1, 0) - 0.34) / 0.66 * 0.55);
   will-change: opacity;
 }
 
@@ -5176,12 +5178,6 @@ a.e3-chip:hover {
   will-change: transform, opacity;
 }
 
-.e3-sticky-deck > .e3-saisei .e3-saisei__headline {
-  transform: translate3d(0, calc((1 - var(--e3-p0-enter, 1)) * 30px), 0);
-  opacity: calc(0.15 + var(--e3-p0-enter, 1) * 0.85);
-  will-change: transform, opacity;
-}
-
 .e3-sticky-deck > .e3-saisei .e3-saisei__btn {
   transform: translate3d(0, calc((1 - var(--e3-p0-enter, 1)) * 42px), 0);
   opacity: calc(0.12 + var(--e3-p0-enter, 1) * 0.88);
@@ -5241,31 +5237,6 @@ a.e3-chip:hover {
   transform: translate3d(calc((1 - var(--e3-p2-enter, 1)) * 28px), 0, 0);
   opacity: calc(0.25 + var(--e3-p2-enter, 1) * 0.75);
   will-change: transform, opacity;
-}
-
-.e3-sticky-deck > .e3-areas .e3-areas__photo-card {
-  clip-path: inset(calc((1 - var(--e3-p2-enter, 1)) * 16%) 0% 0% 0% round 22px);
-  will-change: clip-path;
-}
-
-.e3-sticky-deck > .e3-areas .e3-areas__photo-card:not(:hover) .e3-areas__photo-img {
-  transform: scale(calc(1.13 - var(--e3-p2-enter, 1) * 0.13));
-}
-
-.e3-sticky-deck > .e3-areas .e3-areas__text-card:nth-child(1) {
-  transform: translate3d(0, calc((1 - var(--e3-p2-enter, 1)) * 26px), 0);
-  opacity: calc(0.35 + var(--e3-p2-enter, 1) * 0.65);
-}
-
-.e3-sticky-deck > .e3-areas .e3-areas__text-card:nth-child(2) {
-  transform: translate3d(0, calc((1 - var(--e3-p2-enter, 1)) * 44px), 0);
-  opacity: calc(0.28 + var(--e3-p2-enter, 1) * 0.72);
-}
-
-.e3-sticky-deck > .e3-areas .e3-areas__thumb-wrap {
-  transform: scale(calc(0.78 + var(--e3-p2-enter, 1) * 0.22))
-    rotate(calc((1 - var(--e3-p2-enter, 1)) * -10deg));
-  will-change: transform;
 }
 
 /* --- 4) Eight Areas -> Saisei Method: 3D Slab Settle + Live SVG Hairline Ink-Draw --- */
@@ -6004,26 +5975,6 @@ a.e3-chip:hover {
 
 /* Transition #7: Staggered Alternating Cinema Film-Strip Wave Cascade */
 @media (min-width: 1025px) {
-  .e3-gstories__card--0 {
-    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 68px), 0)
-      rotate(calc((1 - var(--e3-enter, 1)) * -3.2deg));
-  }
-
-  .e3-gstories__card--1 {
-    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * -34px), 0)
-      rotate(calc((1 - var(--e3-enter, 1)) * 2.2deg));
-  }
-
-  .e3-gstories__card--2 {
-    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 82px), 0)
-      rotate(calc((1 - var(--e3-enter, 1)) * -2deg));
-  }
-
-  .e3-gstories__card--3 {
-    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * -28px), 0)
-      rotate(calc((1 - var(--e3-enter, 1)) * 3.2deg));
-  }
-
   .e3-gstories__card.is-elevated {
     translate: 0 -22px;
     box-shadow: 0 28px 56px rgba(34, 18, 10, 0.24);
@@ -8683,4 +8634,110 @@ html .e3-about-story .about-hero-card {
 
 .e3-hero--showcase .e3-hero__dot-fill {
   background: #faf8f3;
+}
+
+/* ============================================================================
+   Home page motion (opacity, transform and blur only; nothing moves the layout)
+   ============================================================================ */
+
+/* A word that can move on its own. Inline-block keeps the line breaks where they were. */
+.e3-word {
+  display: inline-block;
+}
+
+/* Eight areas: while the tiles rise in, their hover transition stays out of the way. */
+.e3-areas__bento.is-entering :is(.e3-areas__photo-card, .e3-areas__text-card, .e3-areas__mini-card) {
+  transition: none;
+}
+
+/* Inside NURION: two rows drifting in opposite directions, one loop a minute. */
+.lounge-gallery__rows {
+  display: grid;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.lounge-gallery__row {
+  overflow: hidden;
+}
+
+.lounge-gallery__belt {
+  display: flex;
+  width: max-content;
+  animation: lounge-gallery-drift 60s linear infinite;
+  will-change: transform;
+}
+
+.lounge-gallery__row--bottom .lounge-gallery__belt {
+  animation-direction: reverse;
+}
+
+/* Same photo sizes as before: a share of the screen's width, per breakpoint. */
+.lounge-gallery__belt > .lounge-gallery__image {
+  flex: 0 0 20.4vw;
+}
+
+@media (max-width: 1049px) {
+  .lounge-gallery__belt > .lounge-gallery__image {
+    flex-basis: 31.5vw;
+  }
+}
+
+@media (max-width: 619px) {
+  .lounge-gallery__belt > .lounge-gallery__image {
+    flex-basis: 64vw;
+  }
+}
+
+.lounge-gallery__rows.is-paused .lounge-gallery__belt,
+.lounge-gallery__rows.is-offscreen .lounge-gallery__belt {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .lounge-gallery__rows:hover .lounge-gallery__belt {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes lounge-gallery-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lounge-gallery__belt {
+    animation: none;
+  }
+
+  /* No drift: the row can be scrolled by hand, and the second copy is not needed. */
+  .lounge-gallery__row {
+    overflow-x: auto;
+  }
+
+  .lounge-gallery__belt > .lounge-gallery__image[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   Saisei statement: a shorter band and a smaller statement.
+   ============================================================================ */
+.e3-sticky-deck > .e3-saisei {
+  min-height: 72svh;
+}
+
+.e3-saisei__stage {
+  min-height: clamp(19rem, 44vh, 28rem);
+  padding-block: clamp(3rem, 6.5vh, 4.75rem) clamp(2.5rem, 5.5vh, 4rem);
+}
+
+.e3-saisei__headline {
+  font-size: clamp(1.3rem, 2.25vw, 2rem);
+  line-height: 1.32;
+  max-width: 38ch;
 }

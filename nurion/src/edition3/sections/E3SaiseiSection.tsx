@@ -1,4 +1,13 @@
 import { ArrowRight } from "lucide-react";
+import { useLayoutEffect, useRef } from "react";
+
+import { prefersReducedMotion } from "@/lib/env";
+import { gsap } from "@/lib/gsap";
+
+import { Words } from "../motion/words";
+
+const STATEMENT =
+  "Saisei means regeneration. Not a new you, but the same you, restored. Skin, hair, body and rest, cared for in one calm place.";
 
 interface E3SaiseiSectionProps {
   onOpenBooking: () => void;
@@ -24,8 +33,40 @@ const MARQUEE_ITEMS: readonly string[] = [
  * watermark, frosted label pill, editorial headline, outlined consult CTA, and marquee.
  */
 export function E3SaiseiSection({ onOpenBooking }: E3SaiseiSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+
+  // Scroll fill: the words start faint and come to full ink in reading order as the section rises
+  // from 80% to 35% of the viewport. Inside the sticky deck the section itself stops moving once it
+  // pins, so progress is read from the deck's in-flow anchor just before it.
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const headline = headlineRef.current;
+    if (!section || !headline || prefersReducedMotion()) return undefined;
+    const words = Array.from(headline.querySelectorAll("[data-word]"));
+    if (words.length === 0) return undefined;
+    const before = section.previousElementSibling;
+    const trigger = before?.classList.contains("e3-sticky-anchor") ? before : section;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        words,
+        { opacity: 0.22 },
+        {
+          opacity: 1,
+          duration: 0.5,
+          stagger: 0.12,
+          ease: "none",
+          scrollTrigger: { trigger, start: "top 80%", end: "top 35%", scrub: 0.6 },
+        },
+      );
+    }, section);
+    return () => ctx.revert();
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       className="e3-saisei"
       data-scene="daylight"
       aria-labelledby="saisei-statement-heading"
@@ -36,9 +77,15 @@ export function E3SaiseiSection({ onOpenBooking }: E3SaiseiSectionProps) {
         <div className="e3-saisei__content">
           <span className="e3-saisei__pill">Saisei · 再生</span>
 
-          <h2 id="saisei-statement-heading" className="e3-saisei__headline">
-            Saisei means regeneration. Not a new you, but the same you, restored. Skin, hair, body
-            and rest, cared for in one calm place.
+          <h2
+            ref={headlineRef}
+            id="saisei-statement-heading"
+            className="e3-saisei__headline"
+            aria-label={STATEMENT}
+          >
+            <span aria-hidden="true">
+              <Words text={STATEMENT} />
+            </span>
           </h2>
 
           <button

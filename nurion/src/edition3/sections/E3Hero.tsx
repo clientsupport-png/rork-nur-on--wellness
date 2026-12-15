@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type KeyboardEvent,
@@ -9,8 +10,10 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 
+import { gsap } from "@/lib/gsap";
 import { useExperience } from "@/state/experience";
 import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
+import { buildWords, Words } from "../motion/words";
 
 interface E3HeroProps {
   onOpenBooking: () => void;
@@ -222,6 +225,23 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
 
   const isAutoRunning = ready && !paused && !dragging && !reducedMotion;
 
+  // Headline: word-by-word build, 0.2s after the page is ready and again on every new slide.
+  // The sans lead comes first and the serif accent phrase last (document order).
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const slideId = slide.id;
+  useLayoutEffect(() => {
+    const el = headlineRef.current;
+    if (!el || reducedMotion) return undefined;
+    const words = Array.from(el.querySelectorAll("[data-word]"));
+    if (words.length === 0) return undefined;
+    gsap.set(words, { opacity: 0, y: 14, filter: "blur(8px)" });
+    if (!ready) return undefined;
+    const tween = buildWords(words, 0.2);
+    return () => {
+      tween.kill();
+    };
+  }, [slideId, ready, reducedMotion]);
+
   return (
     <section
       ref={heroRef}
@@ -264,9 +284,20 @@ export function E3Hero({ onOpenBooking }: E3HeroProps) {
       <div className="e3-hero__stage">
         {/* Top-Center Split Headline */}
         <div className="e3-hero__headline-wrap">
-          <h1 key={slide.id} className="e3-hero__headline">
-            <span className="e3-hero__headline-lead">{slide.headlineLead}</span>{" "}
-            <em className="e3-hero__headline-accent">{slide.headlineAccent}</em>
+          <h1
+            key={slide.id}
+            ref={headlineRef}
+            className="e3-hero__headline"
+            aria-label={`${slide.headlineLead} ${slide.headlineAccent}`}
+          >
+            <span aria-hidden="true">
+              <span className="e3-hero__headline-lead">
+                <Words text={slide.headlineLead} />
+              </span>{" "}
+              <em className="e3-hero__headline-accent">
+                <Words text={slide.headlineAccent} />
+              </em>
+            </span>
           </h1>
         </div>
 

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Link } from "react-router-dom";
 
 import { prefersReducedMotion } from "@/lib/env";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
 interface AreaCardItem {
   num: string;
@@ -104,6 +105,9 @@ export function E3EightAreasSection() {
   const [areas, setAreas] = useState<AreaCardItem[]>(() => [...INITIAL_AREAS]);
   const [paused, setPaused] = useState(false);
   const [inView, setInView] = useState(false);
+  // The slot rotation waits for the entrance, so the two never move a tile at once.
+  const [entered, setEntered] = useState(prefersReducedMotion);
+  const bentoRef = useRef<HTMLDivElement>(null);
 
   const sectionRef = useRef<HTMLElement>(null);
   const cardNodesRef = useRef<Map<string, HTMLElement>>(new Map());
@@ -131,9 +135,53 @@ export function E3EightAreasSection() {
     return () => io.disconnect();
   }, []);
 
+  // Entrance: once a fifth of the grid is in view, the tiles rise 36px into place one after
+  // another, left to right and top to bottom. Plays once.
+  useLayoutEffect(() => {
+    const bento = bentoRef.current;
+    if (!bento || prefersReducedMotion()) return undefined;
+    const tiles = Array.from(cardNodesRef.current.values())
+      .map((node) => ({ node, rect: node.getBoundingClientRect() }))
+      .sort((a, b) => (Math.abs(a.rect.top - b.rect.top) > 8 ? a.rect.top - b.rect.top : a.rect.left - b.rect.left))
+      .map((item) => item.node);
+    if (tiles.length === 0) return undefined;
+
+    // The tiles' own hover transition would fight the tween frame by frame.
+    bento.classList.add("is-entering");
+    gsap.set(tiles, { opacity: 0, y: 36 });
+    let tween: gsap.core.Tween | null = null;
+    const settle = () => {
+      gsap.set(tiles, { clearProps: "opacity,transform" });
+      bento.classList.remove("is-entering");
+    };
+    const trigger = ScrollTrigger.create({
+      trigger: bento,
+      start: () => `top+=${Math.round(bento.offsetHeight * 0.2)} bottom`,
+      once: true,
+      onEnter: () => {
+        tween = gsap.to(tiles, {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.08,
+          ease: "power3.out",
+          onComplete: () => {
+            settle();
+            setEntered(true);
+          },
+        });
+      },
+    });
+    return () => {
+      trigger.kill();
+      tween?.kill();
+      settle();
+    };
+  }, []);
+
   // Rotate card slots every 5 seconds so every area gets a turn in the big left & right boxes
   useEffect(() => {
-    if (paused || !inView || prefersReducedMotion()) return;
+    if (paused || !inView || !entered || prefersReducedMotion()) return;
 
     const timer = window.setInterval(() => {
       if (document.hidden) return;
@@ -151,7 +199,7 @@ export function E3EightAreasSection() {
     }, ROTATE_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [paused, inView]);
+  }, [paused, inView, entered]);
 
   // FLIP: Last -> Invert -> Play smooth physical glide between bento positions
   useLayoutEffect(() => {
@@ -219,6 +267,7 @@ export function E3EightAreasSection() {
         </header>
 
         <div
+          ref={bentoRef}
           className="e3-areas__bento"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}

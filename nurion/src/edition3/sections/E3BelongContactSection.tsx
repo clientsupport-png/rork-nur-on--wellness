@@ -11,6 +11,7 @@ import { CONTACT_FORM_ID, contactInterest } from "@/lib/contactLink";
 import { E3MembershipModal } from "../components/E3MembershipModal";
 import { e3Catalogue } from "../data";
 import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
+import { useWordBuildInView, Words } from "../motion/words";
 
 interface E3BelongContactSectionProps {
   onOpenBooking?: () => void;
@@ -30,6 +31,9 @@ export function E3BelongContactSection(_props: E3BelongContactSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [membershipOpen, setMembershipOpen] = useState(false);
   useSectionScrollProgress(sectionRef, { enterOffset: 0.08, enterSpan: 0.84 });
+  // Heading: the same word-by-word build as the hero, once a quarter of it is in view.
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useWordBuildInView(titleRef, 0.25);
 
   const footer = useContent("footer");
   const servicesDoc = useContent("services-page");
@@ -140,8 +144,13 @@ export function E3BelongContactSection(_props: E3BelongContactSectionProps) {
           <header className="e3-bcontact__head">
             <div className="e3-bcontact__head-left">
               <span className="e3-bcontact__eyebrow-pill">Begin with a conversation</span>
-              <h2 id="bcontact-title" className="e3-bcontact__title">
-                Contact <em className="e3-bcontact__title-accent">us.</em>
+              <h2 ref={titleRef} id="bcontact-title" className="e3-bcontact__title" aria-label="Contact us.">
+                <span aria-hidden="true">
+                  <Words text="Contact" />{" "}
+                  <em className="e3-bcontact__title-accent">
+                    <Words text="us." />
+                  </em>
+                </span>
               </h2>
             </div>
 
