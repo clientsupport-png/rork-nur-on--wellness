@@ -1,4 +1,4 @@
-import { RotateCw } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { Fragment, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { SiteImage, useContent } from "@/cms/public";
 import type { MediaSlot } from "@/cms/registry";
@@ -43,6 +43,14 @@ const ABOUT_DOOR_MEDIA: Record<string, { src: string; alt: string; focus: string
     focus: "50% 45%",
   },
 };
+
+const FOUNDER_PILLARS = ["Clinical", "Hospitality", "Recovery"] as const;
+
+const FOUNDER_SUMMARIES = [
+  "A dental surgeon (BDS) with a Diploma in Facial Aesthetics. She was Clinic Head at Rejové Clinique, Delhi, and worked with VLCC before starting Nurion.",
+  "An engineer and law graduate who built and runs his own café brand. At Nurion he brings design, legal structure and hospitality together.",
+  "He represented Patna in age-group cricket and Bihar at under-19 level. That shapes his belief that recovery belongs in everyday life.",
+] as const;
 
 const chapter = (row: number) => ({ "--about-row": row }) as CSSProperties;
 
@@ -101,17 +109,18 @@ function E3AboutContent() {
   const aboutPage = useContent("about-page");
   const doorsDoc = useContent("doors");
   const footer = useContent("footer");
-  const { heading: foundersHeading, profiles } = useContent("founder");
+  const { profiles } = useContent("founder");
   const { imageryNotice } = useContent("notices");
   const story = useAboutMotion();
-  const [flippedFounders, setFlippedFounders] = useState<Record<string, boolean>>({});
+  const [activeFounder, setActiveFounder] = useState(0);
+  const [expandedFounders, setExpandedFounders] = useState<Record<string, boolean>>({});
   const symbolParagraphs = (aboutPage.symbolCopy || "")
     .split(/\n\n+/)
     .map((p) => p.trim())
     .filter(Boolean);
 
   const toggleFounder = (name: string) => {
-    setFlippedFounders((prev) => ({ ...prev, [name]: !prev[name] }));
+    setExpandedFounders((prev) => ({ ...prev, [name]: !prev[name] }));
   };
 
   useLayoutEffect(() => {
@@ -369,89 +378,116 @@ function E3AboutContent() {
           id="founders"
           aria-labelledby="founders-title"
         >
-          <header className="about-founders__heading about-heading" data-about-motion="founder-title">
-            <p className="t-label">{aboutPage.foundersEyebrow || team.foundersLabel}</p>
-            <h2 id="founders-title" className="about-title">
-              {foundersHeading || team.foundersLabel}
-            </h2>
-            <p className="about-copy">{aboutPage.foundersLead || team.foundersLead}</p>
-          </header>
-          <ul className="about-founders__grid about-inset" role="list">
-            {team.founders.map((person, index) => {
-              const image = founderImages[index] ?? founderImages[0];
-              const cmsProfile = profiles[index];
-              const displayName = cmsProfile?.name || person.name;
-              const displayRole = cmsProfile?.role || person.role;
-              const displayFocus = cmsProfile?.focus || person.focus;
-              const paragraphs = cmsProfile?.copy
-                ? cmsProfile.copy.split(/\n\n+/).filter(Boolean)
-                : person.copy;
-              const isFlipped = Boolean(flippedFounders[person.name]);
+          <div className="about-founders__wrap">
+            <header className="about-founders__bar">
+              <h2 id="founders-title" className="about-founders__title">
+                Founders
+              </h2>
 
-              return (
-                <li className="about-founder" key={person.name}>
-                  <div
-                    className="about-founder__reveal"
-                    data-about-motion="portrait"
-                    data-about-index={index}
-                  >
+              <nav className="about-founders__pillars" aria-label="Founder disciplines">
+                {FOUNDER_PILLARS.map((pillar, idx) => (
+                  <Fragment key={pillar}>
+                    {idx > 0 ? <span className="about-founders__pillar-rule" aria-hidden="true" /> : null}
                     <button
                       type="button"
-                      className={`about-founder__card${isFlipped ? " is-flipped" : ""}`}
-                      aria-pressed={isFlipped}
-                      aria-label={
-                        isFlipped
-                          ? `Show portrait of ${displayName}`
-                          : `Read biography for ${displayName}`
-                      }
-                      onClick={() => toggleFounder(person.name)}
+                      className={`about-founders__pillar${activeFounder === idx ? " is-active" : ""}`}
+                      aria-pressed={activeFounder === idx}
+                      onMouseEnter={() => setActiveFounder(idx)}
+                      onClick={() => setActiveFounder(idx)}
                     >
-                      <span className="about-founder__card-inner">
-                        <span className="about-founder__face about-founder__face--front">
-                          <SiteImage
-                            image={image}
-                            slot={cmsProfile?.image ?? { ...localSlot(image), concept: false }}
-                            sizes="(min-width: 1440px) 440px, (min-width: 760px) 30vw, (min-width: 540px) 72vw, 92vw"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <span className="about-founder__flip-cue" aria-hidden="true">
-                            <RotateCw size={13} />
-                            <span>Biography</span>
-                          </span>
-                          <span className="about-founder__caption">
-                            <span className="about-founder__name">{displayName}</span>
-                            <span className="about-founder__meta">
-                              {displayRole} <span aria-hidden="true">·</span> {displayFocus}
-                            </span>
-                          </span>
-                        </span>
-
-                        <span className="about-founder__face about-founder__face--back">
-                          <span className="about-founder__back-head">
-                            <span className="about-founder__back-eyebrow">{displayFocus}</span>
-                            <span className="about-founder__back-name">{displayName}</span>
-                            <span className="about-founder__back-role">{displayRole}</span>
-                          </span>
-                          <span className="about-founder__back-bio">
-                            {paragraphs.map((paragraph, pIdx) => (
-                              <span key={pIdx} className="about-founder__back-para">
-                                {paragraph}
-                              </span>
-                            ))}
-                          </span>
-                          <span className="about-founder__back-foot" aria-hidden="true">
-                            <RotateCw size={13} />
-                            <span>Back to portrait</span>
-                          </span>
-                        </span>
-                      </span>
+                      {pillar}
                     </button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
+                  </Fragment>
+                ))}
+              </nav>
+            </header>
+
+            <ul className="about-founders__grid" role="list">
+              {team.founders.map((person, index) => {
+                const image = founderImages[index] ?? founderImages[0];
+                const cmsProfile = profiles[index];
+                const displayName = cmsProfile?.name || person.name;
+                const displayRole = cmsProfile?.role || person.role;
+                const displayFocus = cmsProfile?.focus || person.focus;
+                const summary = FOUNDER_SUMMARIES[index] ?? person.copy[0];
+                const paragraphs = cmsProfile?.copy
+                  ? cmsProfile.copy.split(/\n\n+/).filter(Boolean)
+                  : person.copy;
+                const isExpanded = Boolean(expandedFounders[person.name]);
+                const isActive = activeFounder === index;
+                const num = String(index + 1).padStart(2, "0");
+                const total = String(team.founders.length).padStart(2, "0");
+
+                return (
+                  <li
+                    className={`about-founder${index === 1 ? " about-founder--tall" : ""}${isActive ? " is-active" : ""}`}
+                    key={person.name}
+                    onMouseEnter={() => setActiveFounder(index)}
+                  >
+                    <div
+                      className="about-founder__reveal"
+                      data-about-motion="portrait"
+                      data-about-index={index}
+                    >
+                      <div className={`about-founder__media${isExpanded ? " is-expanded" : ""}`}>
+                        <SiteImage
+                          image={image}
+                          slot={cmsProfile?.image ?? { ...localSlot(image), concept: false }}
+                          sizes="(min-width: 1440px) 440px, (min-width: 760px) 30vw, 92vw"
+                          loading="lazy"
+                          decoding="async"
+                        />
+
+                        <button
+                          type="button"
+                          className="about-founder__expand-btn"
+                          aria-expanded={isExpanded}
+                          aria-label={
+                            isExpanded
+                              ? `Close full biography for ${displayName}`
+                              : `Read full biography for ${displayName}`
+                          }
+                          onClick={() => toggleFounder(person.name)}
+                        >
+                          {isExpanded ? <X size={15} strokeWidth={2} /> : <ArrowUpRight size={15} strokeWidth={1.9} />}
+                        </button>
+
+                        {isExpanded ? (
+                          <div className="about-founder__bio-sheet" role="region" aria-label={`${displayName} biography`}>
+                            <span className="about-founder__bio-eyebrow">{FOUNDER_PILLARS[index]}</span>
+                            <div className="about-founder__bio-scroll">
+                              {paragraphs.map((paragraph, pIdx) => (
+                                <p key={pIdx} className="about-founder__bio-para">
+                                  {paragraph}
+                                </p>
+                              ))}
+                            </div>
+                          </div>
+                        ) : null}
+                      </div>
+
+                      <div className="about-founder__details">
+                        <h3 className="about-founder__name">{displayName}</h3>
+
+                        <div className="about-founder__role-row">
+                          <span className="about-founder__role">{displayRole}</span>
+                          <span className="about-founder__role-rule" aria-hidden="true" />
+                          <span className="about-founder__focus">{displayFocus}</span>
+                        </div>
+
+                        <p className="about-founder__index" aria-hidden="true">
+                          <span className="about-founder__index-num">{num}</span>
+                          <span className="about-founder__index-total">/ {total}</span>
+                        </p>
+
+                        <p className="about-founder__summary">{summary}</p>
+                      </div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </section>
 
         <E3ScatterWords style={chapter(9)} />
