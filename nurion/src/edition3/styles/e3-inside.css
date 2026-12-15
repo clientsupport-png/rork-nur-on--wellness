@@ -3,8 +3,12 @@
 .e3-inside {
   --inside-deep: #3b2414;
   --inside-clay: #8b573a;
-  --inside-small: clamp(84px, 8vw, 132px);
-  --inside-open: clamp(200px, 19vw, 300px);
+  /* Every photograph is 4 wide by 5 high, the Instagram portrait size. */
+  --inside-unit: min(1vw, 19.2px);
+  --inside-small-w: calc(var(--inside-unit) * 9.8);
+  --inside-open-w: calc(var(--inside-unit) * 17);
+  --inside-small: calc(var(--inside-small-w) * 1.25);
+  --inside-open: calc(var(--inside-open-w) * 1.25);
   --inside-gap: clamp(6px, 0.6vw, 10px);
   color: var(--inside-deep);
   font-family: var(--font-sans);
@@ -60,6 +64,7 @@
 .e3-inside__row {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: var(--inside-gap);
   height: calc(var(--inside-open) + 50px);
   margin-top: clamp(10px, 1.4vw, 22px);
@@ -71,8 +76,8 @@
 
 .e3-inside__tile {
   position: relative;
-  flex: 1 1 0;
-  min-width: 0;
+  flex: none;
+  width: var(--inside-small-w);
   height: var(--inside-small);
   padding: 0;
   border: 0;
@@ -81,12 +86,12 @@
   font: inherit;
   cursor: pointer;
   transition:
-    flex-grow 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 700ms cubic-bezier(0.22, 1, 0.36, 1),
     height 700ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .e3-inside__tile.is-active {
-  flex-grow: 2.2;
+  width: var(--inside-open-w);
   height: var(--inside-open);
 }
 
@@ -198,22 +203,20 @@
 /* Phones: five photographs at a time; the strip follows the open one. */
 @media (max-width: 767px) {
   .e3-inside {
-    --inside-small: 88px;
-    --inside-open: 220px;
+    --inside-unit: 1vw;
+    --inside-small-w: 13vw;
+    --inside-open-w: 40vw;
+    --inside-gap: 1.6vw;
   }
 
   .e3-inside__row {
-    padding-inline: 10px;
+    padding-inline: 0;
     -webkit-mask-image: none;
     mask-image: none;
   }
 
   .e3-inside__tile.is-outside {
     display: none;
-  }
-
-  .e3-inside__tile.is-active {
-    flex-grow: 3;
   }
 }
 
