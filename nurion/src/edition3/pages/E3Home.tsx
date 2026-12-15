@@ -15,6 +15,7 @@ import { E3Header } from "../components/E3Header";
 import { E3StickyOverlapDeck } from "../components/E3StickyOverlapDeck";
 import { E3ContactSection } from "../sections/E3ContactSection";
 import { E3EightAreasSection } from "../sections/E3EightAreasSection";
+import { E3FavouritePairingsSection } from "../sections/E3FavouritePairingsSection";
 import { E3Hero } from "../sections/E3Hero";
 import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
 import { E3JournalSection } from "../sections/E3JournalSection";
@@ -73,6 +74,7 @@ export function E3Home() {
             next={<E3EightAreasSection />}
           />
           <E3SaiseiMethodSection onOpenBooking={() => openBooking()} />
+          <E3FavouritePairingsSection />
           <E3PopularServices />
           <Hour />
           <E3EnvironmentSection />

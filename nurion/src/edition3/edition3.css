@@ -4423,6 +4423,225 @@ a.e3-chip:hover {
   }
 }
 
+/* ============================================================================
+   Edition 3 "OUR FAVOURITE PAIRINGS" 3-Card Editorial Showcase
+   Clean white canvas, warm stone pill + mixed sans/italic clay serif H2,
+   pill CTA with dark espresso arrow circle, and 3 tall frosted-glass cards.
+   ============================================================================ */
+
+.e3-pairings,
+.water-scroll .home-main > section.e3-pairings[data-scene="daylight"] {
+  position: relative;
+  background: #ffffff;
+  color: #341f12;
+  padding-block: clamp(3rem, 6vw, 5.25rem);
+}
+
+.e3-pairings__wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: max(clamp(1.25rem, 3.8vw, 3rem), env(safe-area-inset-left));
+}
+
+.e3-pairings__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.e3-pairings__head-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.e3-pairings__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #f3efe9;
+  font-family: var(--e3-font-sans);
+  font-size: 0.69rem;
+  font-weight: 500;
+  letter-spacing: 0.145em;
+  text-transform: uppercase;
+  color: #3b2414;
+}
+
+.e3-pairings__title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.85rem, 3.3vw, 2.85rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: #341f12;
+}
+
+.e3-pairings__title-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #8b5639;
+  letter-spacing: -0.01em;
+}
+
+.e3-pairings__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  background: #f3efe9;
+  color: #341f12;
+  text-decoration: none;
+  font-family: var(--e3-font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    transform 180ms var(--e3-ease);
+}
+
+.e3-pairings__cta:hover {
+  background: #eae3d9;
+  transform: translateY(-1px);
+}
+
+.e3-pairings__cta-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #472518;
+  color: #faf6f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    background-color 200ms ease,
+    transform 200ms var(--e3-ease);
+}
+
+.e3-pairings__cta:hover .e3-pairings__cta-circle {
+  background: #2f170d;
+  transform: translateX(2px);
+}
+
+.e3-pairings__grid {
+  margin-top: clamp(2rem, 3.5vw, 2.75rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 20px);
+}
+
+.e3-pairings__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(410px, 36vw, 495px);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #2b1d14;
+  text-decoration: none;
+  color: #2f1b10;
+  box-shadow: 0 18px 44px rgba(59, 36, 20, 0.09);
+  transition:
+    transform 300ms var(--e3-ease),
+    box-shadow 300ms var(--e3-ease);
+}
+
+.e3-pairings__card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 54px rgba(59, 36, 20, 0.14);
+}
+
+.e3-pairings__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 640ms var(--e3-ease);
+}
+
+.e3-pairings__card:hover .e3-pairings__img {
+  transform: scale(1.035);
+}
+
+.e3-pairings__glass {
+  position: relative;
+  z-index: 2;
+  margin: 14px;
+  padding: 20px 22px 22px;
+  border-radius: 20px;
+  background: rgba(246, 239, 233, 0.72);
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow: 0 10px 28px rgba(34, 20, 11, 0.12);
+}
+
+.e3-pairings__card-title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.14rem, 1.45vw, 1.32rem);
+  font-weight: 400;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: #341f12;
+}
+
+.e3-pairings__card-line {
+  margin: 6px 0 0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.87rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #462d1e;
+}
+
+@media (max-width: 1024px) {
+  .e3-pairings__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .e3-pairings__card:last-child {
+    grid-column: 1 / -1;
+    min-height: 390px;
+  }
+}
+
+@media (max-width: 720px) {
+  .e3-pairings__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .e3-pairings__card,
+  .e3-pairings__card:last-child {
+    grid-column: auto;
+    min-height: 390px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-pairings__card,
+  .e3-pairings__img,
+  .e3-pairings__cta,
+  .e3-pairings__cta-circle {
+    transition: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .e3-sticky-deck > .e3-saisei .e3-saisei__stage,
   .e3-sticky-deck > .e3-saisei .e3-saisei__marquee,
