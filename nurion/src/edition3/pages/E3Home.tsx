@@ -16,6 +16,7 @@ import { E3StickyOverlapDeck } from "../components/E3StickyOverlapDeck";
 import { E3ContactSection } from "../sections/E3ContactSection";
 import { E3EightAreasSection } from "../sections/E3EightAreasSection";
 import { E3FavouritePairingsSection } from "../sections/E3FavouritePairingsSection";
+import { E3GuestStoriesSection } from "../sections/E3GuestStoriesSection";
 import { E3Hero } from "../sections/E3Hero";
 import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
 import { E3JournalSection } from "../sections/E3JournalSection";
@@ -77,6 +78,7 @@ export function E3Home() {
           <E3FavouritePairingsSection />
           <E3TechnologySection />
           <Hour />
+          <E3GuestStoriesSection />
           <E3EnvironmentSection />
           <E3StoriesSection />
           <E3JournalSection />

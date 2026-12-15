@@ -5866,6 +5866,373 @@ a.e3-chip:hover {
   }
 }
 
+/* ============================================================================
+   Edition 3 "GUEST STORIES" 4-Card Vertical Film Testimonial Section
+   Placed between The NURION Hour and Inside NURION with Transition #7
+   (Staggered Alternating Cinema Film-Strip Wave Cascade).
+   ============================================================================ */
+
+.e3-gstories,
+.water-scroll .home-main > section.e3-gstories[data-scene="daylight"] {
+  --e3-enter: 1;
+  position: relative;
+  background: #ffffff;
+  color: #341f12;
+  padding-block: clamp(3.75rem, 7vw, 6rem);
+}
+
+.e3-gstories__wrap {
+  width: 100%;
+  max-width: 1260px;
+  margin-inline: auto;
+  padding-inline: max(clamp(1.25rem, 3.8vw, 3rem), env(safe-area-inset-left));
+}
+
+.e3-gstories__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+  transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 22px), 0);
+  opacity: calc(0.25 + var(--e3-enter, 1) * 0.75);
+  will-change: transform, opacity;
+}
+
+.e3-gstories__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #f3efe9;
+  font-family: var(--e3-font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3b2414;
+}
+
+.e3-gstories__title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.9rem, 3.4vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: #341f12;
+}
+
+.e3-gstories__title-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #8b5639;
+  letter-spacing: -0.01em;
+}
+
+.e3-gstories__sub {
+  margin: 0;
+  max-width: 48ch;
+  font-family: var(--e3-font-sans);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.56;
+  color: #563c2b;
+}
+
+.e3-gstories__grid {
+  margin-top: clamp(2.5rem, 4.5vw, 3.5rem);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 20px);
+  align-items: end;
+}
+
+.e3-gstories__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(415px, 37vw, 495px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #24160e;
+  color: #ffffff;
+  box-shadow: 0 18px 42px rgba(42, 23, 12, 0.14);
+  transition:
+    translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms var(--e3-ease);
+}
+
+/* Transition #7: Staggered Alternating Cinema Film-Strip Wave Cascade */
+@media (min-width: 1025px) {
+  .e3-gstories__card--0 {
+    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 68px), 0)
+      rotate(calc((1 - var(--e3-enter, 1)) * -3.2deg));
+  }
+
+  .e3-gstories__card--1 {
+    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * -34px), 0)
+      rotate(calc((1 - var(--e3-enter, 1)) * 2.2deg));
+  }
+
+  .e3-gstories__card--2 {
+    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 82px), 0)
+      rotate(calc((1 - var(--e3-enter, 1)) * -2deg));
+  }
+
+  .e3-gstories__card--3 {
+    transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * -28px), 0)
+      rotate(calc((1 - var(--e3-enter, 1)) * 3.2deg));
+  }
+
+  .e3-gstories__card.is-elevated {
+    translate: 0 -22px;
+    box-shadow: 0 28px 56px rgba(34, 18, 10, 0.24);
+  }
+}
+
+.e3-gstories__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 680ms var(--e3-ease);
+}
+
+.e3-gstories__card:hover .e3-gstories__media {
+  transform: scale(1.04);
+}
+
+.e3-gstories__card.is-playing .e3-gstories__media {
+  animation: e3-gstories-kenburns 14s ease-in-out infinite alternate;
+}
+
+@keyframes e3-gstories-kenburns {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.11) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+.e3-gstories__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 12, 7, 0.32) 0%,
+    rgba(22, 12, 7, 0.08) 38%,
+    rgba(26, 15, 9, 0.62) 70%,
+    rgba(28, 16, 9, 0.92) 100%
+  );
+}
+
+.e3-gstories__top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 0;
+}
+
+.e3-gstories__time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(24, 14, 9, 0.48);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--e3-font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.e3-gstories__mute {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(24, 14, 9, 0.46);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms var(--e3-ease);
+}
+
+.e3-gstories__mute:hover {
+  background: rgba(24, 14, 9, 0.72);
+  transform: scale(1.06);
+}
+
+.e3-gstories__play {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  border: 0;
+  background: #ffffff;
+  color: #2b1a10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(16, 8, 4, 0.34);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    opacity 240ms ease;
+}
+
+.e3-gstories__play-icon {
+  margin-left: 2px;
+}
+
+.e3-gstories__play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #faf4ea;
+}
+
+.e3-gstories__card.is-playing .e3-gstories__play {
+  background: rgba(255, 255, 255, 0.82);
+  opacity: 0.72;
+}
+
+.e3-gstories__card.is-playing:hover .e3-gstories__play {
+  opacity: 1;
+}
+
+.e3-gstories__bottom {
+  position: relative;
+  z-index: 3;
+  padding: 0 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.e3-gstories__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #c5a176;
+}
+
+.e3-gstories__quote {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.855rem;
+  font-weight: 400;
+  line-height: 1.48;
+  color: rgba(255, 252, 248, 0.94);
+}
+
+.e3-gstories__author {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.e3-gstories__avatar {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #f0dfa8;
+  color: #341f12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--e3-font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.e3-gstories__author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.e3-gstories__name {
+  font-family: var(--e3-font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.e3-gstories__meta {
+  font-family: var(--e3-font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(250, 244, 236, 0.72);
+}
+
+.e3-gstories__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 4;
+  background: #f0dfa8;
+  transform-origin: left center;
+  transition: transform 300ms linear;
+}
+
+@media (max-width: 1024px) {
+  .e3-gstories__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .e3-gstories__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .e3-gstories__card {
+    min-height: 430px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-gstories__head,
+  .e3-gstories__card,
+  .e3-gstories__media,
+  .e3-gstories__play {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+    opacity: 1 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .e3-hero--showcase .e3-hero__media,
   .e3-hero--showcase .e3-hero__stage,
