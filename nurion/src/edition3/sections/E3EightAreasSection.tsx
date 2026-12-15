@@ -1,18 +1,27 @@
 import { ArrowUpRight } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+
+import { prefersReducedMotion } from "@/lib/env";
 
 interface AreaCardItem {
   num: string;
   title: string;
   description: string;
   href: string;
-  image?: string;
-  imageAlt?: string;
+  image: string;
+  imageAlt: string;
   imagePosition?: string;
 }
 
-const PHOTO_CARDS: { longevity: AreaCardItem; movement: AreaCardItem } = {
-  longevity: {
+/**
+ * All 7 areas paired with "01 Skin" in THE NURION MENU to complete the 8 areas of care.
+ * Initial slot mapping matches the reference bento:
+ *   [0] Left Tall Photo | [1] Center Top Ivory | [2] Center Bottom Ivory | [3] Right Tall Photo
+ *   [4] Bottom Left Circle | [5] Bottom Center Circle | [6] Bottom Right Circle
+ */
+const INITIAL_AREAS: readonly AreaCardItem[] = [
+  {
     num: "04",
     title: "Longevity and restoration",
     description:
@@ -20,25 +29,17 @@ const PHOTO_CARDS: { longevity: AreaCardItem; movement: AreaCardItem } = {
     href: "/services/category/wellness-restoration",
     image: "/images/e3-pin-infrared-sauna-v1.webp",
     imageAlt: "Warm cedar far-infrared sauna suite at NURION",
+    imagePosition: "50% 42%",
   },
-  movement: {
-    num: "06",
-    title: "Movement",
-    description:
-      "Posture and movement assessment first. Then reformer Pilates, yoga and strength, programmed by our physio.",
-    href: "/services/category/movement-recovery",
-    image: "/images/category-movement-client-v1.webp",
-    imageAlt: "Guided reformer Pilates and studio movement session at NURION",
-  },
-};
-
-const CENTER_CARDS: readonly AreaCardItem[] = [
   {
     num: "02",
     title: "Hair and scalp",
     description:
       "Digital scalp analysis first. Then growth-factor therapy and Korean scalp protocols, prescribed by our doctor.",
     href: "/services/category/hair-scalp",
+    image: "/images/eight-areas-hair-scalp.jpg",
+    imageAlt: "Botanical steam mist and Korean head spa scalp care at NURION",
+    imagePosition: "50% 44%",
   },
   {
     num: "03",
@@ -46,10 +47,20 @@ const CENTER_CARDS: readonly AreaCardItem[] = [
     description:
       "Body composition scan first: fat, muscle and water. Then radiofrequency, focused ultrasound and cavitation, in a planned course.",
     href: "/services/category/body-performance",
+    image: "/images/eight-areas-body.jpg",
+    imageAlt: "Warm non-surgical body sculpting care in a serene NURION suite",
+    imagePosition: "50% 42%",
   },
-];
-
-const BOTTOM_CARDS: readonly AreaCardItem[] = [
+  {
+    num: "06",
+    title: "Movement",
+    description:
+      "Posture and movement assessment first. Then reformer Pilates, yoga and strength, programmed by our physio.",
+    href: "/services/category/movement-recovery",
+    image: "/images/category-movement-client-v1.webp",
+    imageAlt: "Guided reformer Pilates and studio movement session at NURION",
+    imagePosition: "50% 26%",
+  },
   {
     num: "05",
     title: "Ayurveda and rituals",
@@ -81,14 +92,113 @@ const BOTTOM_CARDS: readonly AreaCardItem[] = [
   },
 ];
 
+const ROTATE_INTERVAL_MS = 5000;
+const FLIP_DURATION_MS = 760;
+
 /**
  * Edition 3 "EIGHT AREAS OF CARE" asymmetric editorial bento section directly below
- * "THE NURION MENU", featuring tall frosted-glass photo cards, stacked ivory clinical
- * cards, and three circular-thumbnail specialty cards.
+ * "THE NURION MENU". Every 5 seconds the 7 cards smoothly FLIP-glide into rotated
+ * slots so every area gets featured in the large left and right photo showcases.
  */
 export function E3EightAreasSection() {
+  const [areas, setAreas] = useState<AreaCardItem[]>(() => [...INITIAL_AREAS]);
+  const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const cardNodesRef = useRef<Map<string, HTMLElement>>(new Map());
+  const prevRectsRef = useRef<Map<string, DOMRect> | null>(null);
+
+  const bindCardNode = useCallback((num: string) => {
+    return (node: HTMLElement | null) => {
+      if (node) cardNodesRef.current.set(num, node);
+      else cardNodesRef.current.delete(num);
+    };
+  }, []);
+
+  // Only tick the 5s rotation when the section is near/in the viewport
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { threshold: 0.12 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Rotate card slots every 5 seconds so every area gets a turn in the big left & right boxes
+  useEffect(() => {
+    if (paused || !inView || prefersReducedMotion()) return;
+
+    const timer = window.setInterval(() => {
+      if (document.hidden) return;
+      // Record current screen positions before state updates (FLIP: First)
+      const snapshot = new Map<string, DOMRect>();
+      cardNodesRef.current.forEach((node, key) => {
+        snapshot.set(key, node.getBoundingClientRect());
+      });
+      prevRectsRef.current = snapshot;
+
+      setAreas((prev) => {
+        const last = prev[prev.length - 1];
+        return [last, ...prev.slice(0, prev.length - 1)];
+      });
+    }, ROTATE_INTERVAL_MS);
+
+    return () => window.clearInterval(timer);
+  }, [paused, inView]);
+
+  // FLIP: Last -> Invert -> Play smooth physical glide between bento positions
+  useLayoutEffect(() => {
+    const prevRects = prevRectsRef.current;
+    if (!prevRects || prefersReducedMotion()) return;
+    prevRectsRef.current = null;
+
+    cardNodesRef.current.forEach((node, key) => {
+      const from = prevRects.get(key);
+      if (!from) return;
+      const to = node.getBoundingClientRect();
+      if (to.width <= 0 || to.height <= 0) return;
+
+      const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+      const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+      const sx = from.width / to.width;
+      const sy = from.height / to.height;
+
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01) return;
+
+      node.animate(
+        [
+          {
+            transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})`,
+            opacity: 0.86,
+          },
+          {
+            transform: "translate3d(0px, 0px, 0) scale(1, 1)",
+            opacity: 1,
+          },
+        ],
+        {
+          duration: FLIP_DURATION_MS,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        },
+      );
+    });
+  }, [areas]);
+
+  const leftFeatured = areas[0];
+  const centerCards = [areas[1], areas[2]];
+  const rightFeatured = areas[3];
+  const bottomCards = [areas[4], areas[5], areas[6]];
+
   return (
     <section
+      ref={sectionRef}
       id="areas-of-care"
       className="e3-areas is-opaque"
       data-scene="daylight"
@@ -109,97 +219,121 @@ export function E3EightAreasSection() {
           </p>
         </header>
 
-        {/* Top Asymmetric 3-Column Bento: Tall Photo | 2 Stacked Ivory | Tall Photo */}
-        <div className="e3-areas__top-grid">
-          {/* Left Tall Photo Card: 04 Longevity and restoration */}
-          <Link
-            to={PHOTO_CARDS.longevity.href}
-            className="e3-areas__photo-card"
-            aria-label={`${PHOTO_CARDS.longevity.num} ${PHOTO_CARDS.longevity.title}`}
-          >
-            <img
-              src={PHOTO_CARDS.longevity.image}
-              alt={PHOTO_CARDS.longevity.imageAlt}
-              className="e3-areas__photo-img"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="e3-areas__glass-panel">
-              <span className="e3-areas__num">{PHOTO_CARDS.longevity.num}</span>
-              <h3 className="e3-areas__card-title">{PHOTO_CARDS.longevity.title}</h3>
-              <p className="e3-areas__card-desc">{PHOTO_CARDS.longevity.description}</p>
-            </div>
-          </Link>
+        <div
+          className="e3-areas__bento"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+        >
+          {/* Top Asymmetric 3-Column Bento: Tall Photo | 2 Stacked Ivory | Tall Photo */}
+          <div className="e3-areas__top-grid">
+            {/* Left Tall Featured Photo Card */}
+            <Link
+              key={leftFeatured.num}
+              ref={bindCardNode(leftFeatured.num)}
+              to={leftFeatured.href}
+              className="e3-areas__photo-card"
+              aria-label={`${leftFeatured.num} ${leftFeatured.title}`}
+            >
+              <img
+                src={leftFeatured.image}
+                alt={leftFeatured.imageAlt}
+                className="e3-areas__photo-img"
+                style={
+                  leftFeatured.imagePosition
+                    ? { objectPosition: leftFeatured.imagePosition }
+                    : undefined
+                }
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="e3-areas__glass-panel">
+                <span className="e3-areas__num">{leftFeatured.num}</span>
+                <h3 className="e3-areas__card-title">{leftFeatured.title}</h3>
+                <p className="e3-areas__card-desc">{leftFeatured.description}</p>
+              </div>
+            </Link>
 
-          {/* Center Stacked Ivory Cards: 02 Hair and scalp, 03 Body */}
-          <div className="e3-areas__center-stack">
-            {CENTER_CARDS.map((card) => (
+            {/* Center 2 Stacked Ivory Cards */}
+            <div className="e3-areas__center-stack">
+              {centerCards.map((card) => (
+                <Link
+                  key={card.num}
+                  ref={bindCardNode(card.num)}
+                  to={card.href}
+                  className="e3-areas__text-card"
+                  aria-label={`${card.num} ${card.title}`}
+                >
+                  <div className="e3-areas__text-top">
+                    <span className="e3-areas__num">{card.num}</span>
+                    <h3 className="e3-areas__card-title">{card.title}</h3>
+                  </div>
+                  <p className="e3-areas__card-desc">{card.description}</p>
+                </Link>
+              ))}
+            </div>
+
+            {/* Right Tall Featured Photo Card */}
+            <Link
+              key={rightFeatured.num}
+              ref={bindCardNode(rightFeatured.num)}
+              to={rightFeatured.href}
+              className="e3-areas__photo-card e3-areas__photo-card--movement"
+              aria-label={`${rightFeatured.num} ${rightFeatured.title}`}
+            >
+              <img
+                src={rightFeatured.image}
+                alt={rightFeatured.imageAlt}
+                className="e3-areas__photo-img e3-areas__photo-img--movement"
+                style={
+                  rightFeatured.imagePosition
+                    ? { objectPosition: rightFeatured.imagePosition }
+                    : undefined
+                }
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="e3-areas__glass-panel e3-areas__glass-panel--has-cta">
+                <span className="e3-areas__num">{rightFeatured.num}</span>
+                <h3 className="e3-areas__card-title">{rightFeatured.title}</h3>
+                <p className="e3-areas__card-desc">{rightFeatured.description}</p>
+                <span className="e3-areas__circle-arrow" aria-hidden="true">
+                  <ArrowUpRight size={16} strokeWidth={1.85} />
+                </span>
+              </div>
+            </Link>
+          </div>
+
+          {/* Bottom 3 Equal-Width Circular-Thumbnail Cards */}
+          <div className="e3-areas__bottom-grid">
+            {bottomCards.map((card) => (
               <Link
                 key={card.num}
+                ref={bindCardNode(card.num)}
                 to={card.href}
-                className="e3-areas__text-card"
+                className="e3-areas__mini-card"
                 aria-label={`${card.num} ${card.title}`}
               >
-                <div className="e3-areas__text-top">
+                <span className="e3-areas__thumb-wrap">
+                  <img
+                    src={card.image}
+                    alt={card.imageAlt}
+                    className="e3-areas__thumb-img"
+                    style={card.imagePosition ? { objectPosition: card.imagePosition } : undefined}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+
+                <div className="e3-areas__mini-body">
                   <span className="e3-areas__num">{card.num}</span>
-                  <h3 className="e3-areas__card-title">{card.title}</h3>
+                  <h3 className="e3-areas__mini-title">{card.title}</h3>
+                  <p className="e3-areas__mini-desc">{card.description}</p>
                 </div>
-                <p className="e3-areas__card-desc">{card.description}</p>
               </Link>
             ))}
           </div>
-
-          {/* Right Tall Photo Card: 06 Movement */}
-          <Link
-            to={PHOTO_CARDS.movement.href}
-            className="e3-areas__photo-card e3-areas__photo-card--movement"
-            aria-label={`${PHOTO_CARDS.movement.num} ${PHOTO_CARDS.movement.title}`}
-          >
-            <img
-              src={PHOTO_CARDS.movement.image}
-              alt={PHOTO_CARDS.movement.imageAlt}
-              className="e3-areas__photo-img e3-areas__photo-img--movement"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="e3-areas__glass-panel e3-areas__glass-panel--has-cta">
-              <span className="e3-areas__num">{PHOTO_CARDS.movement.num}</span>
-              <h3 className="e3-areas__card-title">{PHOTO_CARDS.movement.title}</h3>
-              <p className="e3-areas__card-desc">{PHOTO_CARDS.movement.description}</p>
-              <span className="e3-areas__circle-arrow" aria-hidden="true">
-                <ArrowUpRight size={16} strokeWidth={1.85} />
-              </span>
-            </div>
-          </Link>
-        </div>
-
-        {/* Bottom 3 Equal-Width Circular-Thumbnail Cards: 05, 07, 08 */}
-        <div className="e3-areas__bottom-grid">
-          {BOTTOM_CARDS.map((card) => (
-            <Link
-              key={card.num}
-              to={card.href}
-              className="e3-areas__mini-card"
-              aria-label={`${card.num} ${card.title}`}
-            >
-              <span className="e3-areas__thumb-wrap">
-                <img
-                  src={card.image}
-                  alt={card.imageAlt}
-                  className="e3-areas__thumb-img"
-                  style={card.imagePosition ? { objectPosition: card.imagePosition } : undefined}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </span>
-
-              <div className="e3-areas__mini-body">
-                <span className="e3-areas__num">{card.num}</span>
-                <h3 className="e3-areas__mini-title">{card.title}</h3>
-                <p className="e3-areas__mini-desc">{card.description}</p>
-              </div>
-            </Link>
-          ))}
         </div>
       </div>
     </section>

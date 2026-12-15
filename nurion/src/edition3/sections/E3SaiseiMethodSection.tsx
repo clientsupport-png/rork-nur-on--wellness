@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { type CSSProperties, useRef, useState } from "react";
+import { type CSSProperties, type PointerEvent, useRef, useState } from "react";
 
 import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
 
@@ -53,13 +53,16 @@ const METHOD_STEPS: readonly MethodStep[] = [
 
 /**
  * Edition 3 "HOW WE WORK · THE SAISEI METHOD" interactive 4-step journey section
- * placed directly below "EIGHT AREAS OF CARE".
+ * with hover-sliding espresso capsule, living floating cellular motifs, continuous
+ * ambient hairline traveler, and gentle cursor-responsive depth parallax.
  */
 export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [pulseKey, setPulseKey] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+
   useSectionScrollProgress(sectionRef, { enterOffset: 0.08, enterSpan: 0.86, includeRaw: true });
   const activeStep = METHOD_STEPS[activeIndex] ?? METHOD_STEPS[0];
 
@@ -68,6 +71,21 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
     setDirection(nextIndex > activeIndex ? 1 : -1);
     setActiveIndex(nextIndex);
     setPulseKey((k) => k + 1);
+  };
+
+  const handleBoardMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !boardRef.current) return;
+    const rect = boardRef.current.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+    boardRef.current.style.setProperty("--mx", nx.toFixed(3));
+    boardRef.current.style.setProperty("--my", ny.toFixed(3));
+  };
+
+  const handleBoardLeave = () => {
+    if (!boardRef.current) return;
+    boardRef.current.style.setProperty("--mx", "0");
+    boardRef.current.style.setProperty("--my", "0");
   };
 
   return (
@@ -79,8 +97,13 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
       aria-labelledby="saisei-method-title"
     >
       <div className="e3-method__outer">
-        <div className="e3-method__board">
-          {/* Desktop Continuous Hairline Journey Track & Cellular Motifs */}
+        <div
+          ref={boardRef}
+          className="e3-method__board"
+          onPointerMove={handleBoardMove}
+          onPointerLeave={handleBoardLeave}
+        >
+          {/* Desktop Continuous Hairline Journey Track & Floating Cellular Motifs */}
           <svg
             className="e3-method__track-svg"
             viewBox="0 0 1180 680"
@@ -94,11 +117,22 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
               pathLength={1}
               className="e3-method__line e3-method__line--seg1"
             />
+            <path
+              d="M 88 286 L 88 544 Q 88 606 150 606 L 382 606 Q 444 606 444 544 L 444 470"
+              pathLength={1}
+              className="e3-method__ambient-traveler e3-method__ambient-traveler--1"
+            />
+
             {/* Top of step pills -> tall arch -> step horizontally into portrait card */}
             <path
               d="M 444 214 L 444 134 Q 444 58 524 58 Q 604 58 604 134 L 604 340 L 664 340"
               pathLength={1}
               className="e3-method__line e3-method__line--seg2"
+            />
+            <path
+              d="M 444 214 L 444 134 Q 444 58 524 58 Q 604 58 604 134 L 604 340 L 664 340"
+              pathLength={1}
+              className="e3-method__ambient-traveler e3-method__ambient-traveler--2"
             />
             {pulseKey > 0 ? (
               <path
@@ -108,12 +142,19 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
                 className="e3-method__pulse-path"
               />
             ) : null}
+
             {/* Bottom of portrait card -> U-turn -> up into CTA button */}
             <path
               d="M 796 520 L 796 566 Q 796 616 846 616 L 986 616 Q 1036 616 1036 566 L 1036 344"
               pathLength={1}
               className="e3-method__line e3-method__line--seg3"
             />
+            <path
+              d="M 796 520 L 796 566 Q 796 616 846 616 L 986 616 Q 1036 616 1036 566 L 1036 344"
+              pathLength={1}
+              className="e3-method__ambient-traveler e3-method__ambient-traveler--3"
+            />
+
             {/* Subtle vertical spine behind the 4 step pills */}
             <line
               x1="444"
@@ -124,71 +165,95 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
               className="e3-method__line e3-method__line--seg2"
             />
 
-            {/* Start Target Node */}
-            <circle cx="88" cy="286" r="16" fill="#f4f0ea" stroke="#8b6952" strokeWidth="1.25" />
-            <circle cx="88" cy="286" r="6.5" fill="#6d4834" />
+            {/* Start Target Node with gentle pulse ring */}
+            <circle
+              cx="88"
+              cy="286"
+              r="16"
+              fill="#f4f0ea"
+              stroke="#8b6952"
+              strokeWidth="1.25"
+              className="e3-method__target-ring"
+            />
+            <circle cx="88" cy="286" r="6.5" fill="#6d4834" className="e3-method__target-dot" />
 
-            {/* Left Downward Chevrons */}
-            <g stroke="#8b6952" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
+            {/* Left Downward Chevrons (flowing ripple) */}
+            <g
+              className="e3-method__chev-down"
+              stroke="#8b6952"
+              strokeWidth="1.35"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <path d="M 103 332 L 109 339 L 115 332" />
               <path d="M 103 356 L 109 363 L 115 356" />
               <path d="M 103 380 L 109 387 L 115 380" />
             </g>
 
-            {/* Right Upward Chevrons */}
-            <g stroke="#8b6952" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M 1051 430 L 1057 423 L 1063 430" />
-              <path d="M 1051 454 L 1057 447 L 1063 454" />
-              <path d="M 1051 478 L 1057 471 L 1063 478" />
-            </g>
-
-            {/* Stylized DNA / Cellular Ladder Motif (Left) */}
+            {/* Right Upward Chevrons (flowing ripple upward to CTA) */}
             <g
-              transform="translate(214 404) rotate(-17)"
-              stroke="#cbb49f"
-              strokeWidth="2.4"
+              className="e3-method__chev-up"
+              stroke="#8b6952"
+              strokeWidth="1.35"
               strokeLinecap="round"
-              fill="#cbb49f"
+              strokeLinejoin="round"
             >
-              <line x1="-26" y1="-58" x2="26" y2="-58" />
-              <circle cx="-26" cy="-58" r="3.4" />
-              <circle cx="26" cy="-58" r="3.4" />
-
-              <line x1="-15" y1="-41" x2="15" y2="-41" />
-              <circle cx="-15" cy="-41" r="2.8" />
-              <circle cx="15" cy="-41" r="2.8" />
-
-              <circle cx="0" cy="-24" r="3.8" />
-
-              <line x1="-16" y1="-7" x2="16" y2="-7" />
-              <circle cx="-16" cy="-7" r="2.8" />
-              <circle cx="16" cy="-7" r="2.8" />
-
-              <line x1="-26" y1="10" x2="26" y2="10" />
-              <circle cx="-26" cy="10" r="3.4" />
-              <circle cx="26" cy="10" r="3.4" />
-
-              <line x1="-14" y1="27" x2="14" y2="27" />
-              <circle cx="-14" cy="27" r="2.8" />
-              <circle cx="14" cy="27" r="2.8" />
-
-              <circle cx="0" cy="44" r="3.8" />
-
-              <line x1="-18" y1="61" x2="18" y2="61" />
-              <circle cx="-18" cy="61" r="3" />
-              <circle cx="18" cy="61" r="3" />
-
-              <line x1="-26" y1="78" x2="26" y2="78" />
-              <circle cx="-26" cy="78" r="3.4" />
-              <circle cx="26" cy="78" r="3.4" />
+              <path d="M 1051 478 L 1057 471 L 1063 478" />
+              <path d="M 1051 454 L 1057 447 L 1063 454" />
+              <path d="M 1051 430 L 1057 423 L 1063 430" />
             </g>
 
-            {/* Ascending Dot Clusters */}
-            <g fill="#cbb49f">
+            {/* Floating Stylized DNA / Cellular Ladder Motif (Left) */}
+            <g className="e3-method__dna-wrap">
+              <g
+                transform="translate(214 404) rotate(-17)"
+                stroke="#cbb49f"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                fill="#cbb49f"
+              >
+                <line x1="-26" y1="-58" x2="26" y2="-58" />
+                <circle cx="-26" cy="-58" r="3.4" />
+                <circle cx="26" cy="-58" r="3.4" />
+
+                <line x1="-15" y1="-41" x2="15" y2="-41" />
+                <circle cx="-15" cy="-41" r="2.8" />
+                <circle cx="15" cy="-41" r="2.8" />
+
+                <circle cx="0" cy="-24" r="3.8" />
+
+                <line x1="-16" y1="-7" x2="16" y2="-7" />
+                <circle cx="-16" cy="-7" r="2.8" />
+                <circle cx="16" cy="-7" r="2.8" />
+
+                <line x1="-26" y1="10" x2="26" y2="10" />
+                <circle cx="-26" cy="10" r="3.4" />
+                <circle cx="26" cy="10" r="3.4" />
+
+                <line x1="-14" y1="27" x2="14" y2="27" />
+                <circle cx="-14" cy="27" r="2.8" />
+                <circle cx="14" cy="27" r="2.8" />
+
+                <circle cx="0" cy="44" r="3.8" />
+
+                <line x1="-18" y1="61" x2="18" y2="61" />
+                <circle cx="-18" cy="61" r="3" />
+                <circle cx="18" cy="61" r="3" />
+
+                <line x1="-26" y1="78" x2="26" y2="78" />
+                <circle cx="-26" cy="78" r="3.4" />
+                <circle cx="26" cy="78" r="3.4" />
+              </g>
+            </g>
+
+            {/* Floating Ascending Dot Clusters */}
+            <g className="e3-method__dots-a" fill="#cbb49f">
               <circle cx="264" cy="526" r="8.5" />
               <circle cx="288" cy="505" r="5" />
               <circle cx="305" cy="491" r="3" />
+            </g>
 
+            <g className="e3-method__dots-b" fill="#cbb49f">
               <circle cx="601" cy="544" r="8.5" />
               <circle cx="624" cy="524" r="5" />
               <circle cx="641" cy="510" r="3" />
@@ -274,7 +339,7 @@ export function E3SaiseiMethodSection({ onOpenBooking }: E3SaiseiMethodSectionPr
               </div>
             </div>
 
-            {/* Right Action Column: Cellular Emblem Tile + Book CTA */}
+            {/* Right Action Column: Floating Cellular Emblem Tile + Book CTA */}
             <div className="e3-method__right-col">
               <div
                 className="e3-method__emblem-tile"

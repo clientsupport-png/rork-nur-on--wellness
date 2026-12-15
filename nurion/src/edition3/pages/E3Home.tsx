@@ -20,7 +20,6 @@ import { E3Hero } from "../sections/E3Hero";
 import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
 import { E3JournalSection } from "../sections/E3JournalSection";
 import { E3NurionMenuSection } from "../sections/E3NurionMenuSection";
-import { E3PopularServices } from "../sections/E3PopularServices";
 import { E3SaiseiMethodSection } from "../sections/E3SaiseiMethodSection";
 import { E3SaiseiSection } from "../sections/E3SaiseiSection";
 import { E3StoriesSection } from "../sections/E3StoriesSection";
@@ -75,7 +74,6 @@ export function E3Home() {
           />
           <E3SaiseiMethodSection onOpenBooking={() => openBooking()} />
           <E3FavouritePairingsSection />
-          <E3PopularServices />
           <Hour />
           <E3EnvironmentSection />
           <E3StoriesSection />

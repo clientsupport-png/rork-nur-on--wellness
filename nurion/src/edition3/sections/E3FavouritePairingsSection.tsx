@@ -8,6 +8,8 @@ interface PairingCard {
   id: string;
   title: string;
   line: string;
+  meta: string;
+  details: string;
   image: string;
   imageAlt: string;
   imagePosition: string;
@@ -19,6 +21,9 @@ const PAIRINGS: readonly PairingCard[] = [
     id: "seoul-glass-skin",
     title: "Seoul Glass Skin Ritual",
     line: "Water-glow facial, red light and a drip.",
+    meta: "90 min · 3 modalities",
+    details:
+      "Mul-gwang hydro-exfoliation clears and deeply hydrates, followed by 633nm red-light photobiomodulation and a doctor-prescribed vitamin infusion for luminous skin with zero downtime.",
     image: "/images/e3-pin-glass-skin-editorial-v1.webp",
     imageAlt: "Luminous glass skin portrait after Seoul Glass Skin Ritual",
     imagePosition: "50% 20%",
@@ -28,6 +33,9 @@ const PAIRINGS: readonly PairingCard[] = [
     id: "nordic-recovery-circuit",
     title: "Nordic Recovery Circuit",
     line: "Sauna, cold plunge and the Onsen Cocoon.",
+    meta: "75 min · Thermal contrast",
+    details:
+      "Alternates cedar far-infrared heat with guided cold-plunge immersion, finishing inside the Onsen Cocoon to calm inflammation, deepen sleep and restore circulation.",
     image: "/images/e3-service-cold-plunge-v1.webp",
     imageAlt: "Guest immersed in the Nordic cold plunge bath at NURION",
     imagePosition: "50% 18%",
@@ -37,6 +45,9 @@ const PAIRINGS: readonly PairingCard[] = [
     id: "kerala-deep-restore",
     title: "Kerala Deep Restore",
     line: "Warm-oil massage and Shirodhara.",
+    meta: "90 min · Ayurveda ritual",
+    details:
+      "Begins with dosha-matched warm herbal oil Abhyanga to release deep muscular holding, concluding with continuous forehead Shirodhara to quiet a restless nervous system.",
     image: "/images/nurion-menu-rest.jpg",
     imageAlt: "Traditional warm herbal oil Shirodhara treatment at NURION",
     imagePosition: "50% 44%",
@@ -46,7 +57,8 @@ const PAIRINGS: readonly PairingCard[] = [
 
 /**
  * Edition 3 "OUR FAVOURITE PAIRINGS" 3-card editorial showcase placed directly
- * below "HOW WE WORK · THE SAISEI METHOD".
+ * below "HOW WE WORK · THE SAISEI METHOD". Hovering a card smoothly expands its
+ * frosted glass tray upward to reveal duration, modality sequence, and ritual notes.
  */
 export function E3FavouritePairingsSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -97,6 +109,17 @@ export function E3FavouritePairingsSection() {
               <div className="e3-pairings__glass">
                 <h3 className="e3-pairings__card-title">{card.title}</h3>
                 <p className="e3-pairings__card-line">{card.line}</p>
+
+                <div className="e3-pairings__extra" aria-hidden="false">
+                  <div className="e3-pairings__extra-inner">
+                    <span className="e3-pairings__meta">{card.meta}</span>
+                    <p className="e3-pairings__details">{card.details}</p>
+                    <span className="e3-pairings__more-link">
+                      <span>Explore ritual</span>
+                      <ArrowRight size={13} strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
               </div>
             </Link>
           ))}
