@@ -64,7 +64,7 @@
 
 /* Keep headings and media on the same content edges, without constraining full-bleed scenes. */
 .home-main {
-  --home-content-width: 87rem;
+  --home-content-width: 105rem;
   --home-content-inset: max(var(--gutter), calc((100% - var(--home-content-width)) / 2 + var(--gutter)));
 }
 

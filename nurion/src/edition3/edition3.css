@@ -8535,3 +8535,42 @@ html[data-site-edition="edition3"] body,
 .e3-root .e3-bcontact__title {
   color: #3b2414;
 }
+
+/* ============================================================================
+   Site-wide content width. One measure for every page, so sections line up and
+   wide screens are used: content runs to 1680px with a slim, even side margin.
+   Reading columns (.e3-container--narrow and text blocks) keep their own width.
+   ============================================================================ */
+:root {
+  --e3-content-max: 1680px;
+  --e3-content-pad: clamp(16px, 3.2vw, 56px);
+}
+
+.e3-container:not(.e3-container--narrow),
+.e3-svc-editorial .e3-container,
+.e3-nmenu__wrap,
+.e3-areas__wrap,
+.e3-method__outer,
+.e3-pairings__wrap,
+.e3-tech__wrap,
+.e3-gstories__wrap,
+.e3-bcontact__wrap,
+.ct .ct-wrap {
+  max-width: var(--e3-content-max);
+  padding-inline: max(var(--e3-content-pad), env(safe-area-inset-left));
+}
+
+.e3-hero__stage {
+  max-width: calc(var(--e3-content-max) + 2 * clamp(12px, 2vw, 26px));
+}
+
+/* `html` lifts these over the About page's own sheet, which loads after this one. */
+html .e3-about-story .about-believe__wrap,
+html .e3-about-story .about-founders__wrap {
+  width: min(100%, var(--e3-content-max));
+}
+
+html .e3-about-story .about-believe__wrap,
+html .e3-about-story .about-founders__wrap {
+  padding-inline: var(--e3-content-pad);
+}
