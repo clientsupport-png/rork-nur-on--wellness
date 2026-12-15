@@ -24,11 +24,15 @@
 
     <link rel="icon" type="image/png" href="/favicon-v4.png" />
     <link rel="apple-touch-icon" href="/icon-v4.png" />
+    <link rel="preload" as="image" href="/images/editorial-caustics-v1.webp" />
 
-    <!-- First paint matches the loader, so there is no flash before the app boots. -->
+    <!-- First paint matches the watery loader, so there is no white flash before the app boots. -->
     <style>
       html {
         background: #faf8f3;
+      }
+      html[data-phase="loading"] {
+        background: #ede1cf url('/images/editorial-caustics-v1.webp') center / cover no-repeat fixed;
       }
       body {
         margin: 0;
