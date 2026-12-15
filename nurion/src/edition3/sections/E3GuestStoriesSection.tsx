@@ -7,7 +7,7 @@ import { gsap } from "@/lib/gsap";
 import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
 
 /** How far each card drifts on y while the section crosses the viewport, in px. */
-const PARALLAX_Y: readonly number[] = [-12, 10, -18, 14];
+const PARALLAX_Y: readonly number[] = [-12, 10, -18, 14, -10, 12];
 
 interface GuestStoryItem {
   id: string;
@@ -67,6 +67,28 @@ const GUEST_STORIES: readonly GuestStoryItem[] = [
     initial: "G",
     durationSec: 30,
   },
+  {
+    id: "story-body",
+    poster: "/images/nurion-menu-body.jpg",
+    posterAlt: "Body treatment in a warm, quiet room at Nurion",
+    posterPosition: "50% 45%",
+    quote: "Guest quote to come: one or two short lines, in their own words.",
+    guestName: "Guest name",
+    treatmentMeta: "Treatment · Dwarka",
+    initial: "G",
+    durationSec: 26,
+  },
+  {
+    id: "story-hair-scalp",
+    poster: "/images/nurion-menu-hair.jpg",
+    posterAlt: "Hair and scalp ritual at Nurion",
+    posterPosition: "50% 42%",
+    quote: "Guest quote to come: one or two short lines, in their own words.",
+    guestName: "Guest name",
+    treatmentMeta: "Treatment · Dwarka",
+    initial: "G",
+    durationSec: 29,
+  },
 ];
 
 function formatSeconds(sec: number): string {
@@ -76,7 +98,7 @@ function formatSeconds(sec: number): string {
 }
 
 /**
- * Edition 3 "GUEST STORIES" 4-card vertical film testimonial showcase placed
+ * Edition 3 "GUEST STORIES" 6-card vertical film testimonial showcase placed
  * between The Nurion Hour and Inside Nurion. Supports real video clips when
  * added and provides live interactive preview playback + mute toggles today.
  */

@@ -337,3 +337,36 @@ html[data-landing="true"] .nav__mark { visibility: hidden; }
 @media (min-width: 1024px) and (min-height: 481px) {
   .finale__copy { top: calc(var(--masthead-h) + clamp(0.75rem, 3vh, 2.5rem)); }
 }
+
+/* The Nurion hour: a play sign over the still. It leaves while the film runs. */
+.hour__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: clamp(64px, 6vw, 88px);
+  height: clamp(64px, 6vw, 88px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 0 4px;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 999px;
+  background: rgb(35 23 15 / 0.42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition: transform 220ms ease, background-color 220ms ease;
+  touch-action: manipulation;
+}
+.hour__play svg { fill: currentColor; }
+.hour__play:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .hour__play:hover { transform: translate(-50%, -50%) scale(1.06); background: rgb(35 23 15 / 0.6); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hour__play { transition: none; }
+}

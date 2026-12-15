@@ -8,7 +8,7 @@ import { E3ScatterHeading } from "@/edition3/components/E3ScatterHeading";
 import { E3ScrambleText } from "@/edition3/components/E3ScrambleText";
 import { REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/env";
 
-const POSTER = "/images/editorial-hour-1-v1.webp";
+const POSTER = "/images/nurion-hour-poster.jpg";
 
 function playFilm(video: HTMLVideoElement, trigger: "auto" | "tap") {
   video.defaultPlaybackRate = HOUR_RATE;
@@ -27,7 +27,8 @@ export function Hour() {
   const filmSrc = useVideoUrl(hour.videoUrl, HOUR_PLAYBACK);
   const posterSrc = useMediaUrl(hour.poster) ?? POSTER;
   const player = useRef<HTMLVideoElement>(null);
-  const preference = useRef<"auto" | "play" | "pause">("auto");
+  // The film waits behind its still and a play sign; it starts only when the guest asks.
+  const preference = useRef<"auto" | "play" | "pause">("pause");
   const autoplayBlocked = useRef(false);
   const [step, setStep] = useState(0);
   const [hasPlayed, setHasPlayed] = useState(false);
@@ -103,8 +104,8 @@ export function Hour() {
           <E3ScatterHeading as="h2" id="hour-title" text={hour.title.join(" ")} mode="scroll" scale={0.82} />
           <BookVisit dark className="hour__book" />
         </header>
-        <div className="hour__picture" aria-hidden="true">
-          <video key={filmSrc} ref={player} className="hour__film" src={filmSrc} poster={posterSrc}
+        <div className="hour__picture">
+          <video key={filmSrc} aria-hidden="true" ref={player} className="hour__film" src={filmSrc} poster={posterSrc}
             width={1600} height={900} preload="none" muted playsInline loop
             onPlay={() => setPlayback("loading")}
             onPlaying={() => {
@@ -129,7 +130,13 @@ export function Hour() {
               setNotice("The film couldn’t load. Try again.");
               if (import.meta.env.DEV) console.debug(`hour_film_error code=${currentTarget.error?.code ?? "unknown"}`);
             }} />
-          <div className="hour__grade" />
+          <div className="hour__grade" aria-hidden="true" />
+          {!active ? (
+            <button type="button" className="hour__play" onClick={togglePlayback}
+              aria-label={failed ? "Retry the Nurion hour film" : "Play the Nurion hour film"}>
+              <Play size={26} aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
         <div className="hour__details">
           <ol className="hour__stages" data-static={staticStages} role="list">

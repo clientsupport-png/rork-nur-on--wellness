@@ -8804,3 +8804,27 @@ html .e3-about-story .about-hero-card {
     height: clamp(72px, 5.6vw, 92px);
   }
 }
+
+/* ============================================================================
+   Guest stories: six films across, filling the screen's width.
+   ============================================================================ */
+.e3-gstories__wrap {
+  max-width: 1600px;
+}
+
+@media (min-width: 1025px) {
+  .e3-gstories__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1281px) {
+  .e3-gstories__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(12px, 1.1vw, 18px);
+  }
+
+  .e3-gstories__card {
+    min-height: clamp(380px, 29vw, 470px);
+  }
+}

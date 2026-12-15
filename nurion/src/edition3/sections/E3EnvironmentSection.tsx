@@ -133,7 +133,7 @@ export function E3EnvironmentSection() {
   return (
     <section
       id="gallery"
-      className="lounge-gallery is-opaque e3-inside"
+      className="e3-inside is-opaque"
       data-scene="daylight"
       aria-labelledby="gallery-title"
     >
