@@ -1,5 +1,5 @@
 import { RotateCw } from "lucide-react";
-import { useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { SiteImage, useContent } from "@/cms/public";
 import type { MediaSlot } from "@/cms/registry";
 import { Button } from "@/components/Button";
@@ -9,7 +9,6 @@ import { careNotice, doors, loungeDetails } from "@/content/brand";
 import {
   aboutImage,
   conversationImage,
-  doorImages,
   environmentImages,
   founderImages,
   peopleImages,
@@ -26,11 +25,28 @@ import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3ScatterWords } from "../components/E3ScatterWords";
 import {
   e3AboutConsideredCareImage,
-  e3AboutExpertCareImage,
   e3AboutSymbolBackdrop,
 } from "../e3ServiceMedia";
 import "../styles/e3-about.css";
 import { useAboutMotion } from "./useAboutMotion";
+
+const ABOUT_DOOR_MEDIA: Record<string, { src: string; alt: string; focus: string }> = {
+  move: {
+    src: "/images/about-door-move.jpg",
+    alt: "A woman in a warm studio practicing an elevated yoga stretch on a mat.",
+    focus: "50% 50%",
+  },
+  pause: {
+    src: "/images/about-door-pause.jpg",
+    alt: "Close-up of a serene guest with eyes closed in calm natural daylight.",
+    focus: "50% 48%",
+  },
+  "expert-care": {
+    src: "/images/about-door-expert-care.jpg",
+    alt: "A guest resting serenely beneath a glowing red LED light therapy canopy.",
+    focus: "50% 45%",
+  },
+};
 
 const chapter = (row: number) => ({ "--about-row": row }) as CSSProperties;
 
@@ -374,36 +390,32 @@ function E3AboutContent() {
         {doors.map((door, index) => {
           const cmsDoor = doorsDoc.doors.find((d) => d.id === door.id);
           const id = `about-door-${door.id}`;
-          const image =
-            door.id === "move"
-              ? {
-                  ...doorImages.move,
-                  file: "door_move_warm",
-                  width: 1536,
-                  height: 1536,
-                  smallWidth: 900,
-                  shows: "a person stretching on a Pilates reformer in window light.",
-                  focus: "48% 38%",
-                }
-              : door.id === "expert-care"
-                ? e3AboutExpertCareImage
-                : doorImages[door.id];
+          const row = 5 + index;
+          const media = ABOUT_DOOR_MEDIA[door.id];
           return (
-            <AboutPhoto
-              key={door.id}
-              row={5 + index}
-              scene="feature"
-              image={image}
-              slot={doorsDoc.images[door.id]}
-              titleId={id}
-            >
-              <div className="about-feature__copy about-heading">
-                <h2 id={id} className="about-title">
-                  {cmsDoor?.name || door.name}
-                </h2>
-                <p>{cmsDoor?.line || door.line}</p>
+            <Fragment key={door.id}>
+              <div className="about-backdrop about-backdrop--feature" style={chapter(row)}>
+                <img
+                  src={media.src}
+                  alt={media.alt}
+                  style={{ objectPosition: media.focus }}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </AboutPhoto>
+              <section
+                className="about-layer about-photo about-photo--feature"
+                style={chapter(row)}
+                aria-labelledby={id}
+              >
+                <div className="about-feature__copy about-heading">
+                  <h2 id={id} className="about-title">
+                    {cmsDoor?.name || door.name}
+                  </h2>
+                  <p>{cmsDoor?.line || door.line}</p>
+                </div>
+              </section>
+            </Fragment>
           );
         })}
 
