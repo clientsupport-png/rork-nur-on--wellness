@@ -1,4 +1,4 @@
-import { ArrowRight, Check, ChevronDown, Mail, MapPin, MessageCircle, MessageSquare, Phone, User } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Mail, MessageCircle, MessageSquare, Phone, User } from "lucide-react";
 import { useState } from "react";
 
 import { SiteImage, useContent } from "@/cms/public";
@@ -8,6 +8,7 @@ import { careNotice, loungeDetails } from "@/content/brand";
 import { peopleImages } from "@/content/imagery";
 import { contactPage } from "@/content/visit";
 
+import { E2LocationMap } from "../components/E2LocationMap";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3PageHeader } from "../components/E3PageHeader";
 import { E3Reveal } from "../components/E3Reveal";
@@ -29,7 +30,6 @@ function E3ContactContent() {
 
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const sending = status === "sending";
-  const address = footer.visit[0]?.value || loungeDetails.address;
   const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
   const phoneHref = footer.contact[0]?.href || loungeDetails.phoneHref;
   const whatsAppHref = footer.contact[1]?.href || loungeDetails.whatsAppHref;
@@ -376,32 +376,10 @@ function E3ContactContent() {
               </div>
             </E3Reveal>
           </div>
-
-          {/* Location Anchor */}
-          <div id="locations" className="e3-location-card">
-            <div className="e3-eyebrow" style={{ marginBottom: 6 }}>
-              {contactDoc.locationEyebrow || "Locations"}
-            </div>
-            <h2 className="e3-serif" style={{ fontSize: 32, margin: "0 0 12px" }}>
-              {contactDoc.locationTitle || footer.location || "Dwarka, New Delhi"}
-            </h2>
-            <div style={{ display: "flex", gap: 10, alignItems: "flex-start", fontSize: 14.5, color: "var(--e3-muted)" }}>
-              <MapPin size={16} style={{ color: "var(--e3-clay)", marginTop: 3, flexShrink: 0 }} />
-              <span style={{ whiteSpace: "pre-line" }}>{address}</span>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px 24px", marginTop: 14, fontSize: 14.5, color: "var(--e3-fg)" }}>
-              <a href={phoneHref} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                <Phone size={15} style={{ color: "var(--e3-clay)", flexShrink: 0 }} />
-                <span>{phoneDisplay}</span>
-              </a>
-              <a href={emailHref} style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-                <Mail size={15} style={{ color: "var(--e3-clay)", flexShrink: 0 }} />
-                <span>{email}</span>
-              </a>
-            </div>
-          </div>
         </div>
       </section>
+
+      <E2LocationMap />
     </>
   );
 }
