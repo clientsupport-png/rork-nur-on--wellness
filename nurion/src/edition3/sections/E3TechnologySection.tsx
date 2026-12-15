@@ -228,17 +228,18 @@ export function E3TechnologySection() {
             We check that it suits you before we begin.
           </p>
         </header>
+      </div>
 
-        {/* Widescreen Interactive Dark Showcase Stage */}
-        <div
-          ref={stageRef}
-          className={`e3-tech__stage${expanding ? " is-expanding" : ""}`}
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="NURION wellness and clinical technology"
-          tabIndex={0}
-          onKeyDown={handleKeyDown}
-        >
+      {/* Full-Bleed Edge-to-Edge Widescreen Interactive Dark Showcase Stage */}
+      <div
+        ref={stageRef}
+        className={`e3-tech__stage${expanding ? " is-expanding" : ""}`}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="NURION wellness and clinical technology"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+      >
           {/* Stacked Full-Bleed Backgrounds */}
           <div className="e3-tech__bg-layer" aria-hidden="true">
             {TECH_SLIDES.map((slide, idx) => (
@@ -353,19 +354,20 @@ export function E3TechnologySection() {
         </div>
 
         {/* Footer Clinical Note + Dark CTA */}
-        <footer className="e3-tech__foot">
-          <p className="e3-tech__note">
-            Everyone responds differently. Some treatments wait during pregnancy or with certain
-            health conditions.
-          </p>
-          <Link to="/services" className="e3-tech__cta">
-            <span>See the technology</span>
-            <span className="e3-tech__cta-circle" aria-hidden="true">
-              <ArrowRight size={14} strokeWidth={2} />
-            </span>
-          </Link>
-        </footer>
-      </div>
+        <div className="e3-tech__wrap">
+          <footer className="e3-tech__foot">
+            <p className="e3-tech__note">
+              Everyone responds differently. Some treatments wait during pregnancy or with certain
+              health conditions.
+            </p>
+            <Link to="/services" className="e3-tech__cta">
+              <span>See the technology</span>
+              <span className="e3-tech__cta-circle" aria-hidden="true">
+                <ArrowRight size={14} strokeWidth={2} />
+              </span>
+            </Link>
+          </footer>
+        </div>
     </section>
   );
 }

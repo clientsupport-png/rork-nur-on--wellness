@@ -36,6 +36,7 @@ uniform vec2 uRes;
 uniform float uTime;
 uniform int uPortal;
 uniform float uDaylightCut; // device pixels from the bottom: daylight above, finale below
+uniform float uHideSymbol;  // 1.0 during the opening intro so only the intro emblem is shown
 uniform int uOrder[DOORS];
 uniform int uRingCount;
 uniform vec4 uRing[MAX_RINGS];   // x, z, moment it landed, strength
@@ -359,11 +360,12 @@ vec4 shade(int v, vec2 pix, bool daylight) {
   vec3 light = ambCol * occlusion * mix(vec3(1.0), caustic, 0.1) + sun;
 
   // The floor: a round slab that carries the symbol, and running-bond slabs around it.
+  bool showSymbol = uHideSymbol < 0.5;
   float r = length(Q);
   vec2 rn = Q / max(r, 1e-3);
-  float joint = lineCover(r - MEDALLION, JOINT, abs(dot(gx, rn)) + abs(dot(gy, rn)));
+  float joint = showSymbol ? lineCover(r - MEDALLION, JOINT, abs(dot(gx, rn)) + abs(dot(gy, rn))) : 0.0;
   vec2 cell = vec2(31.0, 17.0);
-  if (r > MEDALLION) {
+  if (!showSymbol || r > MEDALLION) {
     float z = Q.y / SLAB.y + 0.5;
     float row = floor(z);
     float x = Q.x / SLAB.x + 0.5 * mod(row, 2.0) + 0.25;
@@ -387,7 +389,7 @@ vec4 shade(int v, vec2 pix, bool daylight) {
   float sheen = 0.0;
   // A softer bronze under editorial copy; the shape and submerged finish are the same.
   vec3 metalCol = daylight ? mix(uBronzeCol, uStoneCol, 0.58) : uBronzeCol;
-  if (abs(Q.x) < 0.5 * SYMBOL_SPAN && abs(Q.y) < 0.5 * SYMBOL_SPAN) {
+  if (showSymbol && abs(Q.x) < 0.5 * SYMBOL_SPAN && abs(Q.y) < 0.5 * SYMBOL_SPAN) {
     vec2 uv = vec2(0.5 + Q.x / SYMBOL_SPAN, 0.5 - Q.y / SYMBOL_SPAN);
     vec2 sgx = vec2(gx.x, -gx.y) / SYMBOL_SPAN;
     vec2 sgy = vec2(gy.x, -gy.y) / SYMBOL_SPAN;

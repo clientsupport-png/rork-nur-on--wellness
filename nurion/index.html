@@ -24,15 +24,14 @@
 
     <link rel="icon" type="image/png" href="/favicon-v4.png" />
     <link rel="apple-touch-icon" href="/icon-v4.png" />
-    <link rel="preload" as="image" href="/images/editorial-caustics-v1.webp" />
 
-    <!-- First paint matches the watery loader, so there is no white flash before the app boots. -->
+    <!-- First paint uses calm warm stone matching the 3D WebGL2 water pool (no 2D photo swap). -->
     <style>
       html {
         background: #faf8f3;
       }
       html[data-phase="loading"] {
-        background: #ede1cf url('/images/editorial-caustics-v1.webp') center / cover no-repeat fixed;
+        background: #ede1cf;
       }
       body {
         margin: 0;

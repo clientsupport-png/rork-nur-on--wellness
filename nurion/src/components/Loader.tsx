@@ -92,7 +92,27 @@ export function Loader({ onDone }: { onDone: () => void }) {
       .to(root.querySelector(".opening__paper"), { opacity: 0, duration: 0.56 }, 6.18)
       .to(root.querySelector(".opening__skip"), { opacity: 0, duration: 0.25 }, 6.18)
       .call(() => resume(), undefined, 6.78);
-    timeline.play();
+    let started = false;
+    let startFallback = 0;
+    const startTimeline = () => {
+      if (started || done) return;
+      started = true;
+      window.clearTimeout(startFallback);
+      window.removeEventListener("nurion:water-ready", startTimeline);
+      timeline.play();
+    };
+
+    const glAlreadyReady =
+      document.documentElement.classList.contains("no-webgl") ||
+      experience.get().glFailed ||
+      document.querySelector('.water-stage .gl-root[data-ready="true"]') !== null;
+
+    if (glAlreadyReady) {
+      startTimeline();
+    } else {
+      window.addEventListener("nurion:water-ready", startTimeline, { once: true });
+      startFallback = window.setTimeout(startTimeline, 900);
+    }
 
     const resize = () => { if (Math.abs(root.clientWidth - width) > 2 || Math.abs(root.clientHeight - height) > 2) resume(); };
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape") resume(true); };
@@ -103,6 +123,8 @@ export function Loader({ onDone }: { onDone: () => void }) {
     window.addEventListener("keydown", escape);
     motion.addEventListener("change", reduced);
     return () => {
+      window.clearTimeout(startFallback);
+      window.removeEventListener("nurion:water-ready", startTimeline);
       timeline.kill();
       scroller.unlock("loader");
       delete document.documentElement.dataset.landing;

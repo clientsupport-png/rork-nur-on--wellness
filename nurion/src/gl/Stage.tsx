@@ -223,8 +223,8 @@ function Pool({ compact, onReady, onUnavailable, governor: governorOf }: PoolPro
       }
 
       // The water is judged against the display's own rate, which can only be learned from frames the
-      // water has no part in. Most of the wait for a first frame is spent compiling the shader.
-      if (warm === 0 && governor !== null && governor.interval === 0 && listened < LISTEN) {
+      // water has no part in. During the opening intro, skip the 1.5s silent wait so 3D water paints immediately.
+      if (warm === 0 && governor !== null && governor.interval === 0 && listened < LISTEN && experience.get().phase === "ready") {
         governor.beat(gap, false);
         return;
       }
@@ -250,9 +250,11 @@ function Pool({ compact, onReady, onUnavailable, governor: governorOf }: PoolPro
       // Leave the page's opaque fallbacks in place until the stage has drawn a valid picture.
       if (!announced) {
         warm += 1;
-        if (warm >= 3 && !experience.get().glFailed) {
+        const needed = experience.get().phase !== "ready" ? 1 : 3;
+        if (warm >= needed && !experience.get().glFailed) {
           announced = true;
           onReady();
+          window.dispatchEvent(new CustomEvent("nurion:water-ready"));
         }
         return;
       }

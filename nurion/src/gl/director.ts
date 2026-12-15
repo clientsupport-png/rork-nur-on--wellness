@@ -707,8 +707,11 @@ export function createDirector(uniforms: WaterUniforms, options: { compact: bool
     screenWas = screen;
 
     // The shallows stay fixed behind the light sections, separate from the finale's moving camera.
-    // While the opening intro plays, keep daylight water active behind the intro overlay too.
-    let dayVisible = experience.get().phase !== "ready";
+    // While the opening intro plays, keep daylight water active behind the intro overlay and hide
+    // the floor bronze logo so only the single opening brushstroke emblem appears.
+    const introActive = experience.get().phase !== "ready";
+    uniforms.set("uHideSymbol", introActive ? 1 : 0);
+    let dayVisible = introActive;
     let lead = -1;
     for (let i = 0; i < scenes.length; i += 1) {
       const scene = scenes[i];

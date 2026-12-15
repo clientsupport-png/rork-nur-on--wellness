@@ -20,6 +20,11 @@
   z-index: -1;
   pointer-events: none;
   user-select: none;
+  background: #ede1cf;
+}
+
+/* Use the 2D still only when WebGL2 is unavailable. */
+html.no-webgl .water-stage {
   background: var(--ivory) url('/images/editorial-caustics-v1.webp') center / cover no-repeat;
 }
 
@@ -28,6 +33,10 @@ html[data-phase="loading"] .water-scroll--home > .water-stage,
 html[data-phase="opening"] .water-scroll--home > .water-stage {
   z-index: 50;
   transition: opacity 0.56s ease;
+}
+
+html[data-phase="loading"] .water-scroll--home > .water-stage .gl-root[data-ready="true"] canvas {
+  transition: none;
 }
 
 html[data-phase="opening"] .water-scroll--home > .water-stage {

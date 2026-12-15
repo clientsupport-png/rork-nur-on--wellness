@@ -62,7 +62,7 @@ export interface WaterUniforms {
   wallCol: THREE.Vector3;
   glowCol: THREE.Vector3;
   /** Scalars live on the material's uniform objects. */
-  set(name: "uTime" | "uGlow" | "uVeil" | "uPortal" | "uRingCount" | "uDaylightCut", value: number): void;
+  set(name: "uTime" | "uGlow" | "uVeil" | "uPortal" | "uRingCount" | "uDaylightCut" | "uHideSymbol", value: number): void;
 }
 
 export interface Water {
@@ -147,6 +147,7 @@ export function createWater(renderer: THREE.WebGLRenderer, symbol: THREE.Texture
       uTime: { value: 0 },
       uPortal: { value: 0 },
       uDaylightCut: { value: 1e8 },
+      uHideSymbol: { value: 0 },
       uOrder: { value: values.order },
       uRingCount: { value: 0 },
       uRing: { value: values.ring },

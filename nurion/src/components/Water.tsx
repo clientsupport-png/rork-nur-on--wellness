@@ -4,7 +4,10 @@ import { loadStage } from "@/gl/loadStage";
 import { REDUCED_MOTION_QUERY, supportsWebGL2, useMediaQuery } from "@/lib/env";
 import { experience, useExperience } from "@/state/experience";
 
-// The water is its own chunk, never loaded during the opening.
+// Eagerly warm the 3D water chunk so the live WebGL2 stage is ready from the start of the intro.
+if (typeof window !== "undefined" && supportsWebGL2()) {
+  void loadStage();
+}
 const Stage = lazy(loadStage);
 
 /** If the water cannot be drawn (a failed chunk, a driver problem) the page carries on with its stand-ins. */
@@ -27,12 +30,14 @@ class StageBoundary extends Component<{ children: ReactNode }, { failed: boolean
 /** The still is always there. Live water starts once a scene comes within a screen of the viewport. */
 function Water({ variant }: { variant: WaterVariant }) {
   const stage = useRef<HTMLDivElement>(null);
-  const [enabled, setEnabled] = useState(false);
   const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
   // The homepage has its own frozen shader composition for the finale under reduced motion.
   const still = variant === "lost" || (reduced && variant !== "home");
   const phase = useExperience((state) => state.phase);
   const glFailed = useExperience((state) => state.glFailed);
+  const [enabled, setEnabled] = useState(
+    () => variant === "home" && !still && !glFailed && supportsWebGL2(),
+  );
 
   useEffect(() => {
     if (still || enabled || glFailed) return;

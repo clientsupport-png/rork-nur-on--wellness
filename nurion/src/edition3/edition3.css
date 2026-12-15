@@ -5413,23 +5413,24 @@ a.e3-chip:hover {
   color: #543a29;
 }
 
-/* Transition #6: Cinematic Widescreen Iris Aperture Expansion */
+/* Transition #6: Full-Bleed Cinematic Widescreen Iris Aperture Expansion */
 .e3-tech__stage {
   position: relative;
+  width: 100%;
   margin-top: clamp(2rem, 3.6vw, 2.75rem);
-  min-height: clamp(460px, 44vw, 560px);
-  border-radius: 26px;
+  min-height: clamp(500px, 46vw, 620px);
+  border-radius: 0;
   overflow: clip;
   background: #170e09;
   color: #faf6f0;
-  box-shadow: 0 28px 72px rgba(42, 23, 12, 0.18);
+  box-shadow: 0 28px 72px rgba(42, 23, 12, 0.16);
   outline: none;
   clip-path: inset(
-    calc((1 - var(--e3-enter, 1)) * 5.5%)
-    calc((1 - var(--e3-enter, 1)) * 6.5%)
-    calc((1 - var(--e3-enter, 1)) * 5.5%)
-    calc((1 - var(--e3-enter, 1)) * 6.5%)
-    round 26px
+    calc((1 - var(--e3-enter, 1)) * 5%)
+    calc((1 - var(--e3-enter, 1)) * 4%)
+    calc((1 - var(--e3-enter, 1)) * 5%)
+    calc((1 - var(--e3-enter, 1)) * 4%)
+    round calc((1 - var(--e3-enter, 1)) * 28px)
   );
   will-change: clip-path;
 }
@@ -5514,12 +5515,17 @@ a.e3-chip:hover {
 .e3-tech__content {
   position: relative;
   z-index: 3;
+  width: 100%;
   min-height: inherit;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.24fr);
   align-items: center;
-  gap: clamp(24px, 3vw, 48px);
-  padding: clamp(28px, 3.6vw, 48px) 0 clamp(28px, 3.2vw, 40px) clamp(28px, 4vw, 54px);
+  gap: clamp(28px, 3.5vw, 56px);
+  padding:
+    clamp(32px, 4vw, 54px)
+    0
+    clamp(32px, 3.6vw, 46px)
+    max(clamp(1.5rem, 5.5vw, 5.5rem), env(safe-area-inset-left));
 }
 
 .e3-tech__info {
@@ -5824,7 +5830,7 @@ a.e3-chip:hover {
 
 @media (max-width: 640px) {
   .e3-tech__stage {
-    border-radius: 22px;
+    border-radius: 0;
     min-height: 540px;
   }
 
