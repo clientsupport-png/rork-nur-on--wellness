@@ -8,7 +8,6 @@ import { Emblem } from "@/components/Logo";
 import { careNotice, doors, loungeDetails } from "@/content/brand";
 import {
   aboutImage,
-  conversationImage,
   environmentImages,
   founderImages,
   peopleImages,
@@ -23,10 +22,7 @@ import { experience } from "@/state/experience";
 import { E2LocationMap } from "../components/E2LocationMap";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3ScatterWords } from "../components/E3ScatterWords";
-import {
-  e3AboutConsideredCareImage,
-  e3AboutSymbolBackdrop,
-} from "../e3ServiceMedia";
+import { e3AboutConsideredCareImage } from "../e3ServiceMedia";
 import "../styles/e3-about.css";
 import { useAboutMotion } from "./useAboutMotion";
 
@@ -170,7 +166,6 @@ function Principles() {
 function E3AboutContent() {
   const { openBooking } = useE3Booking();
   const aboutPage = useContent("about-page");
-  const { image: facade } = useContent("about");
   const doorsDoc = useContent("doors");
   const footer = useContent("footer");
   const { heading: foundersHeading, profiles } = useContent("founder");
@@ -204,186 +199,202 @@ function E3AboutContent() {
   return (
     <main id="main" className="home-main">
       <div className="e3-about-story" ref={story}>
-        <div
-          className="about-backdrop about-backdrop--hero"
-          style={chapter(1)}
-          data-about-backdrop="hero"
-        >
-          <img
-            src="/images/about-hero-recline.jpg"
-            alt="A woman resting serenely in warm soft studio light at NURION"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
-          <div className="about-hero__scrim" aria-hidden="true" />
-        </div>
-
+        {/* Row 1: Curved 4-corner Editorial Hero */}
         <section
-          className="about-layer about-photo about-photo--hero"
+          className="about-layer about-hero-shell"
           style={chapter(1)}
           data-about-motion="hero"
           aria-labelledby="about-hero-title"
         >
-          {/* Architectural vertical hairlines + luminous biometric renewal curve */}
-          <div className="about-hero__grid" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
+          <div className="about-hero-card">
+            <div className="about-hero-card__media" data-about-backdrop="hero">
+              <img
+                src="/images/about-hero-recline.jpg"
+                alt="A woman resting serenely in warm soft studio light at NURION"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+              <div className="about-hero__scrim" aria-hidden="true" />
+            </div>
 
-          <svg
-            className="about-hero__curve"
-            viewBox="0 0 1440 820"
-            preserveAspectRatio="none"
-            fill="none"
-            aria-hidden="true"
+            {/* Architectural vertical hairlines + luminous biometric renewal curve */}
+            <div className="about-hero__grid" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+              <span />
+            </div>
+
+            <svg
+              className="about-hero__curve"
+              viewBox="0 0 1440 820"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient id="aboutHeroCurveGrad" x1="120" y1="750" x2="1320" y2="330" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
+                  <stop offset="28%" stopColor="#ffffff" stopOpacity="0.58" />
+                  <stop offset="76%" stopColor="#ffffff" stopOpacity="0.72" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0.24" />
+                </linearGradient>
+                <filter id="aboutHeroNodeGlow" x="-120%" y="-120%" width="340%" height="340%">
+                  <feGaussianBlur stdDeviation="4" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <path
+                className="about-hero__curve-path"
+                d="M 110 748 C 215 744, 285 696, 360 656 C 435 616, 500 668, 575 676 C 655 684, 710 568, 780 564 C 850 560, 898 616, 972 602 C 1068 584, 1138 430, 1228 364 C 1272 332, 1308 336, 1344 352"
+                stroke="url(#aboutHeroCurveGrad)"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+              />
+
+              {[
+                { cx: 238, cy: 716, delay: "0.25s" },
+                { cx: 360, cy: 656, delay: "0.42s" },
+                { cx: 538, cy: 668, delay: "0.58s" },
+                { cx: 742, cy: 576, delay: "0.74s" },
+                { cx: 924, cy: 604, delay: "0.9s" },
+                { cx: 1110, cy: 486, delay: "1.06s" },
+                { cx: 1258, cy: 348, delay: "1.22s" },
+              ].map((node, idx) => (
+                <g
+                  key={idx}
+                  className="about-hero__curve-node"
+                  style={{ animationDelay: node.delay }}
+                  filter="url(#aboutHeroNodeGlow)"
+                >
+                  <circle cx={node.cx} cy={node.cy} r="9" fill="#ffffff" fillOpacity="0.14" />
+                  <circle cx={node.cx} cy={node.cy} r="4.2" fill="#ffffff" fillOpacity="0.92" />
+                </g>
+              ))}
+            </svg>
+
+            <div className="about-hero__inner about-hero__inner--editorial">
+              <h1 className="about-hero__headline" id="about-hero-title">
+                <span className="about-hero__headline-line">Feeling well is a practice.</span>
+                <em className="about-hero__headline-italic">Come back to yourself.</em>
+              </h1>
+
+              <p className="about-hero__lead">
+                Your body renews itself every day. We believe that work deserves care built on what
+                can be measured, so every plan begins with an assessment.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Rows 2–3: Sticky Ethos Background + Curved-Top Overlapping Saisei Water Section */}
+        <div className="about-ethos-deck" data-about-ethos-deck="">
+          <section
+            className="about-ethos"
+            id="philosophy"
+            aria-labelledby="philosophy-title"
           >
-            <defs>
-              <linearGradient id="aboutHeroCurveGrad" x1="120" y1="750" x2="1320" y2="330" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#ffffff" stopOpacity="0.16" />
-                <stop offset="28%" stopColor="#ffffff" stopOpacity="0.58" />
-                <stop offset="76%" stopColor="#ffffff" stopOpacity="0.72" />
-                <stop offset="100%" stopColor="#ffffff" stopOpacity="0.24" />
-              </linearGradient>
-              <filter id="aboutHeroNodeGlow" x="-120%" y="-120%" width="340%" height="340%">
-                <feGaussianBlur stdDeviation="4" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
+            <div className="about-ethos__stage">
+              <div className="about-ethos__photo about-ethos__photo--left">
+                <img
+                  src="/images/about-ethos-left.jpg"
+                  alt="Sunlit green calla lily botanical bud in warm natural light"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
 
-            <path
-              className="about-hero__curve-path"
-              d="M 110 748 C 215 744, 285 696, 360 656 C 435 616, 500 668, 575 676 C 655 684, 710 568, 780 564 C 850 560, 898 616, 972 602 C 1068 584, 1138 430, 1228 364 C 1272 332, 1308 336, 1344 352"
-              stroke="url(#aboutHeroCurveGrad)"
-              strokeWidth="1.35"
-              strokeLinecap="round"
-            />
+              <div className="about-ethos__card">
+                <p className="about-ethos__meta t-label">
+                  <span>{aboutPage.heroLabel || "About NURÍON"}</span>
+                  <span>{footer.location || "Dwarka, New Delhi"}</span>
+                </p>
+                <h2 id="philosophy-title" className="about-ethos__title">
+                  {aboutPage.ethosHeading || "The Ethos"}
+                </h2>
+                <p className="about-ethos__copy">
+                  {aboutPage.heroLead ||
+                    "NURION is a beauty and longevity lounge in Dwarka, New Delhi. We bring aesthetic care, movement, recovery and wellness together under one roof, so you can explore what suits you without visiting several different places."}
+                </p>
+                <div className="about-ethos__action">
+                  <Button variant="outline" arrow="down" href="#founders">
+                    Our Founders
+                  </Button>
+                </div>
+              </div>
 
-            {[
-              { cx: 238, cy: 716, delay: "0.25s" },
-              { cx: 360, cy: 656, delay: "0.42s" },
-              { cx: 538, cy: 668, delay: "0.58s" },
-              { cx: 742, cy: 576, delay: "0.74s" },
-              { cx: 924, cy: 604, delay: "0.9s" },
-              { cx: 1110, cy: 486, delay: "1.06s" },
-              { cx: 1258, cy: 348, delay: "1.22s" },
-            ].map((node, idx) => (
-              <g
-                key={idx}
-                className="about-hero__curve-node"
-                style={{ animationDelay: node.delay }}
-                filter="url(#aboutHeroNodeGlow)"
-              >
-                <circle cx={node.cx} cy={node.cy} r="9" fill="#ffffff" fillOpacity="0.14" />
-                <circle cx={node.cx} cy={node.cy} r="4.2" fill="#ffffff" fillOpacity="0.92" />
-              </g>
-            ))}
-          </svg>
-
-          <div className="about-hero__inner about-hero__inner--editorial">
-            <h1 className="about-hero__headline" id="about-hero-title">
-              <span className="about-hero__headline-line">Feeling well is a practice.</span>
-              <em className="about-hero__headline-italic">Come back to yourself.</em>
-            </h1>
-
-            <p className="about-hero__lead">
-              Your body renews itself every day. We believe that work deserves care built on what
-              can be measured, so every plan begins with an assessment.
-            </p>
-          </div>
-        </section>
-
-        <section
-          className="about-layer about-philosophy"
-          style={chapter(2)}
-          id="philosophy"
-          aria-labelledby="philosophy-title"
-        >
-          <div className="about-philosophy__image about-philosophy__image--left">
-            <SiteImage
-              image={conversationImage}
-              slot={localSlot(conversationImage)}
-              sizes="(min-width: 760px) 36vw, 50vw"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div className="about-philosophy__image about-philosophy__image--right">
-            <SiteImage
-              image={aboutImage}
-              slot={facade}
-              sizes="(min-width: 760px) 35vw, 52vw"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <div className="about-philosophy__copy about-heading">
-            <p className="about-philosophy__line t-label">
-              <span>{aboutPage.heroLabel || philosophy.label}</span>
-              <span>{footer.location || "Dwarka, New Delhi"}</span>
-            </p>
-            <h2 id="philosophy-title" className="about-title">
-              {aboutPage.ethosHeading || philosophy.title}
-            </h2>
-            <p className="about-copy">{aboutPage.heroLead || philosophy.lead}</p>
-            <Button variant="outline" arrow="down" href="#founders">
-              Our Founders
-            </Button>
-          </div>
-        </section>
-
-        <AboutPhoto
-          row={3}
-          scene="symbol"
-          image={e3AboutSymbolBackdrop}
-          slot={aboutPage.symbolImage}
-          titleId="symbol-title"
-        >
-          <div className="about-photo__center about-heading">
-            <div className="about-symbol__glyphs">
-              <Kanji which="sai" />
-              <Kanji which="sei" />
+              <div className="about-ethos__photo about-ethos__photo--right" aria-hidden="true">
+                <img
+                  src="/images/about-ethos-right.jpg"
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
-            <p className="t-label">{aboutPage.symbolLabel || philosophy.symbol.label}</p>
-            <h2 id="symbol-title" className="about-title">
-              {aboutPage.symbolTitle || "A return to yourself."}
-            </h2>
-            <div className="about-symbol__paragraphs">
-              {symbolParagraphs.length > 0 ? (
-                symbolParagraphs.map((para, idx) => (
-                  <p key={idx} className="about-copy">
-                    {para}
-                  </p>
-                ))
-              ) : (
-                <>
-                  <p className="about-copy">Saisei is the Japanese word for renewal and regeneration.</p>
-                  <p className="about-copy">
-                    At NURÍON, we believe that taking care of yourself should feel like coming back to yourself.
-                  </p>
-                  <p className="about-copy">
-                    Through personalised care, advanced treatments and thoughtful wellness experiences, we help you look
-                    good, feel better and reconnect with yourself.
-                  </p>
-                  <p className="about-copy">Renewal is at the heart of everything we do.</p>
-                </>
-              )}
+          </section>
+
+          <section
+            className="about-saisei-sheet"
+            data-about-saisei-sheet=""
+            aria-labelledby="symbol-title"
+          >
+            <div className="about-saisei-sheet__media" aria-hidden="true">
+              <img
+                src="/images/about-saisei-ripples.jpg"
+                alt="Concentric sunlit ripples spreading across calm olive water"
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="about-saisei-sheet__scrim" />
             </div>
-            <Button tone="yellow" href="/lounge">
-              Explore The Lounge
-            </Button>
-          </div>
-        </AboutPhoto>
+
+            <div className="about-saisei-sheet__content about-photo__center about-heading">
+              <div className="about-symbol__glyphs">
+                <Kanji which="sai" />
+                <Kanji which="sei" />
+              </div>
+              <p className="t-label">{aboutPage.symbolLabel || philosophy.symbol.label}</p>
+              <h2 id="symbol-title" className="about-title">
+                {aboutPage.symbolTitle || "A return to yourself."}
+              </h2>
+              <div className="about-symbol__paragraphs">
+                {symbolParagraphs.length > 0 ? (
+                  symbolParagraphs.map((para, idx) => (
+                    <p key={idx} className="about-copy">
+                      {para}
+                    </p>
+                  ))
+                ) : (
+                  <>
+                    <p className="about-copy">Saisei is the Japanese word for renewal and regeneration.</p>
+                    <p className="about-copy">
+                      At NURÍON, we believe that taking care of yourself should feel like coming back to yourself.
+                    </p>
+                    <p className="about-copy">
+                      Through personalised care, advanced treatments and thoughtful wellness experiences, we help you look
+                      good, feel better and reconnect with yourself.
+                    </p>
+                    <p className="about-copy">Renewal is at the heart of everything we do.</p>
+                  </>
+                )}
+              </div>
+              <Button tone="yellow" href="/lounge">
+                Explore The Lounge
+              </Button>
+            </div>
+          </section>
+        </div>
 
         <Principles />
 

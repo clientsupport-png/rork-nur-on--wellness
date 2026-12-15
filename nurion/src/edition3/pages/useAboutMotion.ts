@@ -18,6 +18,10 @@ export function useAboutMotion() {
     if (!container || reduce || short) return;
 
     const hero = container.querySelector<HTMLElement>("[data-about-backdrop='hero']");
+    const ethosDeck = container.querySelector<HTMLElement>("[data-about-ethos-deck]");
+    const saiseiSheet = container.querySelector<HTMLElement>("[data-about-saisei-sheet]");
+    let saiseiTop = 0;
+    let lastOverlap = "";
     const scenes = Array.from(container.querySelectorAll<HTMLElement>("[data-about-motion]"), (node) => ({
       node,
       kind: node.dataset.aboutMotion,
@@ -31,8 +35,18 @@ export function useAboutMotion() {
     const stop = page.follow({
       measure() {
         for (const scene of scenes) scene.top = scene.measureNode.getBoundingClientRect().top + page.y;
+        if (saiseiSheet) saiseiTop = saiseiSheet.getBoundingClientRect().top + page.y;
       },
       frame(y) {
+        if (ethosDeck && saiseiSheet) {
+          const vh = Math.max(1, page.height);
+          const overlap = easeBetween((y + vh - saiseiTop) / vh, 0, 1);
+          const overlapKey = overlap.toFixed(3);
+          if (overlapKey !== lastOverlap) {
+            lastOverlap = overlapKey;
+            ethosDeck.style.setProperty("--about-overlap", overlapKey);
+          }
+        }
         for (const scene of scenes) {
           const relative = (y - scene.top) / Math.max(1, page.height);
           const { node, kind, index, words } = scene;
@@ -62,6 +76,7 @@ export function useAboutMotion() {
     return () => {
       stop();
       hero?.style.removeProperty("--about-progress");
+      ethosDeck?.style.removeProperty("--about-overlap");
       for (const { node, words } of scenes) {
         node.style.removeProperty("--about-progress");
         words.forEach((word) => word.style.removeProperty("--about-word-spread"));
