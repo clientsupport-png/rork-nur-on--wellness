@@ -13,6 +13,7 @@ import { useE3Booking } from "../components/E3BookingContext";
 import { E3Footer } from "../components/E3Footer";
 import { E3Header } from "../components/E3Header";
 import { E3StickyOverlapDeck } from "../components/E3StickyOverlapDeck";
+import { E3BelongContactSection } from "../sections/E3BelongContactSection";
 import { E3EightAreasSection } from "../sections/E3EightAreasSection";
 import { E3FavouritePairingsSection } from "../sections/E3FavouritePairingsSection";
 import { E3GuestStoriesSection } from "../sections/E3GuestStoriesSection";
@@ -77,6 +78,7 @@ export function E3Home() {
           <Hour />
           <E3GuestStoriesSection />
           <E3EnvironmentSection />
+          <E3BelongContactSection onOpenBooking={() => openBooking()} />
           <Finale />
         </main>
         <E3Footer onOpenBooking={() => openBooking()} />

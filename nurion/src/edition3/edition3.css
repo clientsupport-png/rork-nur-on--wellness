@@ -6233,6 +6233,600 @@ a.e3-chip:hover {
   }
 }
 
+/* ============================================================================
+   Edition 3 "BELONG / JOURNAL + CONTACT US" Closing Editorial Section
+   Placed directly after Inside NURION with Transition #8 (Opposing Book-Spread
+   Monograph Open + Map Pin Drop).
+   ============================================================================ */
+
+.e3-bcontact,
+.water-scroll .home-main > section.e3-bcontact[data-scene="daylight"] {
+  --e3-enter: 1;
+  position: relative;
+  background: #ffffff;
+  color: #341f12;
+  padding-block: clamp(3.5rem, 6.5vw, 5.75rem) clamp(3.25rem, 5.5vw, 4.75rem);
+}
+
+.e3-bcontact__wrap {
+  width: 100%;
+  max-width: 1220px;
+  margin-inline: auto;
+  padding-inline: max(clamp(1.25rem, 3.8vw, 3rem), env(safe-area-inset-left));
+}
+
+/* Top Dual Promo Cards (Transition #8: Opposing Book-Spread Monograph Open) */
+.e3-bcontact__promos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 22px);
+  perspective: 1600px;
+}
+
+.e3-bcontact__promo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 28px;
+  min-height: clamp(270px, 24vw, 310px);
+  padding: clamp(28px, 3.4vw, 44px);
+  border-radius: 24px;
+  will-change: transform, opacity;
+}
+
+.e3-bcontact__promo--dark {
+  background: #4b2819;
+  color: #faf6f0;
+  box-shadow: 0 22px 54px rgba(59, 30, 18, 0.16);
+  transform: translate3d(calc((1 - var(--e3-enter, 1)) * -30px), 0, 0)
+    rotateY(calc((1 - var(--e3-enter, 1)) * 5deg));
+  transform-origin: 100% 50%;
+  opacity: calc(0.28 + var(--e3-enter, 1) * 0.72);
+}
+
+.e3-bcontact__promo--light {
+  background: #f3efe9;
+  color: #341f12;
+  border: 1px solid rgba(59, 36, 20, 0.05);
+  transform: translate3d(calc((1 - var(--e3-enter, 1)) * 30px), 0, 0)
+    rotateY(calc((1 - var(--e3-enter, 1)) * -5deg));
+  transform-origin: 0% 50%;
+  opacity: calc(0.28 + var(--e3-enter, 1) * 0.72);
+}
+
+.e3-bcontact__promo-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.e3-bcontact__promo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-family: var(--e3-font-sans);
+  font-size: 0.67rem;
+  font-weight: 500;
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
+}
+
+.e3-bcontact__promo-pill--dark {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(250, 244, 236, 0.9);
+}
+
+.e3-bcontact__promo-pill--light {
+  background: #ffffff;
+  color: #3b2414;
+  box-shadow: 0 4px 14px rgba(59, 36, 20, 0.05);
+}
+
+.e3-bcontact__promo-title {
+  margin: 4px 0 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.45rem, 2.25vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.e3-bcontact__promo--dark .e3-bcontact__promo-title {
+  color: #ffffff;
+}
+
+.e3-bcontact__promo--light .e3-bcontact__promo-title {
+  color: #341f12;
+}
+
+.e3-bcontact__promo-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.e3-bcontact__promo-accent--gold {
+  color: #edd99e;
+}
+
+.e3-bcontact__promo-accent--clay {
+  color: #8b5639;
+}
+
+.e3-bcontact__promo-copy {
+  margin: 0;
+  max-width: 44ch;
+  font-family: var(--e3-font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.58;
+}
+
+.e3-bcontact__promo--dark .e3-bcontact__promo-copy {
+  color: rgba(250, 244, 236, 0.84);
+}
+
+.e3-bcontact__promo--light .e3-bcontact__promo-copy {
+  color: #543a29;
+}
+
+/* Shared Pill CTA Buttons with Embedded Arrow Circle */
+.e3-bcontact__pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  border: 0;
+  text-decoration: none;
+  font-family: var(--e3-font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 200ms var(--e3-ease),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.e3-bcontact__pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+.e3-bcontact__pill-btn--gold {
+  background: #edd99e;
+  color: #341f12;
+}
+
+.e3-bcontact__pill-btn--gold:hover {
+  background: #f3e2b0;
+}
+
+.e3-bcontact__pill-btn--white {
+  background: #ffffff;
+  color: #341f12;
+  box-shadow: 0 8px 22px rgba(59, 36, 20, 0.08);
+}
+
+.e3-bcontact__pill-btn--white:hover {
+  background: #fdfbf8;
+  box-shadow: 0 12px 28px rgba(59, 36, 20, 0.12);
+}
+
+.e3-bcontact__pill-btn--dark {
+  background: #472518;
+  color: #faf6f0;
+  box-shadow: 0 12px 26px rgba(59, 36, 20, 0.18);
+}
+
+.e3-bcontact__pill-btn--dark:hover {
+  background: #33190f;
+}
+
+.e3-bcontact__pill-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.e3-bcontact__pill-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 200ms var(--e3-ease);
+}
+
+.e3-bcontact__pill-btn:hover .e3-bcontact__pill-circle {
+  transform: translateX(2px);
+}
+
+.e3-bcontact__pill-circle--dark {
+  background: #472518;
+  color: #faf6f0;
+}
+
+.e3-bcontact__pill-circle--gold {
+  background: #edd99e;
+  color: #341f12;
+}
+
+/* Lower Contact Block */
+.e3-bcontact__block {
+  margin-top: clamp(3.5rem, 6.5vw, 5.5rem);
+  outline: none;
+}
+
+.e3-bcontact__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.e3-bcontact__head-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.e3-bcontact__eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #f3efe9;
+  font-family: var(--e3-font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
+  color: #3b2414;
+}
+
+.e3-bcontact__title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(2.65rem, 5.2vw, 4.35rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #341f12;
+}
+
+.e3-bcontact__title-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #8b5639;
+  letter-spacing: -0.015em;
+}
+
+.e3-bcontact__aside {
+  margin: 0;
+  max-width: 30ch;
+  text-align: right;
+  font-family: var(--e3-font-sans);
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.56;
+  color: #543a29;
+}
+
+/* Split Form + Map Grid */
+.e3-bcontact__grid {
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 22px);
+  align-items: stretch;
+}
+
+.e3-bcontact__form-card {
+  background: #f3efe9;
+  border-radius: 24px;
+  border: 1px solid rgba(59, 36, 20, 0.05);
+  padding: clamp(24px, 2.8vw, 34px);
+}
+
+.e3-bcontact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.e3-bcontact__row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.e3-bcontact__field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.e3-bcontact__label {
+  font-family: var(--e3-font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #4b3121;
+}
+
+.e3-bcontact__input,
+.e3-bcontact__select,
+.e3-bcontact__textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(59, 36, 20, 0.08);
+  background: #ffffff;
+  color: #341f12;
+  font-family: var(--e3-font-sans);
+  font-size: 0.88rem;
+  font-weight: 400;
+  padding: 12px 14px;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.e3-bcontact__input::placeholder,
+.e3-bcontact__textarea::placeholder {
+  color: #9e8a7b;
+}
+
+.e3-bcontact__input:focus,
+.e3-bcontact__select:focus,
+.e3-bcontact__textarea:focus {
+  border-color: #8b5639;
+  box-shadow: 0 0 0 3px rgba(139, 86, 57, 0.14);
+}
+
+.e3-bcontact__select:disabled {
+  color: #8c7869;
+  background: rgba(255, 255, 255, 0.78);
+  cursor: not-allowed;
+}
+
+.e3-bcontact__textarea {
+  resize: vertical;
+  min-height: 92px;
+}
+
+.e3-bcontact__error {
+  font-family: var(--e3-font-sans);
+  font-size: 0.74rem;
+  color: #a33326;
+}
+
+.e3-bcontact__submit-row {
+  margin-top: 4px;
+}
+
+.e3-bcontact__sent {
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
+  padding: 12px;
+}
+
+.e3-bcontact__sent-icon {
+  color: #472518;
+}
+
+.e3-bcontact__sent-title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: #341f12;
+}
+
+.e3-bcontact__sent-copy {
+  margin: 0 0 8px;
+  max-width: 42ch;
+  font-family: var(--e3-font-sans);
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #543a29;
+}
+
+/* Stylized Sector 12B Dwarka Map Card */
+.e3-bcontact__map-card {
+  position: relative;
+  min-height: 410px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #ece6de;
+  border: 1px solid rgba(59, 36, 20, 0.06);
+}
+
+.e3-bcontact__map-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.e3-bcontact__map-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 250, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 6px 18px rgba(59, 36, 20, 0.08);
+  font-family: var(--e3-font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #3b2414;
+}
+
+.e3-bcontact__map-pin-wrap {
+  position: absolute;
+  top: 41%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.e3-bcontact__map-label {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(59, 36, 20, 0.12);
+  font-family: var(--e3-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #341f12;
+}
+
+.e3-bcontact__map-pin {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  background: #472518;
+  transform: rotate(-45deg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(42, 20, 10, 0.3);
+}
+
+.e3-bcontact__map-pin-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #faf6f0;
+}
+
+.e3-bcontact__map-cta {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2;
+}
+
+/* Bottom 3-Column Concierge Strip */
+.e3-bcontact__info-row {
+  margin-top: clamp(2.75rem, 5vw, 4rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  text-align: center;
+}
+
+.e3-bcontact__info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.e3-bcontact__info-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: #f3efe9;
+  color: #4b3121;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.e3-bcontact__info-title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #341f12;
+}
+
+.e3-bcontact__info-val {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.84rem;
+  font-weight: 400;
+  color: #543a29;
+  text-decoration: none;
+}
+
+.e3-bcontact__info-val:hover {
+  color: #341f12;
+}
+
+.e3-bcontact__info-link {
+  font-family: var(--e3-font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #543a29;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.e3-bcontact__info-link:hover {
+  color: #341f12;
+}
+
+@media (max-width: 960px) {
+  .e3-bcontact__promos,
+  .e3-bcontact__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .e3-bcontact__aside {
+    text-align: left;
+  }
+
+  .e3-bcontact__map-card {
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 640px) {
+  .e3-bcontact__row,
+  .e3-bcontact__info-row {
+    grid-template-columns: 1fr;
+  }
+
+  .e3-bcontact__info-row {
+    gap: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-bcontact__promo--dark,
+  .e3-bcontact__promo--light {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .e3-hero--showcase .e3-hero__media,
   .e3-hero--showcase .e3-hero__stage,
