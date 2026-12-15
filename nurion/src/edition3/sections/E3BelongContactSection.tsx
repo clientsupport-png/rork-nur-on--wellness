@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Clock, Mail, Phone } from "lucide-react";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { useContent } from "@/cms/public";
@@ -8,11 +8,12 @@ import { loungeDetails } from "@/content/brand";
 import { bookPage } from "@/content/visit";
 import { CONTACT_FORM_ID, contactInterest } from "@/lib/contactLink";
 
+import { E3MembershipModal } from "../components/E3MembershipModal";
 import { e3Catalogue } from "../data";
 import { useSectionScrollProgress } from "../motion/useSectionScrollProgress";
 
 interface E3BelongContactSectionProps {
-  onOpenBooking: () => void;
+  onOpenBooking?: () => void;
 }
 
 const MAPS_QUERY = "Sector 12B, Dwarka, New Delhi";
@@ -25,8 +26,9 @@ const MAPS_DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=
  * 2) "BEGIN WITH A CONVERSATION — Contact us." form + custom Sector 12B Dwarka map
  * 3) Three-column concierge strip (Call/WhatsApp, Opening hours, Write to us)
  */
-export function E3BelongContactSection({ onOpenBooking }: E3BelongContactSectionProps) {
+export function E3BelongContactSection(_props: E3BelongContactSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [membershipOpen, setMembershipOpen] = useState(false);
   useSectionScrollProgress(sectionRef, { enterOffset: 0.08, enterSpan: 0.84 });
 
   const footer = useContent("footer");
@@ -96,7 +98,7 @@ export function E3BelongContactSection({ onOpenBooking }: E3BelongContactSection
             <button
               type="button"
               className="e3-bcontact__pill-btn e3-bcontact__pill-btn--gold"
-              onClick={onOpenBooking}
+              onClick={() => setMembershipOpen(true)}
             >
               <span>Become a member</span>
               <span className="e3-bcontact__pill-circle e3-bcontact__pill-circle--dark" aria-hidden="true">
@@ -387,6 +389,8 @@ export function E3BelongContactSection({ onOpenBooking }: E3BelongContactSection
           </div>
         </div>
       </div>
+
+      <E3MembershipModal open={membershipOpen} onClose={() => setMembershipOpen(false)} />
     </section>
   );
 }

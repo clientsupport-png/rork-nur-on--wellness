@@ -7518,3 +7518,99 @@ a.e3-chip:hover {
     border-radius: 22px;
   }
 }
+
+/* ============================================================================
+   Edition 3 Dedicated Membership Enquiry Modal ("Belong to NURION")
+   ============================================================================ */
+
+.e3-modal--membership {
+  max-width: 660px;
+}
+
+.e3-membership__header {
+  margin-bottom: 18px;
+}
+
+.e3-membership__title {
+  font-size: clamp(26px, 3.2vw, 33px);
+}
+
+.e3-membership__title-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #8b5639;
+}
+
+.e3-membership__perks {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.e3-membership__perk {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(75, 40, 25, 0.07);
+  border: 1px solid rgba(75, 40, 25, 0.11);
+  font-family: var(--e3-font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #4b2819;
+}
+
+.e3-membership__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.e3-membership__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  padding: 7px 13px;
+}
+
+.e3-membership__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.e3-membership__sent {
+  padding: 22px 6px 10px;
+  text-align: center;
+}
+
+.e3-membership__sent-title {
+  font-size: 30px;
+  margin: 0 0 8px;
+  color: var(--e3-fg);
+}
+
+.e3-membership__sent-copy {
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--e3-muted);
+  margin: 0 auto 22px;
+  max-width: 440px;
+}
+
+.e3-membership__sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
