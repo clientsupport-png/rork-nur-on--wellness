@@ -12,11 +12,12 @@ import { experience, useExperience } from "@/state/experience";
 import { useE3Booking } from "../components/E3BookingContext";
 import { E3Footer } from "../components/E3Footer";
 import { E3Header } from "../components/E3Header";
+import { E3StickyOverlapDeck } from "../components/E3StickyOverlapDeck";
 import { E3ContactSection } from "../sections/E3ContactSection";
 import { E3Hero } from "../sections/E3Hero";
 import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
 import { E3JournalSection } from "../sections/E3JournalSection";
-import { E3MenuSection } from "../sections/E3MenuSection";
+import { E3NurionMenuSection } from "../sections/E3NurionMenuSection";
 import { E3PopularServices } from "../sections/E3PopularServices";
 import { E3SaiseiSection } from "../sections/E3SaiseiSection";
 import { E3StoriesSection } from "../sections/E3StoriesSection";
@@ -64,9 +65,11 @@ export function E3Home() {
       <WaterScroll variant="home" inert={phase !== "ready"}>
         <main id="main" className="home-main">
           <E3Hero onOpenBooking={() => openBooking()} />
-          <E3SaiseiSection onOpenBooking={() => openBooking()} />
-          <E3PopularServices />
-          <E3MenuSection />
+          <E3StickyOverlapDeck
+            saisei={<E3SaiseiSection onOpenBooking={() => openBooking()} />}
+            menu={<E3NurionMenuSection />}
+            next={<E3PopularServices />}
+          />
           <Hour />
           <E3EnvironmentSection />
           <E3StoriesSection />

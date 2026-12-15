@@ -3081,6 +3081,559 @@ a.e3-chip:hover {
 }
 
 /* ============================================================================
+   Edition 3 "THE NURION MENU" 3-Card Interactive Showcase
+   Warm sunlit champagne wash top-left, pill eyebrow + mixed serif/sans heading,
+   and 3 equal-height rounded cards (Summary, Active Category Visual, Fanned Stack).
+   ============================================================================ */
+
+.e3-nmenu,
+.water-scroll .home-main > section.e3-nmenu[data-scene="daylight"] {
+  position: relative;
+  overflow: hidden;
+  background-color: #f1e9df;
+  background-image:
+    radial-gradient(50% 68% at 4% 12%, rgba(245, 225, 162, 0.74) 0%, rgba(245, 225, 162, 0) 68%),
+    radial-gradient(46% 58% at 96% 88%, rgba(232, 217, 200, 0.6) 0%, rgba(232, 217, 200, 0) 72%);
+  color: #3b2414;
+  padding-block: clamp(3.5rem, 7vw, 5.75rem);
+}
+
+.e3-nmenu__wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: max(clamp(1.25rem, 3.8vw, 3rem), env(safe-area-inset-left));
+}
+
+.e3-nmenu__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+}
+
+.e3-nmenu__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(59, 36, 20, 0.055);
+  font-family: var(--e3-font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3b2414;
+}
+
+.e3-nmenu__title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.75rem, 3.2vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  color: #3b2414;
+}
+
+.e3-nmenu__title-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: #8b5639;
+  letter-spacing: -0.01em;
+}
+
+.e3-nmenu__grid {
+  margin-top: clamp(2rem, 3.8vw, 2.75rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 20px);
+  align-items: stretch;
+}
+
+.e3-nmenu__card {
+  position: relative;
+  border-radius: 24px;
+  min-height: clamp(390px, 34vw, 465px);
+  box-shadow: 0 18px 46px rgba(59, 36, 20, 0.065);
+}
+
+/* Card 1: Left Summary Card */
+.e3-nmenu__card--intro {
+  background: #faf5ee;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  padding: clamp(26px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.e3-nmenu__icon-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.35px solid #3b2414;
+  color: #3b2414;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.e3-nmenu__lead {
+  margin: 34px 0 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(0.95rem, 1.12vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.56;
+  color: #3b2414;
+}
+
+.e3-nmenu__checks {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.e3-nmenu__check-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--e3-font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #3b2414;
+}
+
+.e3-nmenu__cta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.e3-nmenu__cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding-inline: 28px;
+  border-radius: 999px;
+  background: #482a1c;
+  color: #faf8f3;
+  font-family: var(--e3-font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    transform 180ms var(--e3-ease);
+}
+
+.e3-nmenu__cta-pill:hover {
+  background: #331c12;
+  transform: translateY(-1px);
+}
+
+.e3-nmenu__cta-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  background: #482a1c;
+  color: #faf8f3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition:
+    background-color 180ms ease,
+    transform 180ms var(--e3-ease);
+}
+
+.e3-nmenu__cta-circle:hover {
+  background: #331c12;
+  transform: translate(1px, -1px);
+}
+
+/* Card 2: Center Full-Bleed Visual Card */
+.e3-nmenu__card--visual {
+  display: block;
+  overflow: hidden;
+  background: #2b1a10;
+  text-decoration: none;
+}
+
+.e3-nmenu__visual-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 580ms var(--e3-ease),
+    transform 720ms var(--e3-ease);
+}
+
+.e3-nmenu__visual-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.e3-nmenu__card--visual:hover .e3-nmenu__visual-img.is-active {
+  transform: scale(1.03);
+}
+
+.e3-nmenu__visual-pill {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 11px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(242, 232, 220, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  color: #2c190f;
+  animation: e3-hero-card-in 420ms var(--e3-ease) both;
+}
+
+.e3-nmenu__visual-num {
+  font-family: var(--e3-font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.82;
+}
+
+.e3-nmenu__visual-name {
+  font-family: var(--e3-font-sans);
+  font-size: 1.42rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+/* Card 3: Right Interactive 3-Photo Fanned Stack Card */
+.e3-nmenu__card--stack {
+  background: #f6efe7;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  padding: clamp(26px, 2.6vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.e3-nmenu__fan {
+  position: relative;
+  height: clamp(190px, 18vw, 235px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.e3-nmenu__fan-item {
+  position: absolute;
+  width: clamp(114px, 11vw, 148px);
+  aspect-ratio: 3 / 3.7;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #d9cbb9;
+  box-shadow: 0 14px 30px rgba(34, 19, 10, 0.22);
+  cursor: pointer;
+  transition:
+    transform 360ms var(--e3-ease),
+    box-shadow 320ms var(--e3-ease),
+    z-index 0s;
+}
+
+.e3-nmenu__fan-item--0 {
+  transform: translateX(-62%) translateY(4px) rotate(-8deg);
+  z-index: 1;
+}
+
+.e3-nmenu__fan-item--1 {
+  transform: translateX(0%) translateY(-4px) rotate(-1deg);
+  z-index: 2;
+}
+
+.e3-nmenu__fan-item--2 {
+  transform: translateX(62%) translateY(6px) rotate(9deg);
+  z-index: 3;
+}
+
+.e3-nmenu__fan-item--0:hover {
+  transform: translateX(-64%) translateY(-8px) rotate(-6deg) scale(1.04);
+  z-index: 5;
+  box-shadow: 0 20px 38px rgba(34, 19, 10, 0.3);
+}
+
+.e3-nmenu__fan-item--1:hover {
+  transform: translateX(0%) translateY(-14px) rotate(0deg) scale(1.04);
+  z-index: 5;
+  box-shadow: 0 20px 38px rgba(34, 19, 10, 0.3);
+}
+
+.e3-nmenu__fan-item--2:hover {
+  transform: translateX(64%) translateY(-6px) rotate(7deg) scale(1.04);
+  z-index: 5;
+  box-shadow: 0 20px 38px rgba(34, 19, 10, 0.3);
+}
+
+.e3-nmenu__fan-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.e3-nmenu__stack-copy {
+  padding-top: 6px;
+}
+
+.e3-nmenu__stack-desc {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(0.95rem, 1.08vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.56;
+  color: #3b2414;
+  animation: e3-hero-card-in 420ms var(--e3-ease) both;
+}
+
+@media (max-width: 1024px) {
+  .e3-nmenu__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .e3-nmenu__card--stack {
+    grid-column: 1 / -1;
+    min-height: 320px;
+  }
+}
+
+@media (max-width: 720px) {
+  .e3-nmenu__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .e3-nmenu__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .e3-nmenu__card {
+    min-height: 340px;
+  }
+
+  .e3-nmenu__card--visual {
+    min-height: 380px;
+  }
+
+  .e3-nmenu__fan {
+    height: 190px;
+  }
+
+  .e3-nmenu__fan-item {
+    width: 112px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-nmenu__visual-img,
+  .e3-nmenu__visual-pill,
+  .e3-nmenu__fan-item,
+  .e3-nmenu__stack-desc {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+   Edition 3 Sticky Background & Section Overlapping Reveal
+   Pins Saisei sunlit water statement in the background while "THE NURION MENU"
+   glides up and overlaps it, then pins "THE NURION MENU" on desktop while the
+   following section overlaps it cleanly.
+   ============================================================================ */
+
+.e3-sticky-deck {
+  --e3-p1: 0;
+  --e3-p1-enter: 1;
+  --e3-p2: 0;
+  position: relative;
+  isolation: isolate;
+}
+
+.e3-sticky-anchor {
+  display: block;
+  position: relative;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  scroll-margin-top: 0;
+}
+
+/* Layer 1: Sticky Saisei background */
+.e3-sticky-deck > .e3-saisei {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  min-height: 100svh;
+  background-color: #e9dcc9;
+}
+
+.e3-sticky-deck > .e3-saisei .e3-saisei__stage {
+  flex: 1 0 auto;
+  transform: translate3d(0, calc(var(--e3-p1, 0) * -28px), 0)
+    scale(calc(1 - var(--e3-p1, 0) * 0.055));
+  opacity: calc(1 - var(--e3-p1, 0) * 0.44);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-saisei .e3-saisei__marquee {
+  opacity: calc(1 - var(--e3-p1, 0) * 0.55);
+  will-change: opacity;
+}
+
+.e3-saisei__depth-scrim,
+.e3-nmenu__depth-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 110% 80% at 50% 0%,
+    rgba(36, 22, 13, 0.72) 0%,
+    rgba(36, 22, 13, 0.94) 100%
+  );
+  opacity: 0;
+  will-change: opacity;
+}
+
+.e3-saisei__depth-scrim {
+  z-index: 4;
+  opacity: calc(var(--e3-p1, 0) * 0.25);
+}
+
+.e3-nmenu__depth-scrim {
+  z-index: 5;
+  opacity: 0;
+}
+
+/* Layer 2: Overlapping "THE NURION MENU" sheet */
+.e3-sticky-deck > .e3-nmenu {
+  position: relative;
+  z-index: 2;
+  background-color: #f1e9df;
+  background-image:
+    radial-gradient(50% 68% at 4% 12%, rgba(245, 225, 162, 0.74) 0%, rgba(245, 225, 162, 0) 68%),
+    radial-gradient(46% 58% at 96% 88%, rgba(232, 217, 200, 0.6) 0%, rgba(232, 217, 200, 0) 72%);
+  border-top-left-radius: clamp(0px, calc((1 - var(--e3-p1, 0)) * 46px), 32px);
+  border-top-right-radius: clamp(0px, calc((1 - var(--e3-p1, 0)) * 46px), 32px);
+  box-shadow:
+    0 -26px 68px rgba(59, 36, 20, calc(0.17 * (1 - var(--e3-p1, 0) * 0.45))),
+    inset 0 1px 0 rgba(255, 252, 246, 0.8);
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__head {
+  transform: translate3d(0, calc((1 - var(--e3-p1-enter, 1)) * 22px), 0);
+  opacity: calc(0.32 + var(--e3-p1-enter, 1) * 0.68);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__card--intro {
+  transform: translate3d(0, calc((1 - var(--e3-p1-enter, 1)) * 34px), 0)
+    scale(calc(0.965 + var(--e3-p1-enter, 1) * 0.035));
+  opacity: calc(0.4 + var(--e3-p1-enter, 1) * 0.6);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__card--visual {
+  transform: translate3d(0, calc((1 - var(--e3-p1-enter, 1)) * 50px), 0)
+    scale(calc(0.955 + var(--e3-p1-enter, 1) * 0.045));
+  opacity: calc(0.35 + var(--e3-p1-enter, 1) * 0.65);
+  will-change: transform, opacity;
+}
+
+.e3-sticky-deck > .e3-nmenu .e3-nmenu__card--stack {
+  transform: translate3d(0, calc((1 - var(--e3-p1-enter, 1)) * 66px), 0)
+    scale(calc(0.945 + var(--e3-p1-enter, 1) * 0.055));
+  opacity: calc(0.3 + var(--e3-p1-enter, 1) * 0.7);
+  will-change: transform, opacity;
+}
+
+/* Layer 3: Following Popular Services section */
+.e3-sticky-deck > .popular {
+  position: relative;
+  z-index: 3;
+  background: var(--bg);
+}
+
+/* Desktop: Menu also acts as a sticky background while Popular Services overlaps it */
+@media (min-width: 1025px) {
+  .e3-sticky-deck > .e3-nmenu {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+  }
+
+  .e3-sticky-deck > .e3-nmenu .e3-nmenu__wrap {
+    transform: translate3d(0, calc(var(--e3-p2, 0) * -24px), 0)
+      scale(calc(1 - var(--e3-p2, 0) * 0.045));
+    opacity: calc(1 - var(--e3-p2, 0) * 0.4);
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  .e3-sticky-deck > .e3-nmenu .e3-nmenu__depth-scrim {
+    opacity: calc(var(--e3-p2, 0) * 0.22);
+  }
+
+  .e3-sticky-deck > .popular {
+    border-top-left-radius: clamp(0px, calc((1 - var(--e3-p2, 0)) * 46px), 32px);
+    border-top-right-radius: clamp(0px, calc((1 - var(--e3-p2, 0)) * 46px), 32px);
+    box-shadow:
+      0 -24px 60px rgba(59, 36, 20, calc(0.14 * (1 - var(--e3-p2, 0) * 0.5))),
+      inset 0 1px 0 rgba(255, 252, 246, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-sticky-deck > .e3-saisei .e3-saisei__stage,
+  .e3-sticky-deck > .e3-saisei .e3-saisei__marquee,
+  .e3-sticky-deck > .e3-nmenu .e3-nmenu__head,
+  .e3-sticky-deck > .e3-nmenu .e3-nmenu__card,
+  .e3-sticky-deck > .e3-nmenu .e3-nmenu__wrap {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .e3-saisei__depth-scrim,
+  .e3-nmenu__depth-scrim {
+    opacity: 0 !important;
+  }
+}
+
+/* ============================================================================
    NURÍON Subtle Editorial Motion Layer
    - E3ScrambleText (calm editorial letter-settle, zero layout shift)
    - E3ScatterHeading (scroll-assembled & reveal-assembled scatter words)

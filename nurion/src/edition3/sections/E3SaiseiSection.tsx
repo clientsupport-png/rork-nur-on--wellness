@@ -141,13 +141,13 @@ function SunlitCausticsCanvas() {
 export function E3SaiseiSection({ onOpenBooking }: E3SaiseiSectionProps) {
   return (
     <section
-      id="philosophy"
       className="e3-saisei is-opaque"
       data-scene="daylight"
       aria-labelledby="saisei-statement-heading"
     >
       <SunlitCausticsCanvas />
       <div className="e3-saisei__veil" aria-hidden="true" />
+      <div className="e3-saisei__depth-scrim" aria-hidden="true" />
 
       <div className="e3-saisei__stage">
         <Emblem className="e3-saisei__watermark" />
