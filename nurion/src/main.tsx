@@ -1,13 +1,9 @@
-import "@fontsource/dm-serif-display/400.css";
-import "@fontsource/dm-serif-display/400-italic.css";
+import "@fontsource/poppins/300.css";
+import "@fontsource/poppins/300-italic.css";
 import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
-import "@fontsource/poppins/600.css";
-import "@fontsource/cormorant-garamond/400.css";
-import "@fontsource/cormorant-garamond/400-italic.css";
-import "@fontsource/cormorant-garamond/500.css";
-import "@fontsource-variable/instrument-sans";
-import "@fontsource-variable/dm-sans";
+import "@fontsource/dm-serif-display/400-italic.css";
+import "@fontsource/dm-serif-display/400.css";
 import "lenis/dist/lenis.css";
 
 import "./index.css";

@@ -11,7 +11,7 @@ html[data-site-edition="edition3"] {
   --e3-bg-deep: #eae1d5;
   --e3-surface: #fffdf9;
   --e3-fg: #3b2414;
-  --e3-body: #2c1a0e;
+  --e3-body: #3b2414;
   --e3-muted: #65493a;
   --e3-subtle: #8b6a58;
   --e3-clay: #9a6452;
@@ -21,7 +21,7 @@ html[data-site-edition="edition3"] {
   --e3-brand-hover: #26160b;
   --e3-brand-strong: #26160b;
   --e3-brand-soft: #f3eae0;
-  --e3-logo-brown: #21140e;
+  --e3-logo-brown: #3b2414;
   --e3-gold: #f4e1a7;
   --e3-gold-sheen: #f4e1a7;
   --e3-gold-muted: #d6ba78;
@@ -32,8 +32,8 @@ html[data-site-edition="edition3"] {
   --e3-header-h: 78px;
   --nav-h: 78px;
   --masthead-h: 78px;
-  --e3-font-serif: "DM Serif Display", "Cormorant Garamond", Georgia, serif;
-  --e3-font-sans: "Instrument Sans Variable", "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --e3-font-serif: "DM Serif Display", Georgia, serif;
+  --e3-font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --e3-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -8212,4 +8212,270 @@ a.e3-chip:hover {
     white-space: normal;
     text-align: left;
   }
+}
+
+/* ============================================================================
+   NURION Global Typography System (Poppins 300/400/500 + DM Serif Display Italic)
+   - Headlines & body: Poppins Light (300)
+   - Labels, buttons, captions, nav: Poppins Regular (400)
+   - Wordmark & sparse bold lead-ins: Poppins Medium (500)
+   - Accent phrase inside headlines ONLY: DM Serif Display Italic (400)
+   - Colours: #3B2414 on light, #FAF8F3 on dark, #9A6452 accent on light, #F4E1A7 on dark
+   - Sentence case everywhere; uppercase strictly for small labels (13px, 0.2em tracking)
+   ============================================================================ */
+
+html[data-site-edition="edition3"],
+html[data-site-edition="edition3"] body,
+.e3-root {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 300;
+  font-size: clamp(15.5px, 1.05vw, 17px);
+  line-height: 1.6;
+  color: #3b2414;
+}
+
+/* Upright headlines across the entire site use Poppins Light (300), never upright serif */
+.e3-root .e3-serif,
+.e3-root .e3-h2,
+.e3-root .e3-page-h1,
+.e3-root .e3-card__title,
+.e3-root .e3-mega__heading,
+.e3-root .e3-glass-title,
+.e3-root .e3-faq-q,
+.e3-root .e3-lounge-film__stage-line,
+.e3-root h1,
+.e3-root h2,
+.e3-root h3,
+.e3-root h4 {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 300;
+  text-transform: none;
+}
+
+/* Hero headlines: 84px on desktop, Light (300), tight leading & slightly tightened tracking */
+.e3-root .e3-hero__headline {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(42px, 5.8vw, 84px);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: #faf8f3;
+}
+
+.e3-root .e3-page-h1 {
+  font-size: clamp(40px, 5.4vw, 80px);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.026em;
+  text-transform: none;
+}
+
+/* Section headlines: 44px on desktop, Light (300) */
+.e3-root .e3-h2,
+.e3-root .e3-svc-group__title,
+.e3-root .e3-glass-title {
+  font-size: clamp(30px, 3.2vw, 44px);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+/* Feature band headlines: 56px to 64px on desktop, Light (300) */
+.e3-root .e3-nmenu__title,
+.e3-root .e3-areas__title,
+.e3-root .e3-method__title,
+.e3-root .e3-pairings__title,
+.e3-root .e3-tech__title,
+.e3-root .e3-gstories__title,
+.e3-root .e3-bcontact__title,
+.e3-root .e3-svc-conv__title,
+.e3-root .e3-svc-before__title {
+  font-size: clamp(36px, 4.2vw, 60px);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.024em;
+}
+
+.e3-root .e3-saisei__headline {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* Card titles: 24px Light (300); feature cards: 28px Light (300) */
+.e3-root .e3-card__title,
+.e3-root .e3-svc-card__title,
+.e3-root .e3-method__card-title,
+.e3-root .e3-areas__card-title,
+.e3-root .e3-bcontact__info-title,
+.e3-root .e3-svc-before__step-title {
+  font-size: clamp(20px, 1.7vw, 24px);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.e3-root .e3-hero__card-title,
+.e3-root .e3-nmenu__feat-title,
+.e3-root .e3-pairings__card-title,
+.e3-root .e3-tech__slide-name,
+.e3-root .e3-bcontact__promo-title,
+.e3-root .e3-svc-callout__title {
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+}
+
+/* Body copy (17px Light) & Small body / card descriptions (15-16px Light) */
+.e3-root .e3-hero__paragraph,
+.e3-root .e3-nmenu__intro-text,
+.e3-root .e3-tech__intro,
+.e3-root .e3-svc-conv__sub {
+  font-size: clamp(15.5px, 1.08vw, 17px);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.e3-root .e3-card__text,
+.e3-root .e3-svc-card__desc,
+.e3-root .e3-svc-group__sub,
+.e3-root .e3-svc-before__step-desc,
+.e3-root .e3-svc-callout__body,
+.e3-root .e3-hero__card-text,
+.e3-root .e3-method__card-line,
+.e3-root .e3-areas__card-text,
+.e3-root .e3-pairings__card-line,
+.e3-root .e3-bcontact__promo-sub,
+.e3-root .e3-bcontact__sub,
+.e3-root .e3-faq-a {
+  font-size: clamp(14.5px, 1vw, 15.5px);
+  font-weight: 300;
+  line-height: 1.58;
+}
+
+/* Labels & eyebrows: 13px Regular (400), capitals, wide letter spacing (0.2em) */
+.e3-root .e3-eyebrow,
+.e3-root .e3-pill-eyebrow,
+.e3-root .e3-saisei__pill,
+.e3-root .e3-nmenu__label,
+.e3-root .e3-areas__label,
+.e3-root .e3-method__label,
+.e3-root .e3-pairings__label,
+.e3-root .e3-tech__label,
+.e3-root .e3-gstories__label,
+.e3-root .e3-bcontact__label,
+.e3-root .e3-svc-before__eyebrow,
+.e3-root .e3-svc-callout__eyebrow,
+.e3-root .e3-glass-eyebrow {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+/* Buttons & navigation: 15px Regular (400), sentence case */
+.e3-header .e3-nav__link,
+.e3-header .e3-btn,
+.e3-root .e3-btn,
+.e3-root .e3-svc-pill-btn,
+.e3-root .e3-saisei__btn,
+.e3-root .e3-nmenu__cta,
+.e3-root .e3-method__cta,
+.e3-root .e3-pairings__cta,
+.e3-root .e3-tech__cta,
+.e3-root .e3-bcontact__pill-btn,
+.e3-root .e3-filter-pill {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0.005em;
+}
+
+.e3-header .e3-nav__link {
+  font-size: 14.5px;
+}
+
+/* Captions & card links: Regular (400), clean sentence case */
+.e3-root .e3-svc-card__more,
+.e3-root .e3-svc-card__pill,
+.e3-root .e3-card__foot {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 400;
+}
+
+/* Wordmark & sparse bold lead-ins: Poppins Medium (500) */
+.e3-root .e3-metal-card__brand,
+.e3-root strong,
+.e3-root b {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-weight: 500;
+}
+
+/* DM Serif Display Italic — strictly the accent phrase in headlines, never a headline face */
+.e3-root .e3-hero__headline-accent,
+.e3-root .e3-svc-italic-gold,
+.e3-root .e3-bcontact__promo-accent {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #f4e1a7;
+}
+
+.e3-root .e3-hero__card-title em,
+.e3-root .e3-nmenu__title-accent,
+.e3-root .e3-areas__title-accent,
+.e3-root .e3-method__title-accent,
+.e3-root .e3-pairings__title-accent,
+.e3-root .e3-tech__title-accent,
+.e3-root .e3-gstories__title-accent,
+.e3-root .e3-bcontact__title-accent,
+.e3-root .e3-membership__title-accent,
+.e3-root .e3-svc-italic-clay,
+.e3-root .e3-svc-group__num {
+  font-family: "DM Serif Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #9a6452;
+}
+
+/* Exact surface text colours: deep brown (#3B2414) on light, cream (#FAF8F3) on dark */
+.e3-root .e3-svc-before,
+.e3-root .e3-svc-before__title,
+.e3-root .e3-svc-before__step-title,
+.e3-root .e3-svc-callout,
+.e3-root .e3-svc-callout__title,
+.e3-root .e3-footer {
+  color: #faf8f3;
+}
+
+.e3-root .e3-svc-before__eyebrow,
+.e3-root .e3-svc-callout__eyebrow,
+.e3-root .e3-svc-before__num {
+  color: rgba(244, 225, 167, 0.78);
+}
+
+.e3-root .e3-svc-before__dot {
+  background: #f4e1a7;
+}
+
+.e3-root .e3-svc-pill-btn--gold,
+.e3-root .e3-svc-pill-btn--dark .e3-svc-pill-btn__circle {
+  background: #f4e1a7;
+  color: #3b2414;
+}
+
+.e3-root .e3-svc-group__title,
+.e3-root .e3-svc-card,
+.e3-root .e3-svc-card__title,
+.e3-root .e3-svc-conv__title,
+.e3-root .e3-nmenu__title,
+.e3-root .e3-areas__title,
+.e3-root .e3-method__title,
+.e3-root .e3-pairings__title,
+.e3-root .e3-tech__title,
+.e3-root .e3-gstories__title,
+.e3-root .e3-bcontact__title {
+  color: #3b2414;
 }

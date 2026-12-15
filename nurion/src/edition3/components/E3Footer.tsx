@@ -1,7 +1,7 @@
 import { ArrowRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useContent } from "@/cms/public";
-import { brand, careNotice, imageryNotice, loungeDetails } from "@/content/brand";
+import { brand, careNotice, loungeDetails } from "@/content/brand";
 import { SHOW_JOURNAL_PAGE, SHOW_LOUNGE_PAGE } from "../featureFlags";
 import { E3BrandLogo } from "./E3BrandLogo";
 
@@ -23,7 +23,6 @@ const QUICK_LINKS: readonly ({ label: string; to: string } | { label: string; ac
 export function E3Footer({ onOpenBooking }: E3FooterProps) {
   const footer = useContent("footer");
   const navigation = useContent("navigation");
-  const notices = useContent("notices");
 
   const address = footer.visit[0]?.value || loungeDetails.address;
   const phoneDisplay = footer.phoneDisplay || loungeDetails.phoneDisplay;
@@ -202,13 +201,13 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
         <div className="e3-footer__bottom">
           <p
             style={{
-              fontSize: 12,
+              fontSize: 13,
               lineHeight: 1.65,
-              color: "rgba(250, 248, 243, 0.54)",
+              color: "rgba(250, 248, 243, 0.58)",
               margin: 0,
             }}
           >
-            {careNotice} {notices.imageryNotice || imageryNotice}
+            {careNotice}
           </p>
           <div
             style={{

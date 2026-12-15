@@ -374,7 +374,7 @@ export function E3BelongContactSection(_props: E3BelongContactSectionProps) {
                 <Clock size={16} strokeWidth={1.7} />
               </span>
               <h3 className="e3-bcontact__info-title">Opening hours</h3>
-              <p className="e3-bcontact__info-val">To be confirmed</p>
+              <p className="e3-bcontact__info-val">Daily, by appointment</p>
             </div>
 
             <div className="e3-bcontact__info-item">

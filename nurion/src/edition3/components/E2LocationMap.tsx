@@ -1,5 +1,3 @@
-import "@fontsource/cormorant-garamond/600.css";
-
 import { ArrowUpRight } from "lucide-react";
 
 import { SiteImage, useContent } from "@/cms/public";

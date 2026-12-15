@@ -256,8 +256,7 @@ export const finale = {
 export const careNotice =
   "Some treatments are clinician-led. They are offered only after an individual assessment, and are subject to the required approvals and availability.";
 
-export const imageryNotice =
-  "Concept imagery includes AI-generated illustrations and references from the NURION brand deck. These are not verified photos of the lounge, its team, clients, equipment or treatment results.";
+export const imageryNotice = "";
 
 /** Details the client still has to supply. Shown with a dagger and never guessed. */
 export const pending = {

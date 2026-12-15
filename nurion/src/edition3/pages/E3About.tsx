@@ -54,7 +54,6 @@ function E3AboutContent() {
   const doorsDoc = useContent("doors");
   const footer = useContent("footer");
   const { profiles } = useContent("founder");
-  const { imageryNotice } = useContent("notices");
   const story = useAboutMotion();
   const [activeFounder, setActiveFounder] = useState(0);
   const [expandedFounders, setExpandedFounders] = useState<Record<string, boolean>>({});
@@ -470,9 +469,6 @@ function E3AboutContent() {
         </section>
 
         <div className="about-layer about-location" style={chapter(11)}>
-          <div className="about-inset about-location__notice">
-            <p className="about-location__note t-note">{imageryNotice}</p>
-          </div>
           <E2LocationMap />
         </div>
       </div>

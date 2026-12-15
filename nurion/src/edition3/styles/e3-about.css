@@ -7,40 +7,40 @@
   --sand: #f4eee4;
   --blush: #e7d3cd;
   --espresso: #3b2414;
-  --gold: #e6cfa0;
-  --brown: #1f1209;
+  --gold: #f4e1a7;
+  --brown: #3b2414;
   --ivory: var(--sand);
   --cream: var(--white);
   --cream-light: var(--sand);
   --cream-deep: #e8dfd2;
-  --yellow: var(--gold);
+  --yellow: #f4e1a7;
   --rose: var(--blush);
-  --umber: color-mix(in srgb, var(--brown) 78%, var(--white));
-  --clay: color-mix(in srgb, var(--brown) 58%, var(--white));
+  --umber: #65493a;
+  --clay: #9a6452;
   --line: #e6ded2;
   --rule: #e6ded2;
   --bg: var(--white);
-  --body-ink: var(--brown);
-  --fg: var(--brown);
-  --fg-2: color-mix(in srgb, var(--brown) 76%, var(--white));
-  --fg-3: color-mix(in srgb, var(--brown) 56%, var(--white));
-  --mark: var(--brown);
+  --body-ink: #3b2414;
+  --fg: #3b2414;
+  --fg-2: #65493a;
+  --fg-3: #9a6452;
+  --mark: #3b2414;
 
-  --font-display: "DM Serif Display", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-display: "DM Serif Display", Georgia, serif;
   --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --type-hero: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
-  --type-section: clamp(1.75rem, 1.35rem + 1.65vw, 3rem);
-  --type-subheading: clamp(1.125rem, 1.05rem + 0.35vw, 1.5rem);
-  --type-copy: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);
-  --type-lead: var(--type-subheading);
-  --type-ui: clamp(0.9375rem, 0.92rem + 0.08vw, 1rem);
-  --type-caption: 0.875rem;
-  --type-caps: clamp(0.75rem, 0.73rem + 0.08vw, 0.8125rem);
+  --type-hero: clamp(2.625rem, 5.8vw, 5.25rem);
+  --type-section: clamp(1.875rem, 3.2vw, 2.75rem);
+  --type-subheading: clamp(1.25rem, 1.7vw, 1.5rem);
+  --type-copy: clamp(0.96875rem, 1.05vw, 1.0625rem);
+  --type-lead: clamp(1rem, 1.15vw, 1.0625rem);
+  --type-ui: 0.9375rem;
+  --type-caption: 0.9375rem;
+  --type-caps: 0.8125rem;
 
   --about-paper: var(--white);
-  --about-ink: var(--brown);
-  --about-night: var(--brown);
-  --about-light: var(--white);
+  --about-ink: #3b2414;
+  --about-night: #25160c;
+  --about-light: #faf8f3;
   --about-rule: var(--rule);
   --about-edge: clamp(1.2rem, 4.8vw, 6rem);
   --about-screen: 100svh;
@@ -72,19 +72,19 @@
 
 .e3-about-story .t-label {
   font-family: var(--font-sans);
-  font-size: var(--type-caps);
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 400;
   line-height: 1.4;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--fg-2);
 }
 
 .e3-about-story .t-note {
   font-family: var(--font-sans);
-  font-size: var(--type-caption);
-  font-weight: 400;
-  line-height: 1.55;
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.6;
   color: var(--body-ink);
 }
 
@@ -429,12 +429,12 @@
   flex-direction: column;
   align-items: center;
   gap: 0.06em;
-  font-family: var(--font-display);
-  font-size: clamp(2.45rem, 4.75vw, 4.65rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: clamp(2.625rem, 5.8vw, 5.25rem);
+  font-weight: 300;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  color: #faf8f3;
   text-shadow: 0 6px 32px rgba(20, 12, 8, 0.36);
   transform: translate3d(0, calc(var(--about-progress, 0) * -22px), 0);
 }
@@ -445,18 +445,20 @@
 
 .e3-about-story .about-hero__headline-italic {
   display: block;
+  font-family: var(--font-display);
   font-style: italic;
   font-weight: 400;
+  color: #f4e1a7;
 }
 
 .e3-about-story .about-hero__lead {
   grid-row: 4;
-  max-width: 35ch;
+  max-width: 40ch;
   font-family: var(--font-sans);
-  font-size: clamp(0.82rem, 0.96vw, 0.94rem);
-  font-weight: 400;
-  line-height: 1.62;
-  color: rgba(255, 252, 247, 0.94);
+  font-size: clamp(0.96875rem, 1.05vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(250, 248, 243, 0.92);
   text-shadow: 0 2px 14px rgba(18, 11, 7, 0.55);
 }
 
@@ -585,20 +587,21 @@
 }
 
 .e3-about-story .about-ethos__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 3.8vw, 3.45rem);
-  font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  color: #2b180d;
+  font-family: var(--font-sans);
+  font-size: clamp(2.125rem, 3.8vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: #3b2414;
 }
 
 .e3-about-story .about-ethos__copy {
   max-width: 50ch;
   font-family: var(--font-sans);
-  font-size: clamp(0.94rem, 1.08vw, 1.05rem);
-  line-height: 1.65;
-  color: #362216;
+  font-size: clamp(0.96875rem, 1.05vw, 1.0625rem);
+  font-weight: 300;
+  line-height: 1.6;
+  color: #3b2414;
   text-wrap: pretty;
 }
 
@@ -1250,12 +1253,12 @@
 }
 
 .e3-about-story .about-founders__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4.4vw, 3.9rem);
-  font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-  color: #2c1a0e;
+  font-family: var(--font-sans);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  color: #3b2414;
 }
 
 .e3-about-story .about-founders__pillars {
@@ -1418,12 +1421,12 @@
 }
 
 .e3-about-story .about-founder__name {
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 1.18vw, 1.16rem);
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #2c1a0e;
+  font-family: var(--font-sans);
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: -0.014em;
+  text-transform: none;
+  color: #3b2414;
 }
 
 .e3-about-story .about-founder__role-row {

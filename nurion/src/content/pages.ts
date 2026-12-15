@@ -94,7 +94,7 @@ export const teamPage = {
   ],
   team: {
     title: "Considered care",
-    lead: "Our clinical and wellness team. Full profiles, with registrations, are added before launch.",
+    lead: "Our clinical and wellness team, bringing together aesthetic care, movement, recovery and Ayurveda under one roof.",
     roles: ["Medical lead", "Skin therapist", "Physiotherapist", "Pilates & movement lead"],
   },
   close: { title: "Meet us in person.", cta: "Book a consultation" },

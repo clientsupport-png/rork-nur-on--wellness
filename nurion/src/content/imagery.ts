@@ -212,6 +212,6 @@ export function conceptSources(image: ConceptImage): {
     src: `${base}-sm.webp`,
     width: image.width,
     height: image.height,
-    alt: image.concept === false ? image.shows : `Concept image: ${image.shows}`,
+    alt: image.shows,
   };
 }

@@ -84,7 +84,7 @@ export function SiteImage({ image, slot, style, ...props }: { image: ConceptImag
   const concept = resolved ? slot.concept : image.concept !== false;
   return <img {...fallback} srcSet={resolved ? undefined : fallback.srcSet} src={resolved ?? fallback.src}
     data-concept={concept || undefined}
-    alt={fallbackActive ? fallback.alt : concept ? `Concept image: ${slot.alt}` : slot.alt}
+    alt={fallbackActive ? fallback.alt : slot.alt}
     style={{ ...style, objectPosition: fallbackActive ? image.focus : slot.focus }}
     onError={resolved ? () => setFailed(resolved) : undefined} {...props} />;
 }
