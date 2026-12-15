@@ -8573,3 +8573,73 @@ html[data-site-edition="edition3"] body,
 .e3-header .e3-nav__link:hover {
   background: rgba(255, 255, 255, 0.6);
 }
+
+/* ============================================================================
+   The glass bar floats over the top of each page's hero card, as in the home
+   design: the card starts at the top of the page and the bar sits inside it.
+   ============================================================================ */
+:root {
+  --e3-card-inset-top: clamp(10px, 1.4vw, 18px);
+  --e3-header-top: calc(var(--e3-card-inset-top) + 4px);
+  /* Where page content may start so it clears the floating bar. */
+  --e3-header-clear: calc(var(--e3-header-top) + var(--e3-header-h, 78px));
+}
+
+.e3-header,
+.e3-header.is-scrolled {
+  top: var(--e3-header-top);
+  padding-inline: calc(clamp(12px, 2vw, 26px) + clamp(8px, 1.4vw, 20px));
+}
+
+.e3-header > .e3-header__inner {
+  max-width: 1480px;
+}
+
+.e3-header .e3-scroll-progress {
+  top: calc(-1 * var(--e3-header-top));
+}
+
+/* Home: the hero card runs to the top of the page. */
+.home-main > section.e3-hero--showcase,
+.e3-hero--showcase {
+  --e3-hero-inset-top: var(--e3-card-inset-top);
+}
+
+.e3-hero--showcase .e3-hero__stage {
+  padding-top: calc(var(--e3-header-clear) + clamp(1.5rem, 5vh, 3.5rem));
+}
+
+/* About: same, with the headline kept clear of the bar. */
+html .e3-about-story .about-hero-shell {
+  padding-top: var(--e3-card-inset-top);
+}
+
+html .e3-about-story .about-hero-card {
+  min-height: calc(var(--about-screen) - clamp(24px, 3.2vw, 42px));
+  padding-top: calc(var(--e3-header-clear) + 1rem);
+}
+
+/* Services, Contact and other pages that open with a banner card. */
+.e3-main:has(.e3-page-header) {
+  padding-top: 0;
+}
+
+.e3-main:has(.e3-page-header) .e3-page-header {
+  padding-top: var(--e3-card-inset-top);
+}
+
+.e3-main:has(.e3-page-header) .e3-page-header__frame {
+  min-height: clamp(420px, 56vh, 590px);
+  padding-top: calc(var(--e3-header-clear) + 28px);
+}
+
+/* Pages without a banner start below the bar. */
+.e3-main:not(.e3-main--home):not(:has(.e3-page-header)) {
+  padding-top: calc(var(--e3-header-clear) + 12px);
+}
+
+@media (max-width: 720px) {
+  .e3-hero--showcase .e3-hero__stage {
+    padding-top: calc(var(--e3-header-clear) + 1.5rem);
+  }
+}
