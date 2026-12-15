@@ -59,10 +59,11 @@
   z-index: 1;
 }
 
-/* The only change to the board itself: no panel behind it. */
+/* The only change to the board itself: the solid panel becomes a faint pane with a fine outline,
+   so the film shows through and the board's edge is still drawn. */
 .e3-method--film .e3-method__board {
-  background: transparent;
-  border-color: transparent;
+  background: rgba(250, 248, 243, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 0;
   box-shadow: none;
   overflow: visible;
