@@ -759,35 +759,391 @@
   height: auto;
 }
 
-/* The text holds on the left while the two editorial cards pass on the right. */
-.e3-about-story .about-principles__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  align-items: start;
-  gap: clamp(2rem, 9vw, 10rem);
-  padding-block: calc(var(--masthead-h) + clamp(1.5rem, 5svh, 4rem)) clamp(4rem, 13svh, 11rem);
-}
-
-.e3-about-story .about-principles__head {
-  position: sticky;
-  top: calc(var(--masthead-h) + 2rem);
-}
-
-.e3-about-story .about-principles__head h2 {
-  max-width: 11ch;
-  font-size: var(--type-section);
-}
-
-.e3-about-story .about-principles__cards {
-  display: grid;
-  gap: clamp(3rem, 8svh, 6rem);
-}
-
-.e3-about-story .about-principle__image {
-  aspect-ratio: 4 / 3;
-  border-radius: 16px;
-  background: var(--sand);
+/* Row 4: "What we believe" — Three ideas + 3D living-portrait & interactive scan reticles */
+.e3-about-story .about-believe {
+  background: #ffffff;
+  color: #341f12;
+  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
   overflow: clip;
+}
+
+.e3-about-story .about-believe__wrap {
+  width: min(100%, 1340px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.8vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.18fr) minmax(0, 0.94fr);
+  align-items: center;
+  gap: clamp(1.75rem, 3.6vw, 3.5rem);
+}
+
+.e3-about-story .about-believe__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
+}
+
+.e3-about-story .about-believe__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #f4efe8;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #5b4333;
+}
+
+.e3-about-story .about-believe__title {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: clamp(2.45rem, 4.1vw, 3.85rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  color: #2f1b0e;
+}
+
+.e3-about-story .about-believe__title-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: #935f42;
+  letter-spacing: -0.015em;
+}
+
+.e3-about-story .about-believe__copy {
+  max-width: 28ch;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: #594131;
+}
+
+.e3-about-story .about-believe__cta {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 8px 7px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 36, 20, 0.04);
+  background: #f3eee7;
+  color: #2f1b0e;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.e3-about-story .about-believe__cta:focus-visible {
+  outline: 2px solid rgba(147, 95, 66, 0.55);
+  outline-offset: 3px;
+}
+
+.e3-about-story .about-believe__cta:hover {
+  transform: translateY(-2px);
+  background: #ede5da;
+  box-shadow: 0 12px 28px rgba(47, 27, 14, 0.1);
+}
+
+.e3-about-story .about-believe__cta-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #472518;
+  color: #faf6f0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 220ms ease;
+}
+
+.e3-about-story .about-believe__cta:hover .about-believe__cta-circle {
+  transform: translateX(2px);
+}
+
+/* Center 3D Living Portrait Stage */
+.e3-about-story .about-believe__portrait-col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.e3-about-story .about-believe__portrait-stage {
+  position: relative;
+  width: min(100%, 490px);
+  aspect-ratio: 4 / 5;
+  perspective: 1100px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.e3-about-story .about-believe__portrait-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  opacity: 0.25;
+  transform: translate3d(0, 22px, 0) scale(1.07);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.e3-about-story .about-believe.is-visible .about-believe__portrait-rig {
+  opacity: 1;
+  transform: translate3d(var(--believe-tx, 0px), var(--believe-ty, 0px), 0)
+    rotateX(var(--believe-rx, 0deg))
+    rotateY(var(--believe-ry, 0deg))
+    scale(1.02);
+}
+
+.e3-about-story .about-believe__portrait-drift {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: e3-believe-face-sway 9.5s ease-in-out infinite;
+}
+
+@keyframes e3-believe-face-sway {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) rotateY(-2.4deg) rotateX(1.1deg) scale(1.015);
+  }
+  28% {
+    transform: translate3d(4px, -4px, 0px) rotateY(2.2deg) rotateX(1.8deg) scale(1.038);
+  }
+  56% {
+    transform: translate3d(-3px, -2px, 0px) rotateY(2.8deg) rotateX(-1.4deg) scale(1.022);
+  }
+  80% {
+    transform: translate3d(-4px, 3px, 0px) rotateY(-1.8deg) rotateX(-0.9deg) scale(1.032);
+  }
+}
+
+.e3-about-story .about-believe__portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  filter: brightness(1.06) contrast(1.04) saturate(1.04);
+  display: block;
+}
+
+/* Pure-white radial + edge feathering so the portrait floats seamlessly in pure white */
+.e3-about-story .about-believe__vignette {
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  z-index: 4;
+  background:
+    radial-gradient(ellipse 56% 52% at 50% 46%, rgba(255, 255, 255, 0) 56%, rgba(255, 255, 255, 0.86) 86%, #ffffff 100%),
+    linear-gradient(90deg, #ffffff 0%, rgba(255, 255, 255, 0.9) 10%, rgba(255, 255, 255, 0) 28%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.9) 90%, #ffffff 100%),
+    linear-gradient(180deg, #ffffff 0%, rgba(255, 255, 255, 0.45) 5%, rgba(255, 255, 255, 0) 16%, rgba(255, 255, 255, 0) 75%, rgba(255, 255, 255, 0.95) 93%, #ffffff 100%);
+}
+
+/* Interactive Floating Square Scan Reticles (I, II, III) */
+.e3-about-story .about-believe__reticle {
+  position: absolute;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(0.5px);
+  -webkit-backdrop-filter: blur(0.5px);
+  cursor: pointer;
+  z-index: 3;
+  padding: 0;
+  overflow: hidden;
+  transform: translateZ(26px) scale(0.94);
+  opacity: 0.72;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms ease,
+    background-color 320ms ease,
+    box-shadow 320ms ease,
+    opacity 320ms ease;
+}
+
+.e3-about-story .about-believe__reticle::before,
+.e3-about-story .about-believe__reticle::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: rgba(255, 255, 255, 0.95);
+  border-style: solid;
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+.e3-about-story .about-believe__reticle::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.e3-about-story .about-believe__reticle::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.e3-about-story .about-believe__reticle.is-active,
+.e3-about-story .about-believe__reticle:hover {
+  opacity: 1;
+  transform: translateZ(36px) scale(1.04);
+  border-color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 252, 246, 0.12);
+  box-shadow:
+    0 0 24px rgba(255, 255, 255, 0.24),
+    inset 0 0 14px rgba(255, 255, 255, 0.14);
+}
+
+.e3-about-story .about-believe__reticle.is-active::before,
+.e3-about-story .about-believe__reticle.is-active::after,
+.e3-about-story .about-believe__reticle:hover::before,
+.e3-about-story .about-believe__reticle:hover::after {
+  opacity: 1;
+}
+
+.e3-about-story .about-believe__reticle-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.e3-about-story .about-believe__reticle.is-active .about-believe__reticle-scan {
+  opacity: 1;
+  animation: e3-believe-reticle-scan 2.4s ease-in-out infinite;
+}
+
+@keyframes e3-believe-reticle-scan {
+  0% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(4200%);
+    opacity: 0;
+  }
+}
+
+.e3-about-story .about-believe__reticle-num {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 6px rgba(20, 12, 8, 0.65);
+}
+
+/* Right Column: Roman-Numeral Beliefs List */
+.e3-about-story .about-believe__list {
+  display: grid;
+  gap: 0;
+}
+
+.e3-about-story .about-believe__item {
+  display: grid;
+  grid-template-columns: 3.1rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.5rem 1rem;
+  padding-block: clamp(1.35rem, 2.2vw, 1.85rem);
+  border-top: 1px solid rgba(59, 36, 20, 0.09);
+  cursor: pointer;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+.e3-about-story .about-believe__item:last-child {
+  border-bottom: 1px solid rgba(59, 36, 20, 0.09);
+}
+
+.e3-about-story .about-believe__numeral {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.45rem, 2vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: #a47458;
+  transition: color 240ms ease, transform 240ms ease;
+}
+
+.e3-about-story .about-believe__item.is-active .about-believe__numeral,
+.e3-about-story .about-believe__item:hover .about-believe__numeral {
+  color: #6b3b23;
+  transform: translateX(3px);
+}
+
+.e3-about-story .about-believe__item-body {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.e3-about-story .about-believe__item-title {
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 1.25vw, 1.18rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #2f1b0e;
+}
+
+.e3-about-story .about-believe__item-copy {
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.58;
+  color: #654d3d;
+  max-width: 30ch;
+}
+
+@media (max-width: 980px) {
+  .e3-about-story .about-believe__wrap {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .e3-about-story .about-believe__intro {
+    align-items: flex-start;
+  }
+
+  .e3-about-story .about-believe__portrait-stage {
+    width: min(100%, 400px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-about-story .about-believe__portrait-rig,
+  .e3-about-story .about-believe.is-visible .about-believe__portrait-rig,
+  .e3-about-story .about-believe__portrait-drift {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .e3-about-story .about-believe__reticle-scan {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 .e3-about-story .about-principle h3,

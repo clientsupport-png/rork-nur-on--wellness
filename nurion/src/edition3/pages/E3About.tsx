@@ -22,7 +22,7 @@ import { experience } from "@/state/experience";
 import { E2LocationMap } from "../components/E2LocationMap";
 import { E3Layout, useE3Booking } from "../components/E3Layout";
 import { E3ScatterWords } from "../components/E3ScatterWords";
-import { e3AboutConsideredCareImage } from "../e3ServiceMedia";
+import { E3AboutBelieveSection } from "../sections/E3AboutBelieveSection";
 import "../styles/e3-about.css";
 import { useAboutMotion } from "./useAboutMotion";
 
@@ -93,73 +93,6 @@ function AboutPhoto({
         {children}
       </section>
     </>
-  );
-}
-
-function Principles() {
-  const aboutPage = useContent("about-page");
-  const environment = useContent("environment");
-
-  return (
-    <section
-      className="about-layer about-principles"
-      style={chapter(4)}
-      aria-labelledby="about-principles-title"
-    >
-      <div className="about-principles__inner about-inset">
-        <header className="about-principles__head about-heading">
-          <p className="t-label">{aboutPage.principlesEyebrow || "NURÍON Ethos"}</p>
-          <h2 id="about-principles-title" className="about-title">
-            {aboutPage.principlesTitle || "Considered Care"}
-          </h2>
-          <Button variant="outline" href="/services">
-            {aboutPage.closeSecondaryCta || "Explore Services"}
-          </Button>
-        </header>
-        <div className="about-principles__cards">
-          {[
-            {
-              id: "beliefs-title",
-              image: environmentImages.corridor,
-              slot: environment.images.corridor,
-              title: aboutPage.beliefsTitle || philosophy.beliefs.title,
-              items: aboutPage.beliefs.length > 0 ? aboutPage.beliefs : philosophy.beliefs.items,
-            },
-            {
-              id: "care-title",
-              image: e3AboutConsideredCareImage,
-              slot: localSlot(e3AboutConsideredCareImage),
-              title: aboutPage.careTitle || philosophy.care.title,
-              items: aboutPage.careSteps.length > 0 ? aboutPage.careSteps : philosophy.care.items,
-            },
-          ].map(({ id, image, slot, title, items }) => (
-            <div className="about-principle" key={id}>
-              <div className="about-principle__image">
-                <SiteImage
-                  image={image}
-                  slot={slot}
-                  sizes="(min-width: 1440px) 690px, (min-width: 760px) 52vw, 91vw"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <h3 id={id}>{title}</h3>
-              <ol role="list">
-                {items.map(({ mark, title: itemTitle, detail }, idx) => (
-                  <li key={`${idx}-${mark}`}>
-                    <span className="t-label">{mark}</span>
-                    <div>
-                      <h4>{itemTitle}</h4>
-                      <p>{detail}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
   );
 }
 
@@ -396,7 +329,7 @@ function E3AboutContent() {
           </section>
         </div>
 
-        <Principles />
+        <E3AboutBelieveSection onOpenBooking={() => openBooking()} />
 
         {doors.map((door, index) => {
           const cmsDoor = doorsDoc.doors.find((d) => d.id === door.id);
