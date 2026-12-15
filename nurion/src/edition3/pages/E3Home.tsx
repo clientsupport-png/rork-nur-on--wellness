@@ -23,6 +23,7 @@ import { E3NurionMenuSection } from "../sections/E3NurionMenuSection";
 import { E3SaiseiMethodSection } from "../sections/E3SaiseiMethodSection";
 import { E3SaiseiSection } from "../sections/E3SaiseiSection";
 import { E3StoriesSection } from "../sections/E3StoriesSection";
+import { E3TechnologySection } from "../sections/E3TechnologySection";
 
 /**
  * Edition 3's homepage pairs Edition 3's editorial header and dark-brown footer
@@ -74,6 +75,7 @@ export function E3Home() {
           />
           <E3SaiseiMethodSection onOpenBooking={() => openBooking()} />
           <E3FavouritePairingsSection />
+          <E3TechnologySection />
           <Hour />
           <E3EnvironmentSection />
           <E3StoriesSection />

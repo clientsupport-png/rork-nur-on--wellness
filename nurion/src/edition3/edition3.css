@@ -5335,6 +5335,531 @@ a.e3-chip:hover {
   will-change: transform, opacity;
 }
 
+/* ============================================================================
+   Edition 3 "THE TECHNOLOGY" Widescreen Interactive Showcase
+   Centered editorial header, full-bleed dark stage with FLIP-expanding preview
+   cards, prev/next controls, progress track, large index counter, and bespoke
+   Transition #6 (Cinematic Widescreen Iris Aperture Expansion).
+   ============================================================================ */
+
+.e3-tech,
+.water-scroll .home-main > section.e3-tech[data-scene="daylight"] {
+  --e3-enter: 1;
+  position: relative;
+  background: #f6f2ec;
+  color: #341f12;
+  padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
+}
+
+.e3-tech__wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: max(clamp(1.25rem, 3.8vw, 3rem), env(safe-area-inset-left));
+}
+
+.e3-tech__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  transform: translate3d(0, calc((1 - var(--e3-enter, 1)) * 24px), 0);
+  opacity: calc(0.25 + var(--e3-enter, 1) * 0.75);
+  will-change: transform, opacity;
+}
+
+.e3-tech__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(59, 36, 20, 0.055);
+  font-family: var(--e3-font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #3b2414;
+}
+
+.e3-tech__title {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.9rem, 3.4vw, 2.95rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: #341f12;
+}
+
+.e3-tech__title-accent {
+  font-family: var(--e3-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  color: #8b5639;
+  letter-spacing: -0.01em;
+}
+
+.e3-tech__intro {
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--e3-font-sans);
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #543a29;
+}
+
+/* Transition #6: Cinematic Widescreen Iris Aperture Expansion */
+.e3-tech__stage {
+  position: relative;
+  margin-top: clamp(2rem, 3.6vw, 2.75rem);
+  min-height: clamp(460px, 44vw, 560px);
+  border-radius: 26px;
+  overflow: clip;
+  background: #170e09;
+  color: #faf6f0;
+  box-shadow: 0 28px 72px rgba(42, 23, 12, 0.18);
+  outline: none;
+  clip-path: inset(
+    calc((1 - var(--e3-enter, 1)) * 5.5%)
+    calc((1 - var(--e3-enter, 1)) * 6.5%)
+    calc((1 - var(--e3-enter, 1)) * 5.5%)
+    calc((1 - var(--e3-enter, 1)) * 6.5%)
+    round 26px
+  );
+  will-change: clip-path;
+}
+
+.e3-tech__stage:focus-visible {
+  box-shadow:
+    0 28px 72px rgba(42, 23, 12, 0.18),
+    0 0 0 3px rgba(139, 86, 57, 0.55);
+}
+
+.e3-tech__bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.e3-tech__bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 620ms var(--e3-ease),
+    transform 820ms var(--e3-ease);
+}
+
+.e3-tech__bg-img.is-active {
+  opacity: 1;
+  transform: scale(calc(1.08 - var(--e3-enter, 1) * 0.08));
+}
+
+.e3-tech__stage.is-expanding .e3-tech__bg-img.is-active {
+  animation: e3-tech-under-reveal 620ms linear forwards;
+}
+
+@keyframes e3-tech-under-reveal {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  84%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.e3-tech__expander {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform, border-radius, opacity;
+}
+
+.e3-tech__expander-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.e3-tech__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(18, 10, 6, 0.84) 0%,
+      rgba(18, 10, 6, 0.62) 38%,
+      rgba(18, 10, 6, 0.24) 68%,
+      rgba(18, 10, 6, 0.36) 100%
+    ),
+    linear-gradient(180deg, rgba(16, 9, 5, 0.16) 0%, rgba(16, 9, 5, 0.62) 100%);
+}
+
+.e3-tech__content {
+  position: relative;
+  z-index: 3;
+  min-height: inherit;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+  padding: clamp(28px, 3.6vw, 48px) 0 clamp(28px, 3.2vw, 40px) clamp(28px, 4vw, 54px);
+}
+
+.e3-tech__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 410px;
+  animation: e3-tech-copy-in 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes e3-tech-copy-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.e3-tech__eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--e3-font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(246, 234, 218, 0.86);
+}
+
+.e3-tech__eyebrow-rule {
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: rgba(246, 234, 218, 0.56);
+}
+
+.e3-tech__name {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(2rem, 3.5vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.e3-tech__what {
+  margin: 6px 0 0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.94rem;
+  font-weight: 400;
+  line-height: 1.56;
+  color: rgba(250, 245, 238, 0.92);
+}
+
+.e3-tech__feels {
+  margin: 0;
+  font-family: var(--e3-font-sans);
+  font-size: 0.86rem;
+  font-weight: 400;
+  line-height: 1.52;
+  color: rgba(242, 230, 214, 0.78);
+}
+
+/* Right Preview Deck & Controls */
+.e3-tech__deck-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-self: stretch;
+  gap: 24px;
+  min-width: 0;
+  padding-top: clamp(32px, 5vw, 84px);
+}
+
+.e3-tech__cards-viewport {
+  overflow: clip;
+  width: 100%;
+  padding-block: 6px;
+}
+
+.e3-tech__cards-row {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.e3-tech__card {
+  position: relative;
+  flex: 0 0 clamp(148px, 13.5vw, 178px);
+  height: clamp(192px, 17.5vw, 228px);
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #23160f;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 18px 36px rgba(10, 5, 2, 0.42);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease,
+    box-shadow 300ms ease;
+}
+
+.e3-tech__card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(246, 234, 218, 0.55);
+  box-shadow: 0 24px 44px rgba(10, 5, 2, 0.55);
+}
+
+.e3-tech__card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 560ms var(--e3-ease);
+}
+
+.e3-tech__card:hover .e3-tech__card-img {
+  transform: scale(1.06);
+}
+
+.e3-tech__card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16, 9, 5, 0.04) 38%, rgba(16, 9, 5, 0.84) 100%);
+  pointer-events: none;
+}
+
+.e3-tech__card-title {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  font-family: var(--e3-font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.24;
+  color: #ffffff;
+}
+
+.e3-tech__controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: clamp(22px, 3vw, 40px);
+}
+
+.e3-tech__arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.e3-tech__arrow-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 180ms var(--e3-ease);
+}
+
+.e3-tech__arrow-btn:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.04);
+}
+
+.e3-tech__progress-track {
+  flex: 1 1 auto;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+}
+
+.e3-tech__progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #f1dcc0;
+  transition: width 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.e3-tech__index {
+  flex-shrink: 0;
+  font-family: var(--e3-font-sans);
+  font-size: clamp(1.65rem, 2.4vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  animation: e3-tech-copy-in 360ms var(--e3-ease) both;
+}
+
+/* Footer Clinical Note & CTA */
+.e3-tech__foot {
+  margin-top: clamp(1.65rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.e3-tech__note {
+  margin: 0;
+  max-width: 56ch;
+  font-family: var(--e3-font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #624737;
+}
+
+.e3-tech__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 6px 6px 24px;
+  border-radius: 999px;
+  background: #472518;
+  color: #faf6f0;
+  text-decoration: none;
+  font-family: var(--e3-font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  box-shadow: 0 12px 28px rgba(59, 36, 20, 0.18);
+  transition:
+    background-color 200ms ease,
+    transform 180ms var(--e3-ease),
+    box-shadow 200ms ease;
+}
+
+.e3-tech__cta:hover {
+  background: #33190f;
+  transform: translateY(-1px);
+  box-shadow: 0 16px 34px rgba(59, 36, 20, 0.24);
+}
+
+.e3-tech__cta-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  background: #ebd8bc;
+  color: #341f12;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 200ms var(--e3-ease);
+}
+
+.e3-tech__cta:hover .e3-tech__cta-circle {
+  transform: translateX(2px);
+}
+
+@media (max-width: 960px) {
+  .e3-tech__content {
+    grid-template-columns: 1fr;
+    padding: 28px 22px 26px;
+    gap: 28px;
+  }
+
+  .e3-tech__deck-col {
+    padding-top: 0;
+    gap: 18px;
+  }
+
+  .e3-tech__controls {
+    padding-right: 0;
+  }
+
+  .e3-tech__card {
+    flex: 0 0 144px;
+    height: 176px;
+  }
+}
+
+@media (max-width: 640px) {
+  .e3-tech__stage {
+    border-radius: 22px;
+    min-height: 540px;
+  }
+
+  .e3-tech__cards-viewport {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .e3-tech__cards-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .e3-tech__card {
+    flex: 0 0 132px;
+    height: 162px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-tech__head,
+  .e3-tech__stage,
+  .e3-tech__bg-img,
+  .e3-tech__info,
+  .e3-tech__index,
+  .e3-tech__card,
+  .e3-tech__card-img,
+  .e3-tech__progress-fill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    clip-path: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .e3-hero--showcase .e3-hero__media,
   .e3-hero--showcase .e3-hero__stage,
