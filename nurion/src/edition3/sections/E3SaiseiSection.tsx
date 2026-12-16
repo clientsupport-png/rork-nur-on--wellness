@@ -100,26 +100,36 @@ export function E3SaiseiSection({ onOpenBooking }: E3SaiseiSectionProps) {
       </div>
 
       {/* Bottom Translucent Marquee Strip */}
-      <div className="e3-saisei__marquee" aria-label="Featured Nurion treatments">
-        <div className="e3-saisei__marquee-track">
-          {[0, 1].map((dup) => (
-            <ul
-              key={dup}
-              className="e3-saisei__marquee-list"
-              aria-hidden={dup === 1 || undefined}
-            >
-              {MARQUEE_ITEMS.map((item) => (
-                <li key={`${dup}-${item}`} className="e3-saisei__marquee-item">
-                  <span>{item}</span>
-                  <span className="e3-saisei__marquee-dot" aria-hidden="true">
-                    •
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
-      </div>
+      <E3SaiseiMarquee />
     </section>
+  );
+}
+
+/**
+ * The moving strip of treatment names. The Saisei band carries one in its own flow; on the home
+ * page the sticky deck shows a second copy above the rising menu card (see E3StickyOverlapDeck).
+ */
+export function E3SaiseiMarquee() {
+  return (
+    <div className="e3-saisei__marquee" aria-label="Featured Nurion treatments">
+      <div className="e3-saisei__marquee-track">
+        {[0, 1].map((dup) => (
+          <ul
+            key={dup}
+            className="e3-saisei__marquee-list"
+            aria-hidden={dup === 1 || undefined}
+          >
+            {MARQUEE_ITEMS.map((item) => (
+              <li key={`${dup}-${item}`} className="e3-saisei__marquee-item">
+                <span>{item}</span>
+                <span className="e3-saisei__marquee-dot" aria-hidden="true">
+                  •
+                </span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
   );
 }

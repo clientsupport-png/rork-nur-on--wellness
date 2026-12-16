@@ -21,7 +21,7 @@ import { E3Hero } from "../sections/E3Hero";
 import { E3EnvironmentSection } from "../sections/E3EnvironmentSection";
 import { E3NurionMenuSection } from "../sections/E3NurionMenuSection";
 import { E3SaiseiMethodSection } from "../sections/E3SaiseiMethodSection";
-import { E3SaiseiSection } from "../sections/E3SaiseiSection";
+import { E3SaiseiMarquee, E3SaiseiSection } from "../sections/E3SaiseiSection";
 import { E3TechnologySection } from "../sections/E3TechnologySection";
 
 /**
@@ -69,6 +69,7 @@ export function E3Home() {
           <E3Hero onOpenBooking={() => openBooking()} />
           <E3StickyOverlapDeck
             saisei={<E3SaiseiSection onOpenBooking={() => openBooking()} />}
+            strip={<E3SaiseiMarquee />}
             menu={<E3NurionMenuSection />}
             next={<E3EightAreasSection />}
           />

@@ -25,7 +25,7 @@ const instagramUrl = "https://www.instagram.com/nurionlife?hvrq=MWsxZG1zdzI0cXFx
 export const loungeDetails = {
   address: "No. 58, Second Floor\nSector 12-B, Dwarka, New Delhi",
   /** Opening hours, shown wherever the site states them. */
-  hours: "10:00 am – 8:00 pm",
+  hours: "Monday to Sunday, 10 am to 8 pm",
   phoneDisplay: "+91 89208 69034",
   phoneHref: `tel:${phoneNumber}`,
   whatsAppHref: `https://wa.me/${phoneNumber.slice(1)}`,

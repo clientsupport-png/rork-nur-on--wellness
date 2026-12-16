@@ -6,6 +6,8 @@ import { page } from "@/scroll/page";
 
 interface E3StickyOverlapDeckProps {
   saisei: ReactNode;
+  /** Stays in place above the menu card while that card slides up over the Saisei band. */
+  strip?: ReactNode;
   menu: ReactNode;
   next: ReactNode;
 }
@@ -19,7 +21,7 @@ const easeOutCubic = (t: number): number => 1 - Math.pow(1 - t, 3);
  * 2) Saisei -> THE Nurion MENU: sticky water curtain + 3D tilt-to-flat sheet & live fan (--e3-p1, --e3-p1-enter)
  * 3) THE Nurion MENU -> EIGHT AREAS OF CARE: sticky menu recession + architectural iris shutter (--e3-p2, --e3-p2-enter)
  */
-export function E3StickyOverlapDeck({ saisei, menu, next }: E3StickyOverlapDeckProps) {
+export function E3StickyOverlapDeck({ saisei, strip, menu, next }: E3StickyOverlapDeckProps) {
   const deckRef = useRef<HTMLDivElement>(null);
   const saiseiSentinelRef = useRef<HTMLSpanElement>(null);
   const menuSentinelRef = useRef<HTMLSpanElement>(null);
@@ -54,6 +56,8 @@ export function E3StickyOverlapDeck({ saisei, menu, next }: E3StickyOverlapDeckP
     const stop = page.follow({
       measure() {
         vh = Math.max(1, window.innerHeight || 900);
+        const band = deck.querySelector<HTMLElement>(":scope > .e3-saisei");
+        if (band) deck.style.setProperty("--e3-saisei-h", `${band.offsetHeight}px`);
         const scrollY = window.scrollY;
         saiseiY = saiseiSentinel.getBoundingClientRect().top + scrollY;
         menuY = menuSentinel.getBoundingClientRect().top + scrollY;
@@ -100,6 +104,7 @@ export function E3StickyOverlapDeck({ saisei, menu, next }: E3StickyOverlapDeckP
     <div ref={deckRef} className="e3-sticky-deck">
       <span ref={saiseiSentinelRef} id="philosophy" className="e3-sticky-anchor" aria-hidden="true" />
       {saisei}
+      {strip ? <div className="e3-sticky-strip">{strip}</div> : null}
       <span ref={menuSentinelRef} id="services" className="e3-sticky-anchor" aria-hidden="true" />
       <span id="experiences" className="e3-sticky-anchor" aria-hidden="true" />
       {menu}

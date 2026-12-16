@@ -8828,3 +8828,44 @@ html .e3-about-story .about-hero-card {
     min-height: clamp(380px, 29vw, 470px);
   }
 }
+
+/* ============================================================================
+   Saisei band: the moving strip of treatment names stays in place, above the
+   Nurion menu card, while that card slides up over the band. It fades once the
+   card has nearly reached the top.
+   ============================================================================ */
+.e3-sticky-strip {
+  position: sticky;
+  top: var(--e3-saisei-h, 72svh);
+  z-index: 6;
+  height: 0;
+  pointer-events: none;
+  opacity: calc(1 - max(0, var(--e3-p1, 0) - 0.8) / 0.2);
+}
+
+.e3-sticky-strip > .e3-saisei__marquee {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(250, 248, 243, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* The band keeps its own strip only to hold the space; the copy above is the one that shows. */
+.e3-sticky-deck:has(> .e3-sticky-strip) > .e3-saisei .e3-saisei__marquee {
+  visibility: hidden;
+}
+
+.e3-sticky-deck:has(> .e3-sticky-strip) > .e3-saisei .e3-saisei__marquee-track {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .e3-sticky-strip {
+    position: relative;
+    top: auto;
+    opacity: 1;
+  }
+}

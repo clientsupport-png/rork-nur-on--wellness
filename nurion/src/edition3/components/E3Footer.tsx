@@ -145,7 +145,7 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
 
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <Clock size={15} style={{ color: "var(--e3-gold)", flexShrink: 0 }} />
-                <span style={{ color: "rgba(250, 248, 243, 0.82)" }}>Open {loungeDetails.hours}</span>
+                <span style={{ color: "rgba(250, 248, 243, 0.82)" }}>{loungeDetails.hours}</span>
               </div>
 
               <a
