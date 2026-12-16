@@ -6,7 +6,7 @@ import { page } from "@/scroll/page";
 
 interface E3StickyOverlapDeckProps {
   saisei: ReactNode;
-  /** Stays in place above the menu card while that card slides up over the Saisei band. */
+  /** Joined to the top edge of the menu card; travels up with it over the pinned Saisei band. */
   strip?: ReactNode;
   menu: ReactNode;
   next: ReactNode;
@@ -56,8 +56,6 @@ export function E3StickyOverlapDeck({ saisei, strip, menu, next }: E3StickyOverl
     const stop = page.follow({
       measure() {
         vh = Math.max(1, window.innerHeight || 900);
-        const band = deck.querySelector<HTMLElement>(":scope > .e3-saisei");
-        if (band) deck.style.setProperty("--e3-saisei-h", `${band.offsetHeight}px`);
         const scrollY = window.scrollY;
         saiseiY = saiseiSentinel.getBoundingClientRect().top + scrollY;
         menuY = menuSentinel.getBoundingClientRect().top + scrollY;

@@ -8830,27 +8830,35 @@ html .e3-about-story .about-hero-card {
 }
 
 /* ============================================================================
-   Saisei band: the moving strip of treatment names stays in place, above the
-   Nurion menu card, while that card slides up over the band. It fades once the
-   card has nearly reached the top.
+   Saisei band: the moving strip of treatment names is joined to the top edge of
+   the Nurion menu card. The Saisei band stays pinned, and the strip and the
+   card travel up over it together.
    ============================================================================ */
 .e3-sticky-strip {
-  position: sticky;
-  top: var(--e3-saisei-h, 72svh);
+  position: relative;
   z-index: 6;
   height: 0;
-  pointer-events: none;
-  opacity: calc(1 - max(0, var(--e3-p1, 0) - 0.8) / 0.2);
 }
 
 .e3-sticky-strip > .e3-saisei__marquee {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: rgba(250, 248, 243, 0.72);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  bottom: -1px;
+  background: #f8f4ef;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-top: 0;
+  /* The strip is the card's top edge, so it carries the card's rounded corners and lift. */
+  border-top-left-radius: clamp(0px, calc((1 - var(--e3-p1, 0)) * 46px), 32px);
+  border-top-right-radius: clamp(0px, calc((1 - var(--e3-p1, 0)) * 46px), 32px);
+  box-shadow: 0 -26px 68px rgba(59, 36, 20, calc(0.17 * (1 - var(--e3-p1, 0) * 0.45)));
+}
+
+.e3-sticky-deck:has(> .e3-sticky-strip) > .e3-nmenu {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  box-shadow: none;
 }
 
 /* The band keeps its own strip only to hold the space; the copy above is the one that shows. */
@@ -8862,10 +8870,3 @@ html .e3-about-story .about-hero-card {
   animation: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .e3-sticky-strip {
-    position: relative;
-    top: auto;
-    opacity: 1;
-  }
-}
