@@ -234,7 +234,7 @@ function E3ContactContent() {
                   <Clock size={16} strokeWidth={1.5} />
                 </span>
                 <h3 className="ct-fact__title">Opening hours</h3>
-                <span className="ct-fact__value">To be confirmed</span>
+                <span className="ct-fact__value">{loungeDetails.hours}</span>
               </div>
               <div className="ct-fact">
                 <span className="ct-fact__icon" aria-hidden="true">

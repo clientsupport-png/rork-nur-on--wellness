@@ -1,4 +1,4 @@
-import { ArrowRight, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Clock, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { toReadableAddress } from "./E2LocationMap";
 import { Link } from "react-router-dom";
 import { useContent } from "@/cms/public";
@@ -141,6 +141,11 @@ export function E3Footer({ onOpenBooking }: E3FooterProps) {
                 <span style={{ whiteSpace: "pre-line", color: "rgba(250, 248, 243, 0.82)" }}>
                   {address}
                 </span>
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <Clock size={15} style={{ color: "var(--e3-gold)", flexShrink: 0 }} />
+                <span style={{ color: "rgba(250, 248, 243, 0.82)" }}>Open {loungeDetails.hours}</span>
               </div>
 
               <a
