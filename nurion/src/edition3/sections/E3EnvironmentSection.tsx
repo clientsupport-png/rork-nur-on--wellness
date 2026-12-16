@@ -1,18 +1,19 @@
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { cmsKey, cmsUrl } from "@/cms/config";
 import { loungeDetails } from "@/content/brand";
-import { REDUCED_MOTION_QUERY, useMediaQuery } from "@/lib/env";
 
 import "../styles/e3-inside.css";
 
 interface InsideTile {
   id: string;
   name: string;
-  /** Path under /images or live HTTPS Instagram media URL. */
+  /** Path under /images or live HTTPS Instagram image/poster URL. */
   src: string;
   small?: string;
+  /** Direct HTTPS MP4 video URL for Instagram Reels/Videos (auto-played muted in loop). */
+  videoUrl?: string;
   alt: string;
   focus?: string;
   permalink: string;
@@ -26,6 +27,7 @@ interface InstagramFeedItem {
   title?: string;
   mediaType?: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
   imageUrl?: string;
+  videoUrl?: string;
   permalink?: string;
 }
 
@@ -117,31 +119,19 @@ const FALLBACK_TILES: readonly InsideTile[] = [
   },
 ];
 
-const STEP_MS = 2600;
-/** How many photographs a phone shows at once; the strip slides to keep the open one in view. */
-const PHONE_WINDOW = 5;
-
-const formatIndex = (index: number) => `(${String(index + 1).padStart(2, "0")})`;
-
 function isSafeHttpsUrl(value: string | undefined): value is string {
   return typeof value === "string" && /^https:\/\//i.test(value.trim());
 }
 
 /**
- * Inside Nurion: a single row of 4:5 Instagram photographs pulled from our Supabase
- * `instagram-feed` Edge Function (with curated lounge photography as seamless fallback).
- * One tile stands open at a time, advancing automatically; clicking any post opens it
- * directly on Instagram.
+ * Inside Nurion: continuous right-to-left Instagram carousel pulling live posts & Reels
+ * from Supabase (`instagram-feed`). All videos auto-play muted in a seamless loop (never
+ * shown paused), and clicking any card redirects directly to that post on Instagram.
  */
 export function E3EnvironmentSection() {
-  const reduced = useMediaQuery(REDUCED_MOTION_QUERY);
   const [tiles, setTiles] = useState<readonly InsideTile[]>(FALLBACK_TILES);
-  const [active, setActive] = useState(2);
-  const [hovering, setHovering] = useState(false);
-  const [taken, setTaken] = useState(false);
-  const [onScreen, setOnScreen] = useState(false);
-  const [failedIds, setFailedIds] = useState<Record<string, true>>({});
-  const rowRef = useRef<HTMLDivElement>(null);
+  const [failedImgIds, setFailedImgIds] = useState<Record<string, true>>({});
+  const [failedVideoIds, setFailedVideoIds] = useState<Record<string, true>>({});
 
   useEffect(() => {
     const controller = new AbortController();
@@ -171,6 +161,10 @@ export function E3EnvironmentSection() {
             id: post.id,
             name: title,
             src: post.imageUrl,
+            videoUrl:
+              post.mediaType === "VIDEO" && isSafeHttpsUrl(post.videoUrl)
+                ? post.videoUrl
+                : undefined,
             alt,
             permalink: post.permalink,
             mediaType: post.mediaType ?? "IMAGE",
@@ -179,43 +173,89 @@ export function E3EnvironmentSection() {
         }
         if (liveTiles.length >= 3) {
           setTiles(liveTiles);
-          setActive((prev) => Math.min(prev, Math.floor(liveTiles.length / 2)));
         }
       })
       .catch(() => {
-        // Keep curated fallback tiles silently if offline or Edge Function is not yet deployed.
+        // Keep curated fallback tiles silently if offline or Edge Function is unreachable.
       });
 
     return () => controller.abort();
   }, []);
 
-  useEffect(() => {
-    const node = rowRef.current;
-    if (!node || !("IntersectionObserver" in window)) {
-      setOnScreen(true);
-      return undefined;
-    }
-    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting), {
-      threshold: 0.35,
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const renderTile = (tile: InsideTile, index: number, copyIndex: number) => {
+    const fallback = FALLBACK_TILES[index % FALLBACK_TILES.length];
+    const useFallbackImg = Boolean(failedImgIds[tile.id]);
+    const imgSrc = useFallbackImg ? fallback.src : tile.src;
+    const imgSmall = useFallbackImg ? fallback.small : tile.small;
+    const showVideo = Boolean(tile.videoUrl && !failedVideoIds[tile.id]);
 
-  useEffect(() => {
-    if (reduced || hovering || taken || !onScreen || tiles.length <= 1) return undefined;
-    const timer = window.setTimeout(
-      () => setActive((value) => (value + 1) % tiles.length),
-      STEP_MS,
+    return (
+      <a
+        key={`${copyIndex}-${tile.id}`}
+        href={tile.permalink}
+        target="_blank"
+        rel="noopener noreferrer"
+        tabIndex={copyIndex === 1 ? -1 : undefined}
+        aria-hidden={copyIndex === 1 || undefined}
+        className="e3-inside__tile"
+        aria-label={
+          copyIndex === 0
+            ? `${tile.name} — view post on Instagram (opens in a new tab)`
+            : undefined
+        }
+      >
+        <span className="e3-inside__frame">
+          {showVideo ? (
+            <video
+              className="e3-inside__media"
+              src={tile.videoUrl}
+              poster={imgSrc}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              onCanPlay={(e) => {
+                const v = e.currentTarget;
+                if (v.paused) {
+                  v.play().catch(() => {});
+                }
+              }}
+              onError={() => {
+                if (!failedVideoIds[tile.id]) {
+                  setFailedVideoIds((prev) => ({ ...prev, [tile.id]: true }));
+                }
+              }}
+            />
+          ) : (
+            <img
+              className="e3-inside__media"
+              src={imgSrc}
+              {...(imgSmall
+                ? {
+                    srcSet: `${imgSmall} 700w, ${imgSrc} 1400w`,
+                    sizes: "(min-width: 768px) 22vw, 56vw",
+                  }
+                : {})}
+              alt={copyIndex === 0 ? tile.alt : ""}
+              style={tile.focus ? { objectPosition: tile.focus } : undefined}
+              loading="eager"
+              decoding="async"
+              draggable={false}
+              onError={() => {
+                if (tile.isLive && !failedImgIds[tile.id]) {
+                  setFailedImgIds((prev) => ({ ...prev, [tile.id]: true }));
+                }
+              }}
+            />
+          )}
+          <span className="e3-inside__badge e3-inside__badge--link" aria-hidden="true">
+            <ArrowUpRight size={14} strokeWidth={1.9} />
+          </span>
+        </span>
+      </a>
     );
-    return () => window.clearTimeout(timer);
-  }, [active, hovering, onScreen, reduced, taken, tiles.length]);
-
-  const phoneCount = Math.min(PHONE_WINDOW, tiles.length);
-  const windowStart = Math.min(
-    Math.max(active - Math.floor(phoneCount / 2), 0),
-    Math.max(0, tiles.length - phoneCount),
-  );
+  };
 
   return (
     <section
@@ -235,85 +275,18 @@ export function E3EnvironmentSection() {
       </header>
 
       <div
-        ref={rowRef}
-        className="e3-inside__row"
-        role="group"
+        className="e3-inside__marquee"
+        role="region"
         aria-label="Instagram posts from @nurionlife"
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse") setHovering(true);
-        }}
-        onPointerLeave={() => setHovering(false)}
       >
-        {tiles.map((tile, index) => {
-          const isActive = index === active;
-          const inPhoneWindow = index >= windowStart && index < windowStart + phoneCount;
-          const fallback = FALLBACK_TILES[index % FALLBACK_TILES.length];
-          const useFallbackImg = Boolean(failedIds[tile.id]);
-          const imgSrc = useFallbackImg ? fallback.src : tile.src;
-          const imgSmall = useFallbackImg ? fallback.small : tile.small;
-
-          return (
-            <a
-              key={tile.id}
-              href={tile.permalink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`e3-inside__tile${isActive ? " is-active" : ""}${
-                inPhoneWindow ? "" : " is-outside"
-              }`}
-              aria-label={`${tile.name} — view post on Instagram (opens in a new tab)`}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse") setActive(index);
-              }}
-              onFocus={() => setActive(index)}
-              onClick={(event) => {
-                // On touch screens, first tap opens the tile; tapping the open tile opens Instagram.
-                const isCoarse =
-                  typeof window !== "undefined" &&
-                  window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-                if (isCoarse && !isActive) {
-                  event.preventDefault();
-                  setActive(index);
-                  setTaken(true);
-                }
-              }}
-            >
-              <span className="e3-inside__caption" aria-hidden="true">
-                <span className="e3-inside__count">{formatIndex(index)}</span>
-                <span className="e3-inside__name">{tile.name}</span>
-              </span>
-              <span className="e3-inside__frame">
-                <img
-                  src={imgSrc}
-                  {...(imgSmall
-                    ? {
-                        srcSet: `${imgSmall} 700w, ${imgSrc} 1400w`,
-                        sizes: "(min-width: 768px) 24vw, 48vw",
-                      }
-                    : {})}
-                  alt={tile.alt}
-                  style={tile.focus ? { objectPosition: tile.focus } : undefined}
-                  loading="lazy"
-                  decoding="async"
-                  draggable={false}
-                  onError={() => {
-                    if (tile.isLive && !failedIds[tile.id]) {
-                      setFailedIds((prev) => ({ ...prev, [tile.id]: true }));
-                    }
-                  }}
-                />
-                {tile.mediaType === "VIDEO" ? (
-                  <span className="e3-inside__badge e3-inside__badge--video" aria-hidden="true">
-                    <Play size={12} fill="currentColor" strokeWidth={1.6} />
-                  </span>
-                ) : null}
-                <span className="e3-inside__badge e3-inside__badge--link" aria-hidden="true">
-                  <ArrowUpRight size={14} strokeWidth={1.9} />
-                </span>
-              </span>
-            </a>
-          );
-        })}
+        <div className="e3-inside__track">
+          <div className="e3-inside__group">
+            {tiles.map((tile, index) => renderTile(tile, index, 0))}
+          </div>
+          <div className="e3-inside__group" aria-hidden="true">
+            {tiles.map((tile, index) => renderTile(tile, index, 1))}
+          </div>
+        </div>
       </div>
 
       <div className="e3-inside__foot">

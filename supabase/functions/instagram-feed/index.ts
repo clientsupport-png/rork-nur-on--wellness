@@ -27,6 +27,7 @@ export interface InstagramPost {
   title: string;
   mediaType: "IMAGE" | "VIDEO" | "CAROUSEL_ALBUM";
   imageUrl: string;
+  videoUrl?: string;
   permalink: string;
   timestamp: string;
 }
@@ -49,7 +50,6 @@ function jsonResponse(
   });
 }
 
-/** Extracts a calm, short display label from an Instagram caption (strips hashtags/emojis noise). */
 function captionToTitle(caption: string | undefined, index: number): string {
   if (!caption) return `Moment ${String(index + 1).padStart(2, "0")}`;
   const firstLine = caption
@@ -60,10 +60,11 @@ function captionToTitle(caption: string | undefined, index: number): string {
   if (!firstLine) return `Moment ${String(index + 1).padStart(2, "0")}`;
 
   const cleaned = firstLine.replace(/\s+/g, " ").replace(/[.,:;–—-]+$/, "").trim();
-  if (cleaned.length <= 30) return cleaned;
-  const truncated = cleaned.slice(0, 30);
+  if (cleaned.length <= 32) return cleaned;
+  const truncated = cleaned.slice(0, 32);
   const lastSpace = truncated.lastIndexOf(" ");
-  return (lastSpace > 14 ? truncated.slice(0, lastSpace) : truncated).trim();
+  const cut = (lastSpace > 14 ? truncated.slice(0, lastSpace) : truncated).trim();
+  return `${cut}…`;
 }
 
 async function fetchFromHost(
@@ -108,11 +109,11 @@ function normalizePosts(items: GraphMediaItem[], maxItems: number): InstagramPos
     const rawType = item.media_type === "VIDEO" || item.media_type === "CAROUSEL_ALBUM"
       ? item.media_type
       : "IMAGE";
-    // Videos/Reels need thumbnail_url for <img> rendering; images/carousels use media_url.
     const imageUrl = rawType === "VIDEO"
       ? (item.thumbnail_url || item.media_url || "")
       : (item.media_url || item.thumbnail_url || "");
-    if (!imageUrl) continue;
+    const videoUrl = rawType === "VIDEO" && item.media_url ? item.media_url : undefined;
+    if (!imageUrl && !videoUrl) continue;
 
     const caption = (item.caption ?? "").trim();
     posts.push({
@@ -120,7 +121,8 @@ function normalizePosts(items: GraphMediaItem[], maxItems: number): InstagramPos
       caption,
       title: captionToTitle(caption, posts.length),
       mediaType: rawType,
-      imageUrl,
+      imageUrl: imageUrl || videoUrl || "",
+      ...(videoUrl ? { videoUrl } : {}),
       permalink: item.permalink,
       timestamp: item.timestamp ?? "",
     });
@@ -162,7 +164,6 @@ Deno.serve(async (req: Request): Promise<Response> => {
     );
   }
 
-  // Fetch extra items so we still have `limit` renderable posts if any entry lacks an image.
   const fetchCount = Math.min(25, limit + 6);
   const isInstagramToken = /^IG/i.test(accessToken);
   const hosts: readonly ("graph.facebook.com" | "graph.instagram.com")[] = isInstagramToken

@@ -1,15 +1,10 @@
-/* Inside Nurion (home): a single row of lounge photographs, one standing open with its number and
-   name above it. Sizes come from the site's type tokens. */
+/* Inside Nurion (home): continuous right-to-left Instagram carousel of 4:5 portraits & auto-playing Reels. */
 .e3-inside {
   --inside-deep: #3b2414;
   --inside-clay: #8b573a;
-  /* Every photograph is 4 wide by 5 high, the Instagram portrait size. */
-  --inside-unit: min(1vw, 19.2px);
-  --inside-small-w: calc(var(--inside-unit) * 9.8);
-  --inside-open-w: calc(var(--inside-unit) * 17);
-  --inside-small: calc(var(--inside-small-w) * 1.25);
-  --inside-open: calc(var(--inside-open-w) * 1.25);
-  --inside-gap: clamp(6px, 0.6vw, 10px);
+  --inside-card-w: clamp(210px, 18.5vw, 286px);
+  --inside-gap: clamp(12px, 1.25vw, 18px);
+  --inside-duration: 38s;
   color: var(--inside-deep);
   font-family: var(--font-sans);
   overflow-x: clip;
@@ -60,26 +55,52 @@
   line-height: var(--lh-body);
 }
 
-/* The row keeps one height whichever photograph is open, so nothing below it moves. */
-.e3-inside__row {
+/* Continuous right-to-left marquee stage */
+@keyframes e3-inside-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.e3-inside__marquee {
+  position: relative;
+  width: 100%;
+  margin-top: clamp(22px, 2.4vw, 34px);
+  padding-block: 10px 14px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+.e3-inside__track {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  width: max-content;
+  will-change: transform;
+  animation: e3-inside-rtl var(--inside-duration) linear infinite;
+}
+
+.e3-inside__marquee:hover .e3-inside__track,
+.e3-inside__marquee:focus-within .e3-inside__track {
+  animation-play-state: paused;
+}
+
+.e3-inside__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: stretch;
   gap: var(--inside-gap);
-  height: calc(var(--inside-open) + 50px);
-  margin-top: clamp(10px, 1.4vw, 22px);
-  padding-top: 50px;
-  padding-inline: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  padding-right: var(--inside-gap);
 }
 
 .e3-inside__tile {
   position: relative;
   display: block;
   flex: none;
-  width: var(--inside-small-w);
-  height: var(--inside-small);
+  width: var(--inside-card-w);
+  aspect-ratio: 4 / 5;
   padding: 0;
   border: 0;
   background: none;
@@ -87,14 +108,13 @@
   font: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    width 700ms cubic-bezier(0.22, 1, 0.36, 1),
-    height 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.e3-inside__tile.is-active {
-  width: var(--inside-open-w);
-  height: var(--inside-open);
+@media (hover: hover) and (pointer: fine) {
+  .e3-inside__tile:hover {
+    transform: translateY(-6px);
+  }
 }
 
 .e3-inside__frame {
@@ -102,12 +122,20 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: clamp(10px, 1vw, 16px);
+  border-radius: clamp(14px, 1.2vw, 20px);
   overflow: hidden;
   background: #efe9e1;
+  box-shadow: 0 10px 28px rgba(59, 36, 20, 0.08);
+  transition: box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.e3-inside__frame img {
+@media (hover: hover) and (pointer: fine) {
+  .e3-inside__tile:hover .e3-inside__frame {
+    box-shadow: 0 18px 38px rgba(59, 36, 20, 0.16);
+  }
+}
+
+.e3-inside__media {
   display: block;
   width: 100%;
   height: 100%;
@@ -115,8 +143,10 @@
   transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.e3-inside__tile.is-active:hover .e3-inside__frame img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .e3-inside__tile:hover .e3-inside__media {
+    transform: scale(1.035);
+  }
 }
 
 .e3-inside__badge {
@@ -124,76 +154,31 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 999px;
-  background: rgba(31, 18, 9, 0.56);
+  background: rgba(31, 18, 9, 0.62);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #faf8f3;
   pointer-events: none;
 }
 
-.e3-inside__badge--video {
-  top: 10px;
-  right: 10px;
-}
-
 .e3-inside__badge--link {
-  right: 10px;
-  bottom: 10px;
+  right: 12px;
+  bottom: 12px;
   opacity: 0;
   transform: translateY(4px);
   transition:
-    opacity 260ms ease,
-    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 200ms ease;
 }
 
-.e3-inside__tile.is-active .e3-inside__badge--link {
-  opacity: 0.92;
-  transform: none;
-}
-
-.e3-inside__tile.is-active:hover .e3-inside__badge--link {
-  opacity: 1;
-  background: rgba(59, 36, 20, 0.86);
-}
-
-.e3-inside__caption {
-  position: absolute;
-  left: 0;
-  bottom: calc(100% + 10px);
-  display: grid;
-  gap: 5px;
-  white-space: nowrap;
-  text-align: left;
-  opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity 260ms ease,
-    transform 260ms ease;
-  pointer-events: none;
-}
-
-.e3-inside__tile.is-active .e3-inside__caption {
+.e3-inside__tile:hover .e3-inside__badge--link,
+.e3-inside__tile:focus-visible .e3-inside__badge--link {
   opacity: 1;
   transform: none;
-  transition-delay: 260ms;
-}
-
-.e3-inside__count {
-  font-size: var(--fs-counter);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--inside-clay);
-}
-
-.e3-inside__name {
-  font-size: var(--fs-label);
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
 }
 
 .e3-inside__tile:focus-visible {
@@ -208,7 +193,7 @@
 .e3-inside__foot {
   display: flex;
   justify-content: center;
-  margin-top: clamp(16px, 1.8vw, 26px);
+  margin-top: clamp(18px, 2vw, 28px);
 }
 
 .e3-inside__follow {
@@ -249,35 +234,45 @@
   justify-content: center;
 }
 
-/* Phones: five photographs at a time; the strip follows the open one. */
+/* Mobile: crisp 4:5 cards still gliding right-to-left */
 @media (max-width: 767px) {
   .e3-inside {
-    --inside-unit: 1vw;
-    --inside-small-w: 13vw;
-    --inside-open-w: 40vw;
-    --inside-gap: 1.6vw;
+    --inside-card-w: 58vw;
+    --inside-gap: 12px;
+    --inside-duration: 30s;
   }
 
-  .e3-inside__row {
-    padding-inline: 0;
+  .e3-inside__marquee {
     -webkit-mask-image: none;
     mask-image: none;
   }
 
-  .e3-inside__tile.is-outside {
-    display: none;
+  .e3-inside__badge--link {
+    opacity: 0.9;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .e3-inside__track {
+    animation: none;
+  }
+  .e3-inside__marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .e3-inside__group[aria-hidden="true"] {
+    display: none;
+  }
   .e3-inside__tile,
-  .e3-inside__caption,
+  .e3-inside__media,
   .e3-inside__follow {
     transition: none;
   }
 }
 
-/* A clean white ground, not the water, and less air above and below. */
+/* A clean white ground, not the water, and balanced air above and below. */
 .e3-inside,
 .water-scroll .home-main > section.e3-inside,
 .water-scroll--home .home-main > section.e3-inside {
