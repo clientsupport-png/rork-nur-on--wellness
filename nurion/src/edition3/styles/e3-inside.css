@@ -74,12 +74,12 @@
 .e3-inside__marquee {
   position: relative;
   width: 100%;
-  height: calc(var(--inside-open) + 20px);
+  height: calc(var(--inside-open) + 8px);
   display: flex;
   align-items: center;
-  /* The stage is as tall as an expanded card, but only the resting cards take up room: the
-     spare height above and below is pulled back so no empty band shows. */
-  margin-block: calc((var(--inside-small) - var(--inside-open)) / 2 + clamp(8px, 1vw, 14px));
+  /* The stage is exactly as tall as an expanded card, so a hovered card grows into the stage's
+     own spare height and never reaches the intro line or the Follow button. */
+  margin-block: 6px;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
