@@ -87,7 +87,9 @@ export function E2LocationMap() {
 
           <div className="e2-atlas__card-body">
             <p className="e2-atlas__card-kicker">{(footer.location || "Dwarka, New Delhi").toUpperCase()}</p>
-            <h3 className="e2-atlas__card-title">Where beauty meets longevity</h3>
+            <h3 className="e2-atlas__card-title">
+              Where beauty <em className="e2-atlas__heading-accent">meets longevity.</em>
+            </h3>
             <p className="e2-atlas__card-desc">
               {singleLineAddress}. Aesthetics, Pilates, recovery and Ayurveda under one roof.
             </p>
