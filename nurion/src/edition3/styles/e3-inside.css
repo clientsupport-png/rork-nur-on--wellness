@@ -1,10 +1,15 @@
-/* Inside Nurion (home): continuous right-to-left Instagram carousel of 4:5 portraits & auto-playing Reels. */
+/* Inside Nurion (home): continuous right-to-left Instagram carousel of 4:5 cards that expand smoothly on hover. */
 .e3-inside {
   --inside-deep: #3b2414;
   --inside-clay: #8b573a;
-  --inside-card-w: clamp(210px, 18.5vw, 286px);
-  --inside-gap: clamp(12px, 1.25vw, 18px);
-  --inside-duration: 38s;
+  /* Original 4:5 portrait card sizing: compact at rest, expanding smoothly on hover. */
+  --inside-unit: min(1vw, 19.2px);
+  --inside-small-w: calc(var(--inside-unit) * 9.8);
+  --inside-open-w: calc(var(--inside-unit) * 17);
+  --inside-small: calc(var(--inside-small-w) * 1.25);
+  --inside-open: calc(var(--inside-open-w) * 1.25);
+  --inside-gap: clamp(6px, 0.6vw, 10px);
+  --inside-duration: 36s;
   color: var(--inside-deep);
   font-family: var(--font-sans);
   overflow-x: clip;
@@ -65,18 +70,22 @@
   }
 }
 
+/* Fixed stage height matches the expanded card so expanding on hover never shifts content below. */
 .e3-inside__marquee {
   position: relative;
   width: 100%;
-  margin-top: clamp(22px, 2.4vw, 34px);
-  padding-block: 10px 14px;
+  height: calc(var(--inside-open) + 20px);
+  display: flex;
+  align-items: center;
+  margin-top: clamp(14px, 1.8vw, 26px);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
 }
 
 .e3-inside__track {
   display: flex;
+  align-items: center;
   width: max-content;
   will-change: transform;
   animation: e3-inside-rtl var(--inside-duration) linear infinite;
@@ -90,7 +99,7 @@
 .e3-inside__group {
   display: flex;
   flex-shrink: 0;
-  align-items: stretch;
+  align-items: center;
   gap: var(--inside-gap);
   padding-right: var(--inside-gap);
 }
@@ -99,8 +108,8 @@
   position: relative;
   display: block;
   flex: none;
-  width: var(--inside-card-w);
-  aspect-ratio: 4 / 5;
+  width: var(--inside-small-w);
+  height: var(--inside-small);
   padding: 0;
   border: 0;
   background: none;
@@ -108,12 +117,20 @@
   font: inherit;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    width 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 680ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .e3-inside__tile:hover {
-    transform: translateY(-6px);
+@media (min-width: 768px) {
+  .e3-inside__tile:hover,
+  .e3-inside__tile:focus-visible {
+    width: var(--inside-open-w);
+    height: var(--inside-open);
+  }
+
+  .e3-inside__tile:hover .e3-inside__frame {
+    box-shadow: 0 18px 38px rgba(59, 36, 20, 0.16);
   }
 }
 
@@ -122,17 +139,10 @@
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: clamp(14px, 1.2vw, 20px);
+  border-radius: clamp(10px, 1vw, 16px);
   overflow: hidden;
   background: #efe9e1;
-  box-shadow: 0 10px 28px rgba(59, 36, 20, 0.08);
-  transition: box-shadow 360ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .e3-inside__tile:hover .e3-inside__frame {
-    box-shadow: 0 18px 38px rgba(59, 36, 20, 0.16);
-  }
+  transition: box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .e3-inside__media {
@@ -140,13 +150,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .e3-inside__tile:hover .e3-inside__media {
-    transform: scale(1.035);
-  }
 }
 
 .e3-inside__badge {
@@ -154,10 +157,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
-  background: rgba(31, 18, 9, 0.62);
+  background: rgba(31, 18, 9, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: #faf8f3;
@@ -165,14 +168,13 @@
 }
 
 .e3-inside__badge--link {
-  right: 12px;
-  bottom: 12px;
+  right: 10px;
+  bottom: 10px;
   opacity: 0;
   transform: translateY(4px);
   transition:
-    opacity 240ms ease,
-    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms ease;
+    opacity 260ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .e3-inside__tile:hover .e3-inside__badge--link,
@@ -193,7 +195,7 @@
 .e3-inside__foot {
   display: flex;
   justify-content: center;
-  margin-top: clamp(18px, 2vw, 28px);
+  margin-top: clamp(16px, 1.8vw, 26px);
 }
 
 .e3-inside__follow {
@@ -234,22 +236,20 @@
   justify-content: center;
 }
 
-/* Mobile: crisp 4:5 cards still gliding right-to-left */
+/* Mobile: compact 4:5 portrait cards gliding right-to-left */
 @media (max-width: 767px) {
   .e3-inside {
-    --inside-card-w: 58vw;
-    --inside-gap: 12px;
-    --inside-duration: 30s;
+    --inside-unit: 1vw;
+    --inside-small-w: 28vw;
+    --inside-open-w: 40vw;
+    --inside-gap: 2.2vw;
+    --inside-duration: 28s;
   }
 
   .e3-inside__marquee {
+    height: calc(var(--inside-small) + 16px);
     -webkit-mask-image: none;
     mask-image: none;
-  }
-
-  .e3-inside__badge--link {
-    opacity: 0.9;
-    transform: none;
   }
 }
 
@@ -266,7 +266,6 @@
     display: none;
   }
   .e3-inside__tile,
-  .e3-inside__media,
   .e3-inside__follow {
     transition: none;
   }
