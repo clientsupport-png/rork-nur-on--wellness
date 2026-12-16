@@ -39,10 +39,13 @@ const ABOUT_DOOR_MEDIA: Record<string, { src: string; alt: string; focus: string
 
 const FOUNDER_PILLARS = ["Clinical", "Hospitality", "Recovery"] as const;
 
+const FOUNDERS_INTRO =
+  "Nurion is a place of wellness where people have their own space, and their own version of it.";
+
 const FOUNDER_SUMMARIES = [
-  "A dental surgeon (BDS) with a Diploma in Facial Aesthetics. She was Clinic Head at Rejové Clinique, Delhi, and worked with VLCC before starting Nurion.",
-  "An engineer and law graduate who built and runs his own café brand. At Nurion he brings design, legal structure and hospitality together.",
-  "He represented Patna in age-group cricket and Bihar at under-19 level. That shapes his belief that recovery belongs in everyday life.",
+  "Dr. Ujala is a dental surgeon (BDS) with a Diploma in Facial Aesthetics. She was Clinic Head at Rejové Clinique, Delhi, and worked with VLCC. She started Nurion so skin care could be personal, with your own pace and your own plan.",
+  "Rajeev is an engineer and law graduate who built and runs his own café brand. At Nurion he brings design, legal structure and hospitality together, so every guest has a space that feels like their own.",
+  "Rahul played cricket for Patna as a boy and for Bihar at under-19 level. That is where he learned that recovery belongs in everyday life, and that it looks different for everyone.",
 ] as const;
 
 const chapter = (row: number) => ({ "--about-row": row }) as CSSProperties;
@@ -343,6 +346,8 @@ function E3AboutContent() {
                 ))}
               </nav>
             </header>
+
+            <p className="about-founders__intro">{FOUNDERS_INTRO}</p>
 
             <ul className="about-founders__grid" role="list">
               {team.founders.map((person, index) => {

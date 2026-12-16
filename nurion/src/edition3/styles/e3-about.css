@@ -1734,3 +1734,22 @@
     min-height: 0;
   }
 }
+
+/* Founders: one intro line between the heading bar and the three portraits. */
+.e3-about-story .about-founders__bar {
+  margin-bottom: clamp(0.9rem, 1.6vw, 1.4rem);
+}
+
+.e3-about-story .about-founders__intro {
+  margin: 0 0 clamp(1.75rem, 3.2vw, 2.75rem);
+  max-width: 46ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #3b2414;
+}
+
+.e3-about-story .about-founder__summary {
+  max-width: 40ch;
+}
