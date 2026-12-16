@@ -5,7 +5,7 @@
   /* Original 4:5 portrait card sizing: compact at rest, expanding smoothly on hover. */
   --inside-unit: min(1vw, 19.2px);
   --inside-small-w: calc(var(--inside-unit) * 9.8);
-  --inside-open-w: calc(var(--inside-unit) * 17);
+  --inside-open-w: calc(var(--inside-unit) * 13);
   --inside-small: calc(var(--inside-small-w) * 1.25);
   --inside-open: calc(var(--inside-open-w) * 1.25);
   --inside-gap: clamp(6px, 0.6vw, 10px);
@@ -77,7 +77,9 @@
   height: calc(var(--inside-open) + 20px);
   display: flex;
   align-items: center;
-  margin-top: clamp(14px, 1.8vw, 26px);
+  /* The stage is as tall as an expanded card, but only the resting cards take up room: the
+     spare height above and below is pulled back so no empty band shows. */
+  margin-block: calc((var(--inside-small) - var(--inside-open)) / 2 + clamp(8px, 1vw, 14px));
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
   mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
@@ -195,7 +197,7 @@
 .e3-inside__foot {
   display: flex;
   justify-content: center;
-  margin-top: clamp(16px, 1.8vw, 26px);
+  margin-top: 0;
 }
 
 .e3-inside__follow {
@@ -248,6 +250,7 @@
 
   .e3-inside__marquee {
     height: calc(var(--inside-small) + 16px);
+    margin-block: 12px 14px;
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -276,5 +279,5 @@
 .water-scroll .home-main > section.e3-inside,
 .water-scroll--home .home-main > section.e3-inside {
   background: #ffffff;
-  padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  padding-block: clamp(1.25rem, 2vw, 2rem);
 }
