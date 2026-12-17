@@ -6,6 +6,7 @@ import { z } from "zod";
 import { usePreview } from "@/cms/public";
 import type { InterestId } from "@/content/brand";
 import { catalogue } from "@/content/catalogue";
+import { trackPixel } from "@/lib/metaPixel";
 import { submitConsultation, type RequestKind, type TimePreference } from "@/lib/submitConsultation";
 
 export interface ConsultationValues {
@@ -148,6 +149,13 @@ export function useConsultation(defaultInterest: InterestId = "unsure", options:
           whatsappUpdates: values.whatsappUpdates,
           page: window.location.pathname,
         });
+        if (result.status === "sent") {
+          // Only requests the lounge actually received count for ads.
+          trackPixel(booking ? "Lead" : "Contact", {
+            content_category: selection.category?.name ?? "Not sure yet",
+            content_name: selection.service?.title,
+          });
+        }
         setStatus(result.status);
       })(event),
     [handleSubmit, preview, kind],
